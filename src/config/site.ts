@@ -6,8 +6,13 @@ export const site = {
   draftMode: true,
   name: 'North Western Clinic',
   url: 'https://northwesternclinic.com',
+  // Swap for the real logo: drop the file in public/brand/ and change this path (SVG or PNG).
+  logo: '/placeholders/logo.svg',
   doctor: {
     name: 'Dr. Tolga Aksan',
+    // Replace with the real portrait (public/brand/dr-aksan.jpg) and set photoIsPlaceholder to false.
+    photo: '/placeholders/doctor-portrait.svg',
+    photoIsPlaceholder: true,
     title: { en: 'Plastic Surgeon', tr: 'Plastik Cerrah' },
   },
   // To be confirmed by the clinic.
@@ -18,6 +23,8 @@ export const site = {
   mapUrl: 'https://maps.app.goo.gl/8krXMKcgznFEqYLK6',
   // unverified: confirm with the clinic before launch.
   stats: { operations: '9000+', years: '16', unverified: true },
+  // Trustpilot TrustBox: paste the Business Unit ID from Trustpilot (Business > Integrations > TrustBox). Until then a link badge is shown.
+  trustpilotWidget: { businessUnitId: '' as string, templateId: '5419b6a8b0d04a076446a9ad', locale: { en: 'en-US', tr: 'tr-TR' } },
   reviewLinks: {
     trustpilot: 'https://www.trustpilot.com/review/northwesternclinic.com',
     google: 'https://maps.app.goo.gl/8krXMKcgznFEqYLK6',

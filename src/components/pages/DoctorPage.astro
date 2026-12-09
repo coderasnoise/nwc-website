@@ -10,7 +10,7 @@ const entry = (await getEntry('doctor', lang))!;
 const { Content } = await render(entry);
 ---
 <Base lang={lang} title={`${entry.data.name} | ${entry.data.title}`}
-  description={pick(lang, 'Dr. Tolga Aksan, Turkish board-certified plastic surgeon in Istanbul. Co-founder of North Western Clinic.', 'Dr. Tolga Aksan, İstanbul’da Türk board sertifikalı plastik cerrah. North Western Clinic kurucu ortağı.')}
+  description={pick(lang, 'Dr. Tolga Aksan, plastic surgeon in Istanbul. Co-founder of North Western Clinic.', 'Dr. Tolga Aksan, İstanbul’da plastik cerrah. North Western Clinic kurucu ortağı.')}
   path={pick(lang, '/doctor/', '/tr/doktor/')} alternates={{ en: '/doctor/', tr: '/tr/doktor/' }}
   jsonLd={[physicianJsonLd(lang), breadcrumbJsonLd([{ name: 'Home', path: pick(lang, '/', '/tr/') }, { name: entry.data.name, path: pick(lang, '/doctor/', '/tr/doktor/') }])]}>
   <div class="wrap grid gap-12 py-16 md:grid-cols-12">
