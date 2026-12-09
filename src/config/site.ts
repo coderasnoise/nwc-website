@@ -12,9 +12,11 @@ export const site = {
   instagram: { handle: 'northwesternturkey', url: 'https://www.instagram.com/northwesternturkey/' },
   doctor: {
     name: 'Dr. Tolga Aksan',
-    // Replace with the real portrait (public/brand/dr-aksan.jpg) and set photoIsPlaceholder to false.
-    photo: '/placeholders/doctor-portrait.svg',
-    photoIsPlaceholder: true,
+    photos: {
+      hero: { src: '/brand/dr-aksan-hero.jpg', alt: { en: 'Dr. Tolga Aksan in the operating room, wearing surgical loupes with a headlight, a patterned scrub cap and a mask', tr: 'Dr. Tolga Aksan ameliyathanede; cerrahi loup gözlük, başlık lambası, desenli cerrahi bone ve maske takıyor' } },
+      about: { src: '/brand/dr-aksan-about.jpg', alt: { en: 'Dr. Tolga Aksan in a blue scrub cap and mask, concentrating during surgery', tr: 'Dr. Tolga Aksan mavi cerrahi bone ve maske ile ameliyat sırasında odaklanmış' } },
+      doctor: { src: '/brand/dr-aksan-doctor.jpg', alt: { en: 'Dr. Tolga Aksan operating alongside a colleague', tr: 'Dr. Tolga Aksan bir meslektaşıyla birlikte ameliyatta' } },
+    },
     title: { en: 'Plastic Surgeon', tr: 'Plastik Cerrah' },
   },
   // To be confirmed by the clinic.
