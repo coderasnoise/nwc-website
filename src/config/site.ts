@@ -13,7 +13,7 @@ export const site = {
   doctor: {
     name: 'Dr. Tolga Aksan',
     photos: {
-      hero: { src: '/brand/dr-aksan-desk.jpg', alt: { en: 'Dr. Tolga Aksan smiling, seated at his desk in a dark jacket and white shirt, with an award in the foreground', tr: 'Dr. Tolga Aksan koyu ceket ve beyaz gömlekle masasında gülümseyerek oturuyor; ön planda bir ödül var' } },
+      hero: { src: '/brand/dr-aksan-portrait.jpg', alt: { en: 'Portrait of Dr. Tolga Aksan in a dark suit and white shirt, arms crossed', tr: 'Dr. Tolga Aksan koyu takım elbise ve beyaz gömlekle, kollarını kavuşturmuş portre' } },
       about: { src: '/brand/dr-aksan-hero.jpg', alt: { en: 'Dr. Tolga Aksan in the operating room, wearing surgical loupes with a headlight, a patterned scrub cap and a mask', tr: 'Dr. Tolga Aksan ameliyathanede; cerrahi loup gözlük, başlık lambası, desenli cerrahi bone ve maske takıyor' } },
       doctor: { src: '/brand/dr-aksan-doctor.jpg', alt: { en: 'Dr. Tolga Aksan operating alongside a colleague', tr: 'Dr. Tolga Aksan bir meslektaşıyla birlikte ameliyatta' } },
     },
