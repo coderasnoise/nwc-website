@@ -30,9 +30,9 @@ describe('build quality', () => {
         expect(tag, f).toMatch(/\bheight=/);
       }
   });
-  it('loads no third-party scripts or forbidden content anywhere', () => {
+  it('loads no third-party scripts (except the Trustpilot widget) or forbidden content anywhere', () => {
     for (const [f, h] of htmls) {
-      expect(h, f).not.toMatch(/<script[^>]+src=/);
+      for (const [tag] of h.matchAll(/<script[^>]+src="([^"]+)"/g)) expect(tag, f).toContain('widget.trustpilot.com');
       expect(h, f).not.toMatch(/<form|<input|swedish|svenska|\/sv\//i);
       expect(h, f).not.toMatch(/dental|hair transplant|saç ekimi|obesity|gastric/i);
       expect(h, f).not.toContain('nortwestern');

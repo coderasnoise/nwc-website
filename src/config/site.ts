@@ -6,8 +6,17 @@ export const site = {
   draftMode: true,
   name: 'North Western Clinic',
   url: 'https://northwesternclinic.com',
+  logo: '/brand/logo.png', // blue, for light backgrounds
+  logoWhite: '/brand/logo-white.png', // for dark backgrounds (footer)
+  favicon: '/brand/favicon.png',
+  instagram: { handle: 'northwesternturkey', url: 'https://www.instagram.com/northwesternturkey/' },
   doctor: {
     name: 'Dr. Tolga Aksan',
+    photos: {
+      hero: { src: '/brand/dr-aksan-hero.jpg', alt: { en: 'Dr. Tolga Aksan in the operating room, wearing surgical loupes with a headlight, a patterned scrub cap and a mask', tr: 'Dr. Tolga Aksan ameliyathanede; cerrahi loup gözlük, başlık lambası, desenli cerrahi bone ve maske takıyor' } },
+      about: { src: '/brand/dr-aksan-about.jpg', alt: { en: 'Dr. Tolga Aksan in a blue scrub cap and mask, concentrating during surgery', tr: 'Dr. Tolga Aksan mavi cerrahi bone ve maske ile ameliyat sırasında odaklanmış' } },
+      doctor: { src: '/brand/dr-aksan-doctor.jpg', alt: { en: 'Dr. Tolga Aksan operating alongside a colleague', tr: 'Dr. Tolga Aksan bir meslektaşıyla birlikte ameliyatta' } },
+    },
     title: { en: 'Plastic Surgeon', tr: 'Plastik Cerrah' },
   },
   // To be confirmed by the clinic.
@@ -18,6 +27,8 @@ export const site = {
   mapUrl: 'https://maps.app.goo.gl/8krXMKcgznFEqYLK6',
   // unverified: confirm with the clinic before launch.
   stats: { operations: '9000+', years: '16', unverified: true },
+  // Trustpilot TrustBox (Mini). If businessUnitId is empty a plain link badge is shown instead.
+  trustpilotWidget: { businessUnitId: '6985c68452b30924cefa06ad', templateId: '53aa8807dec7e10d38f59f32', locale: { en: 'en-US', tr: 'tr-TR' } },
   reviewLinks: {
     trustpilot: 'https://www.trustpilot.com/review/northwesternclinic.com',
     google: 'https://maps.app.goo.gl/8krXMKcgznFEqYLK6',
