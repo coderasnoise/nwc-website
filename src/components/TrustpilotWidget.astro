@@ -9,9 +9,11 @@ const url = site.reviewLinks.trustpilot;
 ---
 {live ? (
   <>
+    <div class="w-full max-w-[300px]">
     <div class="trustpilot-widget" data-locale={w.locale[lang]} data-template-id={w.templateId} data-businessunit-id={w.businessUnitId}
-      data-style-height="24px" data-style-width="100%" data-theme="light">
+      data-style-height="150px" data-style-width="100%" data-theme="light">
       <a href={url} target="_blank" rel="noopener">Trustpilot</a>
+    </div>
     </div>
     <script is:inline async src="https://widget.trustpilot.com/bootstrap/v5/tp.widget.bootstrap.min.js"></script>
   </>

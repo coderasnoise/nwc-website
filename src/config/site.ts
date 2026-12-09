@@ -6,8 +6,10 @@ export const site = {
   draftMode: true,
   name: 'North Western Clinic',
   url: 'https://northwesternclinic.com',
-  // Swap for the real logo: drop the file in public/brand/ and change this path (SVG or PNG).
-  logo: '/placeholders/logo.svg',
+  logo: '/brand/logo.png', // blue, for light backgrounds
+  logoWhite: '/brand/logo-white.png', // for dark backgrounds (footer)
+  favicon: '/brand/favicon.png',
+  instagram: { handle: 'northwesternturkey', url: 'https://www.instagram.com/northwesternturkey/' },
   doctor: {
     name: 'Dr. Tolga Aksan',
     // Replace with the real portrait (public/brand/dr-aksan.jpg) and set photoIsPlaceholder to false.
@@ -23,8 +25,8 @@ export const site = {
   mapUrl: 'https://maps.app.goo.gl/8krXMKcgznFEqYLK6',
   // unverified: confirm with the clinic before launch.
   stats: { operations: '9000+', years: '16', unverified: true },
-  // Trustpilot TrustBox: paste the Business Unit ID from Trustpilot (Business > Integrations > TrustBox). Until then a link badge is shown.
-  trustpilotWidget: { businessUnitId: '' as string, templateId: '5419b6a8b0d04a076446a9ad', locale: { en: 'en-US', tr: 'tr-TR' } },
+  // Trustpilot TrustBox (Mini). If businessUnitId is empty a plain link badge is shown instead.
+  trustpilotWidget: { businessUnitId: '6985c68452b30924cefa06ad', templateId: '53aa8807dec7e10d38f59f32', locale: { en: 'en-US', tr: 'tr-TR' } },
   reviewLinks: {
     trustpilot: 'https://www.trustpilot.com/review/northwesternclinic.com',
     google: 'https://maps.app.goo.gl/8krXMKcgznFEqYLK6',
