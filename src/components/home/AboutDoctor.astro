@@ -1,6 +1,5 @@
 ---
 import { getEntry, render } from 'astro:content';
-import { site } from '../../config/site';
 import { pick, type Lang } from '../../i18n';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -11,14 +10,10 @@ const href = pick(lang, '/doctor/', '/tr/doktor/');
 <section class="section border-t border-line">
   <div class="wrap grid gap-10 md:grid-cols-12">
     <div data-reveal class="md:col-span-3"><p class="eyebrow">{pick(lang, 'The surgeon', 'Cerrah')}</p></div>
-    <div data-reveal style="--d:100ms" class="md:col-span-5">
+    <div data-reveal style="--d:100ms" class="md:col-span-8">
       <h2>{entry!.data.name}</h2>
       <div class="mt-8 max-w-[56ch] space-y-4 text-lg text-ink"><Content /></div>
       <a href={href} class="link-u mt-10 inline-block">{pick(lang, 'More about Dr. Aksan', 'Dr. Aksan hakkında daha fazlası')}</a>
-    </div>
-    <div data-reveal style="--d:200ms" class="md:col-span-4">
-      <img src={site.doctor.photos.about.src} width="960" height="1200" loading="lazy" class="aspect-[4/5] w-full rounded-md object-cover"
-        alt={site.doctor.photos.about.alt[lang]} />
     </div>
   </div>
 </section>
