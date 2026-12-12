@@ -3,7 +3,7 @@
 Astro static site, English + Turkish, WhatsApp-only conversion, doctor-first design. Spec: `docs/specs/2026-11-26-nwc-website-design.md`. Plans: `docs/plans/`.
 
 Hard rules from the owner (Batuğ):
-- No prices anywhere. No forms. The only action is WhatsApp.
+- No prices anywhere. WhatsApp is the main action. The only form is the contact form (`/contact/`, `/tr/iletisim/`), added at Batuğ's request on 2026-12-12; it emails clinic@northwesternclinic.com via `functions/api/contact.ts`. No other forms.
 - Languages: English and Turkish only. No Swedish.
 - Credential shown: Turkish board certification only.
 - No dental, hair transplant or obesity pages.

@@ -20,6 +20,7 @@ const link = 'text-white/80 transition-colors hover:text-white';
     <div class="text-sm leading-7">
       <p class="eyebrow !text-white/65">{t(lang, 'footer.legal')}</p>
       <ul class="mt-3">
+        <li><a class={link} href={lang === 'en' ? '/contact/' : '/tr/iletisim/'}>{t(lang, 'footer.contact')}</a></li>
         <li><a class={link} href={lang === 'en' ? '/team/' : '/tr/ekip/'}>{t(lang, 'footer.team')}</a></li>
         <li><a class={link} href={lang === 'en' ? '/reviews/' : '/tr/yorumlar/'}>{t(lang, 'footer.reviews')}</a></li>
         <li><a class={link} href={lang === 'en' ? '/clinic/' : '/tr/klinik/'}>{t(lang, 'footer.clinic')}</a></li>

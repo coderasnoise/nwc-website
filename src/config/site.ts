@@ -13,7 +13,8 @@ export const site = {
   // To be confirmed by the clinic.
   whatsappNumber: '905421548578',
   phoneDisplay: '+90 542 154 85 78',
-  email: 'TODO_CONFIRM_EMAIL',
+  // Recipient of contact form messages (set again as CONTACT_TO on the host). Not shown on the site.
+  email: 'clinic@northwesternclinic.com',
   address: 'Acıbadem, Akasya AVM A2 Kule, Kat:36 Daire: 246, 34660 Üsküdar/İstanbul',
   mapUrl: 'https://maps.app.goo.gl/8krXMKcgznFEqYLK6',
   // unverified: confirm with the clinic before launch.
