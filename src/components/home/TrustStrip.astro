@@ -4,12 +4,12 @@ import { pick, type Lang } from '../../i18n';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const items = [
-  [site.stats.operations, pick(lang, 'operations performed', 'ameliyat')],
-  [site.stats.years, pick(lang, 'years in practice', 'yıllık deneyim')],
+  [site.stats.operations, pick(lang, 'Surgical procedures performed', 'Gerçekleştirilen cerrahi işlem')],
+  [site.stats.years, pick(lang, 'Years in practice', 'Yıllık deneyim')],
 ];
 ---
 <section class="border-y border-ink">
   <dl class="wrap grid divide-y divide-line sm:grid-cols-2 sm:divide-x sm:divide-y-0">
-    {items.map(([a, b]) => <div class="py-7 sm:px-8 sm:first:pl-0"><dt class="tnum font-display text-4xl tracking-tight">{a}</dt><dd class="mt-1 text-sm text-muted">{b}</dd></div>)}
+    {items.map(([a, b]) => <div class="py-7 sm:px-8 sm:first:pl-0"><dt class="tnum font-display text-4xl tracking-tight md:text-5xl">{a}</dt><dd class="mt-1 text-muted">{b}</dd></div>)}
   </dl>
 </section>
