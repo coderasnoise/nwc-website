@@ -11,6 +11,7 @@ export default {
         line: '#d9d4c7',
         navy: { DEFAULT: '#14243b', 700: '#1d3556', 100: '#e8edf5' },
         clay: '#7a4a2e',
+        gold: '#c9a55c',
         wa: '#1f6b47',
       },
       fontFamily: {

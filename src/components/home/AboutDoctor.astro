@@ -1,19 +1,24 @@
 ---
-import { getEntry, render } from 'astro:content';
 import { site } from '../../config/site';
 import { pick, type Lang } from '../../i18n';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
-const entry = await getEntry('doctor', lang);
-const { Content } = await render(entry!);
+const paras = [
+  pick(lang,
+    'Dr. Tolga Aksan is an experienced plastic surgeon based in Istanbul. Over the course of his career, he has treated thousands of international patients who have travelled to Istanbul for plastic surgery.',
+    'Dr. Tolga Aksan, İstanbul’da çalışan deneyimli bir plastik cerrahtır. Kariyeri boyunca plastik cerrahi için İstanbul’a gelen binlerce yabancı hastayı tedavi etmiştir.'),
+  pick(lang,
+    'His practice focuses on facial rejuvenation, including deep plane face and neck lifts, as well as body contouring. He tailors each surgical plan to the patient’s anatomy and goals, with an emphasis on natural-looking results.',
+    'Uygulamaları yüz gençleştirmeye, deep plane yüz ve boyun germeye, ayrıca vücut şekillendirmeye odaklanır. Her cerrahi planı hastanın anatomisine ve hedeflerine göre hazırlar; doğal görünümlü sonuçlara önem verir.'),
+];
 const href = pick(lang, '/doctor/', '/tr/doktor/');
 ---
 <section class="section border-t border-line">
   <div class="wrap grid gap-10 md:grid-cols-12">
     <div data-reveal class="md:col-span-3"><p class="eyebrow">{pick(lang, 'The surgeon', 'Cerrah')}</p></div>
     <div data-reveal style="--d:100ms" class="md:col-span-5">
-      <h2>{entry!.data.name}</h2>
-      <div class="mt-8 max-w-[56ch] space-y-4 text-lg text-ink"><Content /></div>
+      <h2>Dr. Tolga Aksan</h2>
+      <div class="mt-8 max-w-[56ch] space-y-5 text-lg text-ink">{paras.map((t) => <p>{t}</p>)}</div>
       <a href={href} class="link-u mt-10 inline-block">{pick(lang, 'More about Dr. Aksan', 'Dr. Aksan hakkında daha fazlası')}</a>
     </div>
     <div data-reveal style="--d:200ms" class="md:col-span-4">
