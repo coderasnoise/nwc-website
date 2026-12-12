@@ -1,5 +1,5 @@
 ---
-title: "Necklift"
+title: "Deep plane neck lift"
 summary: "Tightens loose neck skin and muscle bands and refines the line between the jaw and neck."
 group: face
 order: 2
