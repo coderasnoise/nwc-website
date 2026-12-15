@@ -1,5 +1,5 @@
 ---
-import { getProcedures, procedurePath, proceduresIndexPath } from '../../lib/procedures';
+import { getProcedures, proceduresIndexPath } from '../../lib/procedures';
 import { pick, type Lang } from '../../i18n';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -18,14 +18,13 @@ let n = 0;
         <h3 class="text-2xl text-clay md:col-span-3">{label}</h3>
         <ul class="border-t border-line md:col-span-9">
           {all.filter((p) => p.group === g).map((p) => (
-            <li class="border-b border-line"><a href={procedurePath(lang, p.slug)} class="group grid gap-1 py-6 sm:grid-cols-[3rem_1fr_auto] sm:items-baseline sm:gap-6">
+            <li class="grid gap-1 border-b border-line py-6 sm:grid-cols-[3rem_1fr] sm:gap-6">
               <span class="hidden text-sm text-clay sm:block">{String(++n).padStart(2, '0')}</span>
               <span>
-                <span class="font-display text-2xl transition-colors duration-300 ease-out group-hover:text-clay">{p.title}</span>
+                <span class="font-display text-2xl">{p.title}</span>
                 <span class="mt-1 block max-w-xl text-sm text-muted">{p.summary}</span>
               </span>
-              <span aria-hidden="true" class="hidden text-xl text-clay transition-transform duration-500 ease-out group-hover:translate-x-1 sm:block">→</span>
-            </a></li>
+            </li>
           ))}
         </ul>
       </div>

@@ -1,5 +1,5 @@
 import { site } from '../config/site';
-import { procedurePath } from './procedure-meta';
+import { proceduresIndexPath } from './procedure-meta';
 import type { Lang } from '../i18n';
 
 const abs = (path: string) => new URL(path, site.url).href;
@@ -39,7 +39,7 @@ export function procedureJsonLd(lang: Lang, p: { slug: string; title: string; su
     '@type': 'MedicalProcedure',
     name: p.title,
     description: p.summary,
-    url: abs(procedurePath(lang, p.slug)),
+    url: abs(proceduresIndexPath(lang)),
     procedureType: 'https://schema.org/SurgicalProcedure',
     performer: { '@type': 'Physician', name: site.doctor.name },
   };

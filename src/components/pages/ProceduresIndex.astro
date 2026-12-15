@@ -1,5 +1,4 @@
 ---
-import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import WhatsAppButton from '../WhatsAppButton.astro';
 import { getProcedures, proceduresIndexPath } from '../../lib/procedures';
@@ -8,14 +7,7 @@ import { procedureJsonLd, breadcrumbJsonLd } from '../../lib/jsonld';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const all = await getProcedures(lang);
-const entries = await getCollection('procedures');
-const rendered = await Promise.all(all.map(async (p) => {
-  const entry = entries.find((e) => e.id === `${lang}/${p.slug}`)!;
-  const { Content } = await render(entry);
-  return { ...p, Content };
-}));
 const groups = [['face', pick(lang, 'Face', 'Yüz')], ['body', pick(lang, 'Body', 'Vücut')]] as const;
-const doctorHref = pick(lang, '/doctor/', '/tr/doktor/');
 let n = 0;
 ---
 <Base lang={lang} title={pick(lang, 'Procedures | Dr. Tolga Aksan | North Western Clinic', 'İşlemler | Dr. Tolga Aksan | North Western Clinic')}
@@ -24,45 +16,24 @@ let n = 0;
   jsonLd={[...all.map((p) => procedureJsonLd(lang, p)), breadcrumbJsonLd([{ name: 'Home', path: pick(lang, '/', '/tr/') }, { name: pick(lang, 'Procedures', 'İşlemler'), path: proceduresIndexPath(lang) }])]}>
   <section class="wrap pt-16 pb-8 md:pt-24">
     <h1 class="text-5xl md:text-6xl">{pick(lang, 'Procedures', 'İşlemler')}</h1>
-    <p class="mt-6 max-w-[48ch] text-xl text-muted">{pick(lang, 'Everything Dr. Aksan operates on, in one place. Open a procedure to read who it may suit, recovery, risks and how to start.', 'Dr. Aksan’ın ameliyat ettiği her şey tek sayfada. Kimlere uygun olabileceğini, iyileşmeyi, riskleri ve nasıl başlayacağınızı görmek için bir işlemi açın.')}</p>
   </section>
   <div class="wrap pb-20 md:pb-28">
     {groups.map(([g, label]) => (
       <div class="mt-14 grid gap-4 md:grid-cols-12">
         <h2 class="text-2xl text-clay md:col-span-3 md:text-3xl">{label}</h2>
-        <div class="border-t border-line md:col-span-9">
-          {rendered.filter((p) => p.group === g).map((p) => (
-            <details id={p.slug} data-proc class="group scroll-mt-24 border-b border-line">
-              <summary class="grid cursor-pointer list-none grid-cols-[1fr_auto] items-baseline gap-x-6 gap-y-1 py-6 transition-colors duration-300 [&::-webkit-details-marker]:hidden sm:grid-cols-[3rem_1fr_auto]">
-                <span class="tnum hidden text-sm text-clay sm:block">{String(++n).padStart(2, '0')}</span>
-                <span>
-                  <span class="block font-display text-2xl transition-colors duration-300 group-hover:text-clay md:text-3xl">{p.title}</span>
-                  <span class="mt-1 block max-w-xl text-sm text-muted">{p.summary}</span>
-                </span>
-                <span aria-hidden="true" class="text-2xl leading-none text-clay transition-transform duration-300 ease-out group-open:rotate-45">+</span>
-              </summary>
-              <div class="pb-8 sm:pl-[4.5rem]">
-                <div class="prose-copy max-w-2xl space-y-4 [&_h2]:mt-6 [&_h2]:text-2xl [&_h2]:text-ink md:[&_h2]:text-2xl"><p.Content /></div>
-                <p class="mt-6 text-sm text-muted">{pick(lang, 'Performed by', 'Uygulayan')} <a class="underline" href={doctorHref}>Dr. Tolga Aksan</a>.</p>
-                <div class="mt-6"><WhatsAppButton lang={lang} procedure={p.title} /></div>
+        <ul class="border-t border-line md:col-span-9">
+          {all.filter((p) => p.group === g).map((p) => (
+            <li class="grid gap-1 border-b border-line py-6 sm:grid-cols-[3rem_1fr] sm:gap-6">
+              <span class="tnum hidden text-sm text-clay sm:block">{String(++n).padStart(2, '0')}</span>
+              <div>
+                <h3 class="font-display text-2xl md:text-3xl">{p.title}</h3>
+                <p class="mt-1 max-w-xl text-muted">{p.summary}</p>
               </div>
-            </details>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     ))}
+    <div class="mt-14 md:pl-[25%]"><WhatsAppButton lang={lang} /></div>
   </div>
 </Base>
-<script is:inline>
-  // Open the procedure named in the URL (#slug), also when the hash changes while on the page.
-  (function () {
-    function openHash() {
-      var id = decodeURIComponent(location.hash.slice(1));
-      if (!id) return;
-      var el = document.getElementById(id);
-      if (el && el.hasAttribute('data-proc')) { el.open = true; el.scrollIntoView(); }
-    }
-    openHash();
-    addEventListener('hashchange', openHash);
-  })();
-</script>
