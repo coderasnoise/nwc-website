@@ -26,3 +26,16 @@ describe('info pages', () => {
     expect(read('/tr/sonuclar/')).toMatch(/garanti/i);
   });
 });
+
+describe('journey page', () => {
+  const pages = [['/journey/', 'en', REVIEW_NOTICE, 13], ['/tr/yolculuk/', 'tr', REVIEW_NOTICE_TR, 13]] as const;
+  it('has 13 steps, four parts, image placeholders, the draft notice and no prices or forms', () => {
+    for (const [p, lang, notice, steps] of pages) {
+      const html = read(p);
+      expect(html, lang).toContain(notice);
+      expect((html.match(/id="part-0\d"/g) ?? []).length, lang).toBe(4);
+      expect((html.match(/<figure /g) ?? []).length, lang).toBe(steps);
+      expect(html).not.toMatch(/<form|€|£|\$\d|\bprice\b|\bfiyat\b/i);
+    }
+  });
+});

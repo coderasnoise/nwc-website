@@ -24,10 +24,10 @@ export const INFO_PAGES: InfoPage[] = [
     },
   },
   {
-    id: 'journey', draft: false,
+    id: 'journey', draft: true,
     slug: { en: 'journey', tr: 'yolculuk' },
-    title: { en: 'Your patient journey', tr: 'Hasta süreciniz' },
-    description: { en: 'How it works: from a free WhatsApp consultation to recovery.', tr: 'Süreç nasıl işler: ücretsiz WhatsApp konsültasyonundan iyileşmeye.' },
+    title: { en: 'Your Patient Journey', tr: 'Hasta Yolculuğunuz' },
+    description: { en: 'Your patient journey with North Western Clinic: from your first WhatsApp message to your recovery at home.', tr: 'North Western Clinic ile hasta yolculuğunuz: ilk WhatsApp mesajınızdan evinizdeki iyileşmenize kadar.' },
     body: {
       en: [
         { h: '1. Message us on WhatsApp' }, { p: 'Tell us what you have in mind and send a few photos if you like. The online consultation is free.' },
