@@ -32,10 +32,9 @@ describe('procedure pages', () => {
 });
 
 describe('doctor pages', () => {
-  it('mention only the Turkish board', () => {
+  it('make no credential or board claims', () => {
     const en = read('/doctor/');
-    expect(en).toMatch(/Turkish board/i);
-    for (const h of [en]) expect(h).not.toMatch(/ISAPS|ASPS|ABPS|American Board|FRCS|EBOPRAS/);
+    for (const h of [en]) expect(h).not.toMatch(/board|ISAPS|ASPS|ABPS|FRCS|EBOPRAS|sertifika/i);
     expect(existsSync('dist/doctor/index.html')).toBe(true);
   });
 });
