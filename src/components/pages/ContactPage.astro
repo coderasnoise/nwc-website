@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro';
+import ContactForm from '../ContactForm.astro';
+import WhatsAppButton from '../WhatsAppButton.astro';
+import { REVIEW_NOTICE, REVIEW_NOTICE_TR, site } from '../../config/site';
+import { pick, type Lang } from '../../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+---
+<Base lang={lang} title={pick(lang, 'Contact | North Western Clinic', 'İletişim | North Western Clinic')}
+  description={pick(lang, 'Send a message to North Western Clinic in Istanbul. The fastest way to reach us is WhatsApp.', 'İstanbul’daki North Western Clinic’e mesaj gönderin. Bize ulaşmanın en hızlı yolu WhatsApp’tır.')}
+  path={pick(lang, '/contact/', '/tr/iletisim/')} alternates={{ en: '/contact/', tr: '/tr/iletisim/' }}>
+  <section class="wrap grid gap-12 py-16 md:grid-cols-[1fr_1.3fr]">
+    <div>
+      <p class="mb-4 rounded-md bg-amber-50 px-3 py-2 text-sm text-amber-900">{pick(lang, REVIEW_NOTICE, REVIEW_NOTICE_TR)}</p>
+      <p class="eyebrow">{pick(lang, 'Contact', 'İletişim')}</p>
+      <h1 class="mt-3 text-4xl md:text-5xl">{pick(lang, 'We’d love to hear from you', 'Sizden haber almak isteriz')}</h1>
+      <p class="mt-6 text-muted">{pick(lang, 'We are here and always ready to help you. Let us know how we can help and we’ll get back to you.', 'Size yardımcı olmaya hazırız. Nasıl yardımcı olabileceğimizi yazın, size dönüş yapalım.')}</p>
+      <p class="mt-8 text-sm text-muted">{pick(lang, 'Prefer a quicker answer?', 'Daha hızlı yanıt mı istiyorsunuz?')}</p>
+      <div class="mt-3"><WhatsAppButton lang={lang} /></div>
+      <p class="mt-10 text-sm leading-7 text-muted">
+        <a href={`tel:${site.phoneDisplay.replaceAll(' ', '')}`}>{site.phoneDisplay}</a><br />
+        {site.address}
+      </p>
+    </div>
+    <div><ContactForm lang={lang} /></div>
+  </section>
+</Base>
