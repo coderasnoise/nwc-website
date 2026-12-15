@@ -12,8 +12,8 @@ const waText = (h: string) => waTexts(h).join(' | ');
 
 describe('procedure pages', () => {
   for (const slug of PROCEDURE_ORDER) {
-    it(`${slug} EN and TR`, () => {
-      for (const [lang, path] of [['en', `/procedures/${slug}/`], ['tr', `/tr/islemler/${slug}/`]] as const) {
+    it(`${slug} EN`, () => {
+      for (const [lang, path] of [['en', `/procedures/${slug}/`]] as const) {
         const html = read(path);
         expect(h1s(html), path).toBe(1);
         expect(html).toContain(`<html lang="${lang}"`);
@@ -24,20 +24,18 @@ describe('procedure pages', () => {
   }
   it('whatsapp text names the procedure', () => {
     expect(waText(read('/procedures/lip-lift/'))).toContain('Lip lift');
-    expect(waText(read('/tr/islemler/lip-lift/'))).toContain('Dudak kaldırma');
   });
   it('index pages list all procedures', () => {
-    for (const p of ['/procedures/', '/tr/islemler/'])
+    for (const p of ['/procedures/'])
       for (const s of PROCEDURE_ORDER) expect(read(p)).toContain(s);
   });
 });
 
 describe('doctor pages', () => {
   it('mention only the Turkish board', () => {
-    const en = read('/doctor/'), tr = read('/tr/doktor/');
+    const en = read('/doctor/');
     expect(en).toMatch(/Turkish board/i);
-    expect(tr).toMatch(/board sertifika/i);
-    for (const h of [en, tr]) expect(h).not.toMatch(/ISAPS|ASPS|ABPS|American Board|FRCS|EBOPRAS/);
+    for (const h of [en]) expect(h).not.toMatch(/ISAPS|ASPS|ABPS|American Board|FRCS|EBOPRAS/);
     expect(existsSync('dist/doctor/index.html')).toBe(true);
   });
 });

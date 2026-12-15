@@ -1,7 +1,0 @@
----
-import JourneyPage from '../../components/pages/JourneyPage.astro';
-import InfoPage from '../../components/pages/InfoPage.astro';
-import { INFO_PAGES } from '../../lib/info-pages';
-export function getStaticPaths() { return INFO_PAGES.map((p) => ({ params: { page: p.slug.tr }, props: { id: p.id } })); }
----
-{Astro.props.id === 'journey' ? <JourneyPage lang="tr" /> : <InfoPage lang="tr" id={Astro.props.id} />}

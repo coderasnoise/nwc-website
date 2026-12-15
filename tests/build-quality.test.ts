@@ -9,7 +9,7 @@ const files = walk('dist');
 const htmls = files.map((f) => [f, readFileSync(f, 'utf8')] as const);
 
 describe('build quality', () => {
-  it('builds the expected number of pages', () => expect(files.length).toBeGreaterThanOrEqual(40));
+  it('builds the expected number of pages', () => expect(files.length).toBeGreaterThanOrEqual(20));
   it('every page has lang, one h1, a title and a description', () => {
     for (const [f, h] of htmls) {
       expect(h, f).toMatch(/<html lang="(en|tr)"/);
@@ -34,7 +34,7 @@ describe('build quality', () => {
     for (const [f, h] of htmls) {
       expect(h, f).not.toMatch(/<script[^>]+src=/);
       expect(h, f).not.toMatch(/swedish|svenska|\/sv\//i);
-      if (!/dist\/(contact|tr\/iletisim)\/index\.html$/.test(f)) expect(h, f).not.toMatch(/<form|<input/i);
+      if (!/dist\/contact\/index\.html$/.test(f)) expect(h, f).not.toMatch(/<form|<input/i);
       expect(h, f).not.toMatch(/dental|hair transplant|saç ekimi|obesity|gastric/i);
       expect(h, f).not.toContain('nortwestern');
     }

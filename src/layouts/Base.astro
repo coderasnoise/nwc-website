@@ -17,7 +17,6 @@ interface Props {
 }
 const { lang, title, description, path, alternates = {}, jsonLd = [], noindex = false } = Astro.props;
 const canonical = new URL(path, site.url).href;
-const alt = alternates[lang === 'en' ? 'tr' : 'en'] ?? localePath(lang === 'en' ? 'tr' : 'en', '/');
 ---
 <!doctype html>
 <html lang={lang}>
@@ -30,8 +29,6 @@ const alt = alternates[lang === 'en' ? 'tr' : 'en'] ?? localePath(lang === 'en' 
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     {alternates.en && <link rel="alternate" hreflang="en" href={new URL(alternates.en, site.url).href} />}
-    {alternates.tr && <link rel="alternate" hreflang="tr" href={new URL(alternates.tr, site.url).href} />}
-    {alternates.en && <link rel="alternate" hreflang="x-default" href={new URL(alternates.en, site.url).href} />}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
@@ -43,7 +40,7 @@ const alt = alternates[lang === 'en' ? 'tr' : 'en'] ?? localePath(lang === 'en' 
   </head>
   <body class="font-sans antialiased">
     <a href="#main" class="sr-only rounded-md bg-ink px-5 py-3 text-sm text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50">{lang === 'en' ? 'Skip to content' : 'İçeriğe geç'}</a>
-    <Header lang={lang} altHref={alt} />
+    <Header lang={lang} />
     <main id="main"><slot /></main>
     <Footer lang={lang} />
     <div class="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-ivory px-4 pt-3 sm:hidden" style="padding-bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px))">

@@ -66,12 +66,12 @@ describe('handleContact', () => {
 });
 
 describe('contact pages', () => {
-  it.each([['/contact/', 'en', 'consent'], ['/tr/iletisim/', 'tr', 'consent']])('%s has the form and consent', (p, lang, c) => {
+  it.each([['/contact/', 'en', 'consent']])('%s has the form and consent', (p, lang, c) => {
     const h = readFileSync(`dist${p}index.html`, 'utf8');
     expect(h).toContain(`<html lang="${lang}"`);
     expect(h).toContain('action="/api/contact"');
     for (const n of ['firstName', 'lastName', 'phone', 'email', 'message', c, 'website']) expect(h).toContain(`name="${n}"`);
-    expect(h).toMatch(/href="\/(tr\/gizlilik|privacy)\/"/);
+    expect(h).toMatch(/href="\/privacy\/"/);
   });
 });
 
