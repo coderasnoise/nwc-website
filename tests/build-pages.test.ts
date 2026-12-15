@@ -31,6 +31,13 @@ describe('procedures page', () => {
 });
 
 describe('doctor pages', () => {
+  it('shows the intro video, not a placeholder', () => {
+    const html = read('/doctor/');
+    expect(html).toContain('<video');
+    expect(html).toContain('/video/dr-tolga-aksan-intro.mp4');
+    expect(html).not.toContain('Intro video placeholder');
+    expect(existsSync('dist/video/dr-tolga-aksan-intro.mp4')).toBe(true);
+  });
   it('make no credential or board claims', () => {
     const en = read('/doctor/');
     for (const h of [en]) expect(h).not.toMatch(/board|ISAPS|ASPS|ABPS|FRCS|EBOPRAS|sertifika/i);

@@ -20,7 +20,12 @@ const { Content } = await render(entry);
       <h1 class="text-5xl md:text-6xl">{entry.data.name}</h1>
       <p class="text-lg text-muted">{entry.data.title}</p>
       <div class="space-y-3"><Content /></div>
-      <div class="flex aspect-video items-center justify-center rounded-md border border-line bg-paper text-sm text-clay">{pick(lang, 'Intro video placeholder', 'Tanıtım videosu yer tutucu')}</div>
+      <video controls preload="metadata" playsinline poster="/video/dr-tolga-aksan-intro-poster.jpg" width="720" height="1280"
+        aria-label={pick(lang, 'Introduction video: Dr. Tolga Aksan', 'Tanıtım videosu: Dr. Tolga Aksan')}
+        class="mx-auto aspect-[9/16] w-full max-w-xs rounded-md border border-line bg-ink object-cover">
+        <source src="/video/dr-tolga-aksan-intro.mp4" type="video/mp4" />
+        {pick(lang, 'Your browser does not support video playback.', 'Tarayıcınız video oynatmayı desteklemiyor.')}
+      </video>
       <WhatsAppButton lang={lang} />
     </div>
   </div>
