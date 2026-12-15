@@ -11,6 +11,16 @@
       "permanent": true
     },
     {
+      "source": "/about",
+      "destination": "/doctor/",
+      "permanent": true
+    },
+    {
+      "source": "/about/",
+      "destination": "/doctor/",
+      "permanent": true
+    },
+    {
       "source": "/about-us",
       "destination": "/doctor/",
       "permanent": true
@@ -578,6 +588,11 @@
     {
       "source": "/procedures/body-surgery/",
       "destination": "/procedures/",
+      "permanent": true
+    },
+    {
+      "source": "/about/:path*",
+      "destination": "/doctor/",
       "permanent": true
     },
     {

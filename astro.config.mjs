@@ -25,7 +25,8 @@ export default defineConfig({
   },
   integrations: [
     parityCheck,
-    sitemap(),
+    // lastmod = build date: the site is rebuilt and redeployed whenever content changes.
+    sitemap({ lastmod: new Date() }),
     agentFiles(),
   ],
 });

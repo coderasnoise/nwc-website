@@ -9,6 +9,10 @@ describe('agent readiness', () => {
     for (const p of ['/', '/doctor/', '/procedures/', '/contact/', '/privacy/', '/terms/'])
       expect(xml).toContain(`<loc>https://northwesternclinic.com${p}</loc>`);
   });
+  it('sitemap.xml has a lastmod for every url', () => {
+    const xml = read('sitemap.xml');
+    expect((xml.match(/<loc>/g) ?? []).length).toBe((xml.match(/<lastmod>\d{4}-\d\d-\d\d/g) ?? []).length);
+  });
   it('robots.txt declares Sitemap and Content-Signal', () => {
     const r = read('robots.txt');
     expect(r).toMatch(/^Sitemap: https:\/\/northwesternclinic\.com\/sitemap\.xml$/m);
@@ -41,6 +45,7 @@ describe('agent readiness', () => {
   });
   it('home links about, contact and legal pages', () => {
     const html = read('index.html');
+    expect(html).toContain('href="/about/"');
     for (const h of ['/doctor/', '/contact/', '/privacy/', '/terms/']) expect(html).toContain(`href="${h}"`);
     expect(html).toMatch(/>About</);
   });
