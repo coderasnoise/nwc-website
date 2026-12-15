@@ -1,3 +1,5 @@
+import { removedDetailPaths } from './procedure-meta.ts';
+
 // Old WordPress URL -> new page. Never leave an old URL as a 404.
 const FACE: Record<string, string> = {
   'facelift-rhytidectomy': 'deep-plane-facelift',
@@ -28,8 +30,8 @@ const EXACT: Record<string, string> = {
   '/hotel-transfer': '/journey/',
   '/prices': '/journey/',
 };
-for (const [old, slug] of Object.entries(FACE)) EXACT[`/plasticsurgery/${old}`] = `/procedures/${slug}/`;
-for (const b of BODY) EXACT[`/plasticsurgery/${b}`] = '/procedures/body-surgery/';
+for (const old of Object.keys(FACE)) EXACT[`/plasticsurgery/${old}`] = '/procedures/';
+for (const b of BODY) EXACT[`/plasticsurgery/${b}`] = '/procedures/';
 for (const o of OTHER_SURGERY) EXACT[`/plasticsurgery/${o}`] = '/procedures/';
 
 // Prefix rules (everything below the prefix), checked after exact matches.
@@ -43,12 +45,15 @@ const PREFIX: [string, string][] = [
   ['/sv/', '/'],
 ];
 
+// Procedure detail pages were removed: each old URL goes to its procedures page.
+const REMOVED = Object.fromEntries(removedDetailPaths());
 const normalize = (p: string) => p.split('?')[0].split('#')[0].toLowerCase().replace(/\/+$/, '');
 
 export function resolveLegacyPath(path: string): string | null {
   const n = normalize(path);
   if (n === '/sv') return '/';
   if (EXACT[n]) return EXACT[n];
+  if (REMOVED[n]) return REMOVED[n];
   for (const [prefix, to] of PREFIX) if (`${n}/`.startsWith(prefix)) return to;
   return null;
 }
@@ -58,6 +63,7 @@ export function redirectRules(): string {
   for (const [from, to] of Object.entries(EXACT)) {
     lines.push(`${from} ${to} 301`, `${from}/ ${to} 301`);
   }
+  for (const [from, to] of removedDetailPaths()) lines.push(`${from} ${to} 301`, `${from}/ ${to} 301`);
   for (const [prefix, to] of PREFIX) lines.push(`${prefix}* ${to} 301`);
   return lines.join('\n') + '\n';
 }

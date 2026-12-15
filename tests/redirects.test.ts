@@ -3,11 +3,11 @@ import { resolveLegacyPath, redirectRules } from '../src/lib/redirects';
 
 describe('resolveLegacyPath', () => {
   it('maps facelift, case and slash insensitive', () => {
-    expect(resolveLegacyPath('/PlasticSurgery/Facelift-Rhytidectomy')).toBe('/procedures/deep-plane-facelift/');
-    expect(resolveLegacyPath('/plasticsurgery/neck-lift/')).toBe('/procedures/necklift/');
+    expect(resolveLegacyPath('/PlasticSurgery/Facelift-Rhytidectomy')).toBe('/procedures/');
+    expect(resolveLegacyPath('/plasticsurgery/neck-lift/')).toBe('/procedures/');
   });
   it('maps body procedures to body surgery', () => {
-    expect(resolveLegacyPath('/plasticsurgery/tummy-tuck-abdominoplasty/')).toBe('/procedures/body-surgery/');
+    expect(resolveLegacyPath('/plasticsurgery/tummy-tuck-abdominoplasty/')).toBe('/procedures/');
   });
   it('sends procedures we no longer feature to the index, never a 404', () => {
     expect(resolveLegacyPath('/plasticsurgery/rhinoplasty-nose-job/')).toBe('/procedures/');
@@ -27,12 +27,19 @@ describe('resolveLegacyPath', () => {
   });
   it('returns null for unknown and for already-valid paths', () => {
     expect(resolveLegacyPath('/totally/unknown/')).toBeNull();
-    expect(resolveLegacyPath('/procedures/lip-lift/')).toBeNull();
+    expect(resolveLegacyPath('/procedures/')).toBeNull();
+  });
+  it('sends removed procedure detail URLs to the procedures page', () => {
+    expect(resolveLegacyPath('/procedures/lip-lift/')).toBe('/procedures/');
+    expect(resolveLegacyPath('/tr/islemler/lip-lift')).toBe('/tr/islemler/');
+    const rules = redirectRules();
+    expect(rules).toContain('/procedures/lip-lift /procedures/ 301');
+    expect(rules).toContain('/tr/islemler/body-surgery/ /tr/islemler/ 301');
   });
   it('generates rules with both slash variants and no price words', () => {
     const rules = redirectRules();
-    expect(rules).toContain('/plasticsurgery/liposuction /procedures/body-surgery/ 301');
-    expect(rules).toContain('/plasticsurgery/liposuction/ /procedures/body-surgery/ 301');
+    expect(rules).toContain('/plasticsurgery/liposuction /procedures/ 301');
+    expect(rules).toContain('/plasticsurgery/liposuction/ /procedures/ 301');
     expect(rules).toContain('/sv/* / 301');
   });
 });

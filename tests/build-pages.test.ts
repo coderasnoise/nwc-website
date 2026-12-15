@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { PROCEDURE_ORDER } from '../src/lib/procedure-meta';
 
 const read = (p: string) => readFileSync(`dist${p}index.html`, 'utf8');
@@ -10,25 +10,28 @@ const waTexts = (h: string) =>
   );
 const waText = (h: string) => waTexts(h).join(' | ');
 
-describe('procedure pages', () => {
-  for (const slug of PROCEDURE_ORDER) {
-    it(`${slug} EN and TR`, () => {
-      for (const [lang, path] of [['en', `/procedures/${slug}/`], ['tr', `/tr/islemler/${slug}/`]] as const) {
-        const html = read(path);
-        expect(h1s(html), path).toBe(1);
-        expect(html).toContain(`<html lang="${lang}"`);
-        expect(waText(html).length, path).toBeGreaterThan(10);
-        expect(html).not.toMatch(/<form|€|\$\d|\bprice\b|\bfiyat\b/i);
-      }
+describe('procedures page', () => {
+  for (const [lang, path] of [['en', '/procedures/'], ['tr', '/tr/islemler/']] as const) {
+    it(`${lang}: one h1, every procedure inline, no forms or prices`, () => {
+      const html = read(path);
+      expect(h1s(html), path).toBe(1);
+      expect(html).toContain(`<html lang="${lang}"`);
+      for (const slug of PROCEDURE_ORDER) expect(html).toContain(`id="${slug}"`);
+      expect(html).not.toMatch(/<form|€|\$\d|\bprice\b|\bfiyat\b/i);
     });
   }
   it('whatsapp text names the procedure', () => {
-    expect(waText(read('/procedures/lip-lift/'))).toContain('Lip lift');
-    expect(waText(read('/tr/islemler/lip-lift/'))).toContain('Dudak kaldırma');
+    expect(waText(read('/procedures/'))).toContain('Lip lift');
+    expect(waText(read('/tr/islemler/'))).toContain('Dudak kaldırma');
   });
-  it('index pages list all procedures', () => {
-    for (const p of ['/procedures/', '/tr/islemler/'])
-      for (const s of PROCEDURE_ORDER) expect(read(p)).toContain(s);
+  it('detail pages no longer exist, and the sitemap does not list them', () => {
+    for (const slug of PROCEDURE_ORDER) {
+      expect(existsSync(`dist/procedures/${slug}/index.html`)).toBe(false);
+      expect(existsSync(`dist/tr/islemler/${slug}/index.html`)).toBe(false);
+    }
+    const sm = readdirSync('dist').filter((f) => /^sitemap-\d+\.xml$/.test(f)).map((f) => readFileSync(`dist/${f}`, 'utf8')).join('');
+    expect(sm).toContain('/procedures/');
+    for (const slug of PROCEDURE_ORDER) expect(sm).not.toContain(`/${slug}/`);
   });
 });
 

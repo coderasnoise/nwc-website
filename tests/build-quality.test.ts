@@ -9,7 +9,7 @@ const files = walk('dist');
 const htmls = files.map((f) => [f, readFileSync(f, 'utf8')] as const);
 
 describe('build quality', () => {
-  it('builds the expected number of pages', () => expect(files.length).toBeGreaterThanOrEqual(40));
+  it('builds the expected number of pages', () => expect(files.length).toBeGreaterThanOrEqual(25));
   it('every page has lang, one h1, a title and a description', () => {
     for (const [f, h] of htmls) {
       expect(h, f).toMatch(/<html lang="(en|tr)"/);
