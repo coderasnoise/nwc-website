@@ -17,6 +17,7 @@ const OTHER_SURGERY = [
 
 const EXACT: Record<string, string> = {
   '/sv': '/',
+  '/about': '/doctor/',
   '/about-us': '/doctor/',
   '/doctors': '/team/',
   '/doctors/dr-tolga-aksan': '/doctor/',
@@ -36,6 +37,7 @@ for (const o of OTHER_SURGERY) EXACT[`/plasticsurgery/${o}`] = '/procedures/';
 
 // Prefix rules (everything below the prefix), checked after exact matches.
 const PREFIX: [string, string][] = [
+  ['/about/', '/doctor/'],
   ['/about-us/', '/doctor/'],
   ['/doctors/', '/team/'],
   ['/patient-care-coordinators/', '/team/'],
