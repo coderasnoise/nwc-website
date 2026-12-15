@@ -1,6 +1,5 @@
 import { getCollection } from 'astro:content';
 import { site } from '../config/site';
-import { procedurePath } from '../lib/procedure-meta';
 
 export async function GET() {
   const procs = (await getCollection('procedures')).filter((e) => e.id.startsWith('en/'));
@@ -17,7 +16,7 @@ export async function GET() {
     `- [Blog](${site.url}/blog/)`,
     '',
     '## Procedures',
-    ...procs.map((e) => `- [${e.data.title}](${site.url}${procedurePath('en', e.id.split('/')[1])}): ${e.data.summary}`),
+    ...procs.map((e) => `- ${e.data.title}: ${e.data.summary}`),
     '',
     '## Contact',
     `- WhatsApp: https://wa.me/${site.whatsappNumber}`,

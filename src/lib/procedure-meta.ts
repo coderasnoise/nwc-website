@@ -42,11 +42,6 @@ export function sortBySlugOrder<T extends { slug: string }>(items: T[]): T[] {
   return [...items].sort((a, b) => rank(a.slug) - rank(b.slug));
 }
 
-/** Procedures no longer have their own pages: this is the anchor on the procedures page. */
-export function procedurePath(lang: Lang, slug: string): string {
-  return `${proceduresIndexPath(lang)}#${slug}`;
-}
-
 /** Former detail-page paths (no trailing slash), now redirected to the procedures page. */
 export function removedDetailPaths(): [string, string][] {
   return PROCEDURE_ORDER.map((slug) => [`/procedures/${slug}`, '/procedures/'] as [string, string]);

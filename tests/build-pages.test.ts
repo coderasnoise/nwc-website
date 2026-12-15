@@ -11,15 +11,16 @@ const waTexts = (h: string) =>
 const waText = (h: string) => waTexts(h).join(' | ');
 
 describe('procedures page', () => {
-  it('has one h1, shows every procedure inline, no forms or prices', () => {
+  it('has one h1, shows names and short descriptions only, no forms or prices', () => {
     const html = read('/procedures/');
     expect(h1s(html)).toBe(1);
     expect(html).toContain('<html lang="en"');
-    for (const slug of PROCEDURE_ORDER) expect(html).toContain(`id="${slug}"`);
+    for (const t of ['Deep plane facelift', 'Lip lift', 'Tummy tuck']) expect(html).toContain(t);
+    expect(html).not.toMatch(/Who it may suit|Recovery overview|<details|data-proc/);
     expect(html).not.toMatch(/<form|€|\$\d|\bprice\b|\bfiyat\b/i);
   });
-  it('whatsapp text names the procedure', () => {
-    expect(waText(read('/procedures/'))).toContain('Lip lift');
+  it('has a whatsapp link', () => {
+    expect(waText(read('/procedures/')).length).toBeGreaterThan(10);
   });
   it('detail pages no longer exist, and the sitemap does not list them', () => {
     for (const slug of PROCEDURE_ORDER) expect(existsSync(`dist/procedures/${slug}/index.html`)).toBe(false);
