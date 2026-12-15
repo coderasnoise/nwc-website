@@ -13,7 +13,7 @@ const PORT = Number(process.env.PORT) || 3000;
 const TYPES = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
   '.mjs': 'text/javascript; charset=utf-8', '.json': 'application/json', '.xml': 'application/xml',
-  '.txt': 'text/plain; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg',
+  '.txt': 'text/plain; charset=utf-8', '.md': 'text/markdown; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg',
   '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.avif': 'image/avif', '.gif': 'image/gif', '.ico': 'image/x-icon',
   '.woff': 'font/woff', '.woff2': 'font/woff2', '.mp4': 'video/mp4', '.webm': 'video/webm', '.pdf': 'application/pdf',
 };
@@ -48,6 +48,23 @@ function resolveFile(pathname) {
     if (existsSync(c) && statSync(c).isFile() && !c.endsWith('_redirects')) return c;
   }
   return null;
+}
+
+// Markdown for agents: `Accept: text/markdown` on a page serves its build-time index.md (see scripts/agent-files.mjs).
+function wantsMarkdown(req) {
+  const weights = {};
+  for (const part of String(req.headers.accept || '').split(',')) {
+    const [type, ...params] = part.trim().toLowerCase().split(';');
+    const q = params.map((x) => x.trim()).find((x) => x.startsWith('q='));
+    weights[type] = q ? Number(q.slice(2)) : 1;
+  }
+  return (weights['text/markdown'] ?? 0) > 0 && weights['text/markdown'] >= (weights['text/html'] ?? 0);
+}
+// RFC 8288 Link header for HTML pages: Markdown alternate, llms.txt and sitemap.
+function linkHeader(pathname) {
+  const links = ['</llms.txt>; rel="describedby"; type="text/plain"', '</sitemap.xml>; rel="sitemap"; type="application/xml"'];
+  if (pathname.endsWith('/')) links.unshift(`<${pathname}index.md>; rel="alternate"; type="text/markdown"`);
+  return links.join(', ');
 }
 
 function send(res, status, body, headers = {}) {
@@ -91,13 +108,21 @@ const server = createServer(async (req, res) => {
     const redirect = redirectFor(url.pathname.toLowerCase());
     if (redirect) return send(res, redirect[1], '', { Location: redirect[0] });
 
-    const file = resolveFile(url.pathname);
+    let file = resolveFile(url.pathname);
+    const isPage = file && file.endsWith('.html');
+    let markdown = false;
+    if (isPage && wantsMarkdown(req)) {
+      const md = file.replace(/\.html$/, '.md');
+      if (existsSync(md)) { file = md; markdown = true; }
+    }
     if (file) {
       const immutable = file.includes(`${sep}_astro${sep}`);
       res.writeHead(200, {
         'Content-Type': TYPES[extname(file)] || 'application/octet-stream',
         'Content-Length': statSync(file).size,
         'Cache-Control': immutable ? 'public, max-age=31536000, immutable' : 'public, max-age=300',
+        ...(isPage ? { Vary: 'Accept', Link: linkHeader(url.pathname.endsWith('/') || url.pathname.endsWith('.html') ? url.pathname : `${url.pathname}/`) } : {}),
+        ...(url.pathname.startsWith('/.well-known/') ? { 'Access-Control-Allow-Origin': '*' } : {}),
       });
       if (req.method === 'HEAD') return res.end();
       return createReadStream(file).pipe(res);

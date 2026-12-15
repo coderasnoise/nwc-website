@@ -1,6 +1,7 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import { readdirSync } from 'node:fs';
+import { agentFiles } from './scripts/agent-files.mjs';
 import { diffSlugs } from './src/lib/procedure-meta.ts';
 
 const parityCheck = {
@@ -25,5 +26,6 @@ export default defineConfig({
   integrations: [
     parityCheck,
     sitemap(),
+    agentFiles(),
   ],
 });
