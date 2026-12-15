@@ -1,0 +1,14 @@
+{
+  "serverInfo": {
+    "name": "northwesternclinic.com",
+    "title": "North Western Clinic website",
+    "version": "1.0.0"
+  },
+  "description": "Read-only informational website of North Western Clinic (Dr. Tolga Aksan, plastic surgeon, Istanbul). This site does not run a remote MCP server and has no MCP endpoint; the card only describes the site. Agents can read /llms.txt, /sitemap.xml and the Markdown version of any page (add index.md to its path, or send Accept: text/markdown). In-browser agents can use the WebMCP tools registered on each page (get_clinic_info, list_pages, open_page).",
+  "documentationUrl": "https://northwesternclinic.com/llms.txt",
+  "transport": { "type": "none", "note": "No MCP endpoint is offered." },
+  "capabilities": {
+    "tools": { "webmcp": ["get_clinic_info", "list_pages", "open_page"], "readOnly": true },
+    "resources": { "llmsTxt": "https://northwesternclinic.com/llms.txt", "sitemap": "https://northwesternclinic.com/sitemap.xml" }
+  }
+}

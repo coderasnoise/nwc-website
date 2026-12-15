@@ -35,7 +35,8 @@ describe('launch guard', () => {
   it('robots.txt allows crawling and points at the sitemap', () => {
     const robots = readFileSync('dist/robots.txt', 'utf8');
     expect(robots).not.toMatch(/Disallow: \//);
-    expect(robots).toContain('Sitemap: https://northwesternclinic.com/sitemap-index.xml');
+    expect(robots).toContain('Sitemap: https://northwesternclinic.com/sitemap.xml');
+    expect(robots).toContain('Content-Signal: search=yes, ai-train=no');
   });
 });
 

@@ -6,6 +6,7 @@ import WhatsAppButton from '../components/WhatsAppButton.astro';
 import { site } from '../config/site';
 import type { Lang } from '../i18n';
 import { localePath } from '../i18n';
+import { webmcpData, webmcpScript } from '../lib/agent';
 interface Props {
   lang: Lang;
   title: string;
@@ -17,6 +18,8 @@ interface Props {
 }
 const { lang, title, description, path, alternates = {}, jsonLd = [], noindex = false } = Astro.props;
 const canonical = new URL(path, site.url).href;
+const markdownHref = path.endsWith('/') ? `${path}index.md` : undefined;
+const webmcp = `${webmcpScript()}${JSON.stringify(webmcpData())});`;
 ---
 <!doctype html>
 <html lang={lang}>
@@ -29,6 +32,8 @@ const canonical = new URL(path, site.url).href;
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     {alternates.en && <link rel="alternate" hreflang="en" href={new URL(alternates.en, site.url).href} />}
+    {markdownHref && <link rel="alternate" type="text/markdown" href={markdownHref} />}
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
@@ -47,6 +52,7 @@ const canonical = new URL(path, site.url).href;
       <div class="flex justify-center"><WhatsAppButton lang={lang} /></div>
     </div>
     <div class="h-20 sm:hidden"></div>
+    <script is:inline set:html={webmcp} />
     <script is:inline>
       (function () {
         var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
