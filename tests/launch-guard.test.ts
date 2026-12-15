@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { site, REVIEW_NOTICE, REVIEW_NOTICE_TR } from '../src/config/site';
-import { redirectRules } from '../src/lib/redirects';
+import { redirectRules, vercelConfig, vercelJson } from '../src/lib/redirects';
 
 function walk(d: string): string[] {
   return readdirSync(d).flatMap((f) => (statSync(join(d, f)).isDirectory() ? walk(join(d, f)) : f === 'index.html' ? [join(d, f)] : []));
@@ -16,6 +16,14 @@ describe('redirect rules file', () => {
   });
   it('emitted public/_redirects matches the generator', () => {
     expect(readFileSync('public/_redirects', 'utf8')).toBe(redirectRules());
+  });
+  it('vercel.json matches the generator, all 301s, with the removed procedure pages covered', () => {
+    expect(readFileSync('vercel.json', 'utf8')).toBe(vercelJson());
+    const r = vercelConfig().redirects;
+    expect(r.every((x) => x.permanent && x.source !== x.destination)).toBe(true);
+    expect(r).toContainEqual({ source: '/procedures/lip-lift/', destination: '/procedures/', permanent: true });
+    expect(r).toContainEqual({ source: '/tr/islemler/lip-lift', destination: '/tr/islemler/', permanent: true });
+    expect(r).toContainEqual({ source: '/plasticsurgery/:path*', destination: '/procedures/', permanent: true });
   });
 });
 

@@ -1,0 +1,539 @@
+{
+  "redirects": [
+    {
+      "source": "/sv",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sv/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/about-us",
+      "destination": "/doctor/",
+      "permanent": true
+    },
+    {
+      "source": "/about-us/",
+      "destination": "/doctor/",
+      "permanent": true
+    },
+    {
+      "source": "/doctors",
+      "destination": "/team/",
+      "permanent": true
+    },
+    {
+      "source": "/doctors/",
+      "destination": "/team/",
+      "permanent": true
+    },
+    {
+      "source": "/doctors/dr-tolga-aksan",
+      "destination": "/doctor/",
+      "permanent": true
+    },
+    {
+      "source": "/doctors/dr-tolga-aksan/",
+      "destination": "/doctor/",
+      "permanent": true
+    },
+    {
+      "source": "/patient-care-coordinators",
+      "destination": "/team/",
+      "permanent": true
+    },
+    {
+      "source": "/patient-care-coordinators/",
+      "destination": "/team/",
+      "permanent": true
+    },
+    {
+      "source": "/plasticsurgery",
+      "destination": "/procedures/",
+      "permanent": true
+    },
+    {
+      "source": "/plasticsurgery/",
+      "destination": "/procedures/",
+      "permanent": true
+    },
+    {
+      "source": "/other-treatments",
+      "destination": "/procedures/",
+      "permanent": true
+    },
+    {
+      "source": "/other-treatments/",
+      "destination": "/procedures/",
+      "permanent": true
+    },
+    {
+      "source": "/patients",
+      "destination": "/reviews/",
+      "permanent": true
+    },
+    {
+      "source": "/patients/",
+      "destination": "/reviews/",
+      "permanent": true
+    },
+    {
+      "source": "/patient-guide",
+      "destination": "/journey/",
+      "permanent": true
+    },
+    {
+      "source": "/patient-guide/",
+      "destination": "/journey/",
+      "permanent": true
+    },
+    {
+      "source": "/faq",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/faq/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/before-after",
+      "destination": "/results/",
+      "permanent": true
+    },
+    {
+      "source": "/before-after/",
+      "destination": "/results/",
+      "permanent": true
+    },
+    {
+      "source": "/hotel-transfer",
+      "destination": "/journey/",
+      "permanent": true
+    },
+    {
+      "source": "/hotel-transfer/",
+      "destination": "/journey/",
+      "permanent": true
+    },
+    {
+      "source": "/prices",
+      "destination": "/journey/",
+      "permanent": true
+    },
+    {
+      "source": "/prices/",
+      "destination": "/journey/",
+      "permanent": true
+    },
+    {
+      "source": "/plasticsurgery/facelift-rhytidectomy",
+      "destination": "/procedures/",
+      "permanent": true
+    },
+    {
+      "source": "/plasticsurgery/facelift-rhytidectomy/",
+      "destination": "/procedures/",
+      "permanent": true
+    },
+    {
+      "source": "/plasticsurgery/neck-lift",
+      "destination": "/procedures/",
+      "permanent": true
+    },
+    {
+      "source": "/plasticsurgery/neck-lift/",
+      "destination": "/procedures/",
+      "permanent": true
+    },
+    {
+      "source": "/plasticsurgery/eyelid-surgery-blepharoplasty",
+      "destination": "/procedures/",
+      "permanent": true
+    },
+    {
+      "source": "/plasticsurgery/eyelid-surgery-blepharoplasty/",
+      "destination": "/procedures/",
+      "permanent": true
+    },
+    {
+      "source": "/plasticsurgery/forehead-lift-brow-lift",
+      "destination": "/procedures/",
+      "permanent": true
+    },
+    {
+      "source": "/plasticsurgery/forehead-lift-brow-lift/",
+      "destination": "/procedures/",
+      "permanent": true
+    },
+    {
+      "source": "/plasticsurgery/breast-augmentation",
+      "destination": "/procedures/",
+      "permanent": true
+    },
+    {
+      "source": "/plasticsurgery/breast-augmentation/",
+      "destination": "/procedures/",
+      "permanent": true
+    },
+    {
+      "source": "/plasticsurgery/breast-lift-mastopexy",
+      "destination": "/procedures/",
+      "permanent": true
+    },
+    {
+      "source": "/plasticsurgery/breast-lift-mastopexy/",
+      "destination": "/procedures/",
+      "permanent": true
+    },
+    {
+      "source": "/plasticsurgery/gynecomastia-surgery",
+      "destination": "/procedures/",
+      "permanent": true
+    },
+    {
+      "source": "/plasticsurgery/gynecomastia-surgery/",
+      "destination": "/procedures/",
+      "permanent": true
+    },
+    {
+      "source": "/plasticsurgery/liposuction",
+      "destination": "/procedures/",
+      "permanent": true
+    },
+    {
+      "source": "/plasticsurgery/liposuction/",
+      "destination": "/procedures/",
+      "permanent": true
+    },
+    {
+      "source": "/plasticsurgery/tummy-tuck-abdominoplasty",
+      "destination": "/procedures/",
+      "permanent": true
+    },
+    {
+      "source": "/plasticsurgery/tummy-tuck-abdominoplasty/",
+      "destination": "/procedures/",
+      "permanent": true
+    },
+    {
+      "source": "/plasticsurgery/arm-lift-brachioplasty",
+      "destination": "/procedures/",
+      "permanent": true
+    },
+    {
+      "source": "/plasticsurgery/arm-lift-brachioplasty/",
+      "destination": "/procedures/",
+      "permanent": true
+    },
+    {
+      "source": "/plasticsurgery/thigh-lift",
+      "destination": "/procedures/",
+      "permanent": true
+    },
+    {
+      "source": "/plasticsurgery/thigh-lift/",
+      "destination": "/procedures/",
+      "permanent": true
+    },
+    {
+      "source": "/plasticsurgery/buttock-augmentation-brazilian-butt-lift",
+      "destination": "/procedures/",
+      "permanent": true
+    },
+    {
+      "source": "/plasticsurgery/buttock-augmentation-brazilian-butt-lift/",
+      "destination": "/procedures/",
+      "permanent": true
+    },
+    {
+      "source": "/plasticsurgery/buttock-lift",
+      "destination": "/procedures/",
+      "permanent": true
+    },
+    {
+      "source": "/plasticsurgery/buttock-lift/",
+      "destination": "/procedures/",
+      "permanent": true
+    },
+    {
+      "source": "/plasticsurgery/mommy-makeover",
+      "destination": "/procedures/",
+      "permanent": true
+    },
+    {
+      "source": "/plasticsurgery/mommy-makeover/",
+      "destination": "/procedures/",
+      "permanent": true
+    },
+    {
+      "source": "/plasticsurgery/rhinoplasty-nose-job",
+      "destination": "/procedures/",
+      "permanent": true
+    },
+    {
+      "source": "/plasticsurgery/rhinoplasty-nose-job/",
+      "destination": "/procedures/",
+      "permanent": true
+    },
+    {
+      "source": "/plasticsurgery/chin-augmentation",
+      "destination": "/procedures/",
+      "permanent": true
+    },
+    {
+      "source": "/plasticsurgery/chin-augmentation/",
+      "destination": "/procedures/",
+      "permanent": true
+    },
+    {
+      "source": "/plasticsurgery/otoplasty-ear-surgery",
+      "destination": "/procedures/",
+      "permanent": true
+    },
+    {
+      "source": "/plasticsurgery/otoplasty-ear-surgery/",
+      "destination": "/procedures/",
+      "permanent": true
+    },
+    {
+      "source": "/plasticsurgery/dermal-fillers",
+      "destination": "/procedures/",
+      "permanent": true
+    },
+    {
+      "source": "/plasticsurgery/dermal-fillers/",
+      "destination": "/procedures/",
+      "permanent": true
+    },
+    {
+      "source": "/plasticsurgery/fat-transfer-fat-grafting",
+      "destination": "/procedures/",
+      "permanent": true
+    },
+    {
+      "source": "/plasticsurgery/fat-transfer-fat-grafting/",
+      "destination": "/procedures/",
+      "permanent": true
+    },
+    {
+      "source": "/plasticsurgery/labiaplasty",
+      "destination": "/procedures/",
+      "permanent": true
+    },
+    {
+      "source": "/plasticsurgery/labiaplasty/",
+      "destination": "/procedures/",
+      "permanent": true
+    },
+    {
+      "source": "/plasticsurgery/foot-aesthetic",
+      "destination": "/procedures/",
+      "permanent": true
+    },
+    {
+      "source": "/plasticsurgery/foot-aesthetic/",
+      "destination": "/procedures/",
+      "permanent": true
+    },
+    {
+      "source": "/procedures/deep-plane-facelift",
+      "destination": "/procedures/",
+      "permanent": true
+    },
+    {
+      "source": "/procedures/deep-plane-facelift/",
+      "destination": "/procedures/",
+      "permanent": true
+    },
+    {
+      "source": "/tr/islemler/deep-plane-facelift",
+      "destination": "/tr/islemler/",
+      "permanent": true
+    },
+    {
+      "source": "/tr/islemler/deep-plane-facelift/",
+      "destination": "/tr/islemler/",
+      "permanent": true
+    },
+    {
+      "source": "/procedures/necklift",
+      "destination": "/procedures/",
+      "permanent": true
+    },
+    {
+      "source": "/procedures/necklift/",
+      "destination": "/procedures/",
+      "permanent": true
+    },
+    {
+      "source": "/tr/islemler/necklift",
+      "destination": "/tr/islemler/",
+      "permanent": true
+    },
+    {
+      "source": "/tr/islemler/necklift/",
+      "destination": "/tr/islemler/",
+      "permanent": true
+    },
+    {
+      "source": "/procedures/temporal-lift",
+      "destination": "/procedures/",
+      "permanent": true
+    },
+    {
+      "source": "/procedures/temporal-lift/",
+      "destination": "/procedures/",
+      "permanent": true
+    },
+    {
+      "source": "/tr/islemler/temporal-lift",
+      "destination": "/tr/islemler/",
+      "permanent": true
+    },
+    {
+      "source": "/tr/islemler/temporal-lift/",
+      "destination": "/tr/islemler/",
+      "permanent": true
+    },
+    {
+      "source": "/procedures/upper-eyelid",
+      "destination": "/procedures/",
+      "permanent": true
+    },
+    {
+      "source": "/procedures/upper-eyelid/",
+      "destination": "/procedures/",
+      "permanent": true
+    },
+    {
+      "source": "/tr/islemler/upper-eyelid",
+      "destination": "/tr/islemler/",
+      "permanent": true
+    },
+    {
+      "source": "/tr/islemler/upper-eyelid/",
+      "destination": "/tr/islemler/",
+      "permanent": true
+    },
+    {
+      "source": "/procedures/lower-eyelid",
+      "destination": "/procedures/",
+      "permanent": true
+    },
+    {
+      "source": "/procedures/lower-eyelid/",
+      "destination": "/procedures/",
+      "permanent": true
+    },
+    {
+      "source": "/tr/islemler/lower-eyelid",
+      "destination": "/tr/islemler/",
+      "permanent": true
+    },
+    {
+      "source": "/tr/islemler/lower-eyelid/",
+      "destination": "/tr/islemler/",
+      "permanent": true
+    },
+    {
+      "source": "/procedures/browlift",
+      "destination": "/procedures/",
+      "permanent": true
+    },
+    {
+      "source": "/procedures/browlift/",
+      "destination": "/procedures/",
+      "permanent": true
+    },
+    {
+      "source": "/tr/islemler/browlift",
+      "destination": "/tr/islemler/",
+      "permanent": true
+    },
+    {
+      "source": "/tr/islemler/browlift/",
+      "destination": "/tr/islemler/",
+      "permanent": true
+    },
+    {
+      "source": "/procedures/lip-lift",
+      "destination": "/procedures/",
+      "permanent": true
+    },
+    {
+      "source": "/procedures/lip-lift/",
+      "destination": "/procedures/",
+      "permanent": true
+    },
+    {
+      "source": "/tr/islemler/lip-lift",
+      "destination": "/tr/islemler/",
+      "permanent": true
+    },
+    {
+      "source": "/tr/islemler/lip-lift/",
+      "destination": "/tr/islemler/",
+      "permanent": true
+    },
+    {
+      "source": "/procedures/body-surgery",
+      "destination": "/procedures/",
+      "permanent": true
+    },
+    {
+      "source": "/procedures/body-surgery/",
+      "destination": "/procedures/",
+      "permanent": true
+    },
+    {
+      "source": "/tr/islemler/body-surgery",
+      "destination": "/tr/islemler/",
+      "permanent": true
+    },
+    {
+      "source": "/tr/islemler/body-surgery/",
+      "destination": "/tr/islemler/",
+      "permanent": true
+    },
+    {
+      "source": "/about-us/:path*",
+      "destination": "/doctor/",
+      "permanent": true
+    },
+    {
+      "source": "/doctors/:path*",
+      "destination": "/team/",
+      "permanent": true
+    },
+    {
+      "source": "/patient-care-coordinators/:path*",
+      "destination": "/team/",
+      "permanent": true
+    },
+    {
+      "source": "/plasticsurgery/:path*",
+      "destination": "/procedures/",
+      "permanent": true
+    },
+    {
+      "source": "/other-treatments/:path*",
+      "destination": "/procedures/",
+      "permanent": true
+    },
+    {
+      "source": "/patient-guide/:path*",
+      "destination": "/journey/",
+      "permanent": true
+    },
+    {
+      "source": "/sv/:path*",
+      "destination": "/",
+      "permanent": true
+    }
+  ]
+}
