@@ -69,8 +69,8 @@ export const INFO_PAGES: InfoPage[] = [
     title: { en: 'The clinic', tr: 'Klinik' },
     description: { en: 'North Western Clinic in Üsküdar, Istanbul: address and contact.', tr: 'Üsküdar, İstanbul’daki North Western Clinic: adres ve iletişim.' },
     body: {
-      en: [{ p: 'North Western Clinic is in Acıbadem, Üsküdar, on the Asian side of Istanbul.' }, { p: 'Address: Acıbadem, Akasya AVM A2 Kule, Kat:36 Daire: 246, 34660 Üsküdar/İstanbul.' }, { p: 'The fastest way to reach us is WhatsApp.' }],
-      tr: [{ p: 'North Western Clinic, İstanbul’un Anadolu yakasında, Üsküdar Acıbadem’dedir.' }, { p: 'Adres: Acıbadem, Akasya AVM A2 Kule, Kat:36 Daire: 246, 34660 Üsküdar/İstanbul.' }, { p: 'Bize ulaşmanın en hızlı yolu WhatsApp’tır.' }],
+      en: [{ p: 'North Western Clinic is in Acıbadem, Üsküdar, on the Asian side of Istanbul.' }, { p: 'Address: Acıbadem, Akasya AVM A2 Kule, Kat:36 Daire: 246, 34660 Üsküdar/İstanbul.' }, { p: 'The fastest way to reach us is WhatsApp. You can also use the contact form.' }],
+      tr: [{ p: 'North Western Clinic, İstanbul’un Anadolu yakasında, Üsküdar Acıbadem’dedir.' }, { p: 'Adres: Acıbadem, Akasya AVM A2 Kule, Kat:36 Daire: 246, 34660 Üsküdar/İstanbul.' }, { p: 'Bize ulaşmanın en hızlı yolu WhatsApp’tır. İletişim formunu da kullanabilirsiniz.' }],
     },
   },
   {
@@ -79,8 +79,8 @@ export const INFO_PAGES: InfoPage[] = [
     title: { en: 'Privacy', tr: 'Gizlilik' },
     description: { en: 'How this website handles your data.', tr: 'Bu web sitesi verilerinizi nasıl ele alır.' },
     body: {
-      en: [{ h: 'What this site collects' }, { p: 'This website has no forms and does not store personal data itself. If you message us on WhatsApp, that conversation is handled in WhatsApp under its own terms.' }, { h: 'Medical information' }, { p: 'Please share medical details only in the private consultation.' }],
-      tr: [{ h: 'Bu site neleri toplar' }, { p: 'Bu web sitesinde form yoktur ve kişisel veri saklamaz. WhatsApp’tan yazarsanız görüşme WhatsApp’ın kendi koşullarıyla yürür.' }, { h: 'Sağlık bilgileri' }, { p: 'Sağlık bilgilerinizi lütfen yalnızca özel konsültasyonda paylaşın.' }],
+      en: [{ h: 'What this site collects' }, { p: 'This website does not store personal data itself. If you use the contact form, the name, phone number, email address and message you enter are sent by email to the clinic (clinic@northwesternclinic.com) through an email delivery service, and are used only to answer you. By ticking the consent box you also agree that any health information you choose to write is processed for that purpose. If you message us on WhatsApp, that conversation is handled in WhatsApp under its own terms.' }, { h: 'Medical information' }, { p: 'Please share medical details only in the private consultation, not in the contact form where possible.' }],
+      tr: [{ h: 'Bu site neleri toplar' }, { p: 'Bu web sitesi kişisel veri saklamaz. İletişim formunu kullanırsanız girdiğiniz ad, telefon, e-posta ve mesaj, bir e-posta gönderim hizmeti aracılığıyla kliniğin e-postasına (clinic@northwesternclinic.com) iletilir ve yalnızca size yanıt vermek için kullanılır. Onay kutusunu işaretleyerek, kendi isteğinizle yazdığınız sağlık bilgilerinin de bu amaçla işlenmesini kabul edersiniz. WhatsApp’tan yazarsanız görüşme WhatsApp’ın kendi koşullarıyla yürür.' }, { h: 'Sağlık bilgileri' }, { p: 'Sağlık bilgilerinizi lütfen mümkünse iletişim formunda değil, yalnızca özel konsültasyonda paylaşın.' }],
     },
   },
   {
