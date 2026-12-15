@@ -5,9 +5,9 @@ Astro static site, English + Turkish, WhatsApp-only conversion, doctor-first des
 Hard rules from the owner (Batuğ):
 - No prices anywhere. WhatsApp is the main action. The only form is the contact form (`/contact/`, `/tr/iletisim/`), added at Batuğ's request on 2026-12-12; it emails clinic@northwesternclinic.com via `functions/api/contact.ts`. No other forms.
 - Languages: English and Turkish only. No Swedish.
-- Credential shown: Turkish board certification only.
+- No credential or certification claims are shown (Turkish board mention removed on 2026-12-09 at Batuğ's request).
 - No dental, hair transplant or obesity pages.
-- Health-advertising and legal copy is draft: mark it "pending professional review".
+- Draft/"pending professional review" notices and noindex were removed for launch on 2026-12-15 at Batuğ's request. Do not re-add them unless he asks.
 - Never push to a live site or change the domain without asking Batuğ first. Open a PR only when it is ready for review.
 
 # Superpowers Orchestration & Token Optimization Protocol

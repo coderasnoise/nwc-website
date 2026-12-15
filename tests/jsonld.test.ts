@@ -23,7 +23,7 @@ describe('jsonld', () => {
     site.reviewLinks.aggregate = undefined;
   });
   it('uses absolute urls', () => {
-    expect(procedureJsonLd('tr', proc).url).toBe('https://northwesternclinic.com/tr/islemler/lip-lift/');
+    expect(procedureJsonLd('tr', proc).url).toBe('https://northwesternclinic.com/tr/islemler/');
     expect(breadcrumbJsonLd([{ name: 'Home', path: '/' }]).itemListElement[0].item).toBe('https://northwesternclinic.com/');
   });
 });

@@ -1,14 +1,39 @@
 ---
 import Base from '../../layouts/Base.astro';
-import ProcedureGrid from '../home/ProcedureGrid.astro';
-import { proceduresIndexPath } from '../../lib/procedures';
+import WhatsAppButton from '../WhatsAppButton.astro';
+import { getProcedures, proceduresIndexPath } from '../../lib/procedures';
 import { pick, type Lang } from '../../i18n';
+import { procedureJsonLd, breadcrumbJsonLd } from '../../lib/jsonld';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
+const all = await getProcedures(lang);
+const groups = [['face', pick(lang, 'Face', 'Yüz')], ['body', pick(lang, 'Body', 'Vücut')]] as const;
+let n = 0;
 ---
 <Base lang={lang} title={pick(lang, 'Procedures | Dr. Tolga Aksan | North Western Clinic', 'İşlemler | Dr. Tolga Aksan | North Western Clinic')}
   description={pick(lang, 'Facial rejuvenation and body surgery performed by Dr. Tolga Aksan in Istanbul.', 'Dr. Tolga Aksan tarafından İstanbul’da yapılan yüz gençleştirme ve vücut ameliyatları.')}
-  path={proceduresIndexPath(lang)} alternates={{ en: '/procedures/', tr: '/tr/islemler/' }}>
-  <h1 class="wrap pt-16 text-5xl md:text-6xl">{pick(lang, 'Procedures', 'İşlemler')}</h1>
-  <ProcedureGrid lang={lang} />
+  path={proceduresIndexPath(lang)} alternates={{ en: '/procedures/' }}
+  jsonLd={[...all.map((p) => procedureJsonLd(lang, p)), breadcrumbJsonLd([{ name: 'Home', path: pick(lang, '/', '/tr/') }, { name: pick(lang, 'Procedures', 'İşlemler'), path: proceduresIndexPath(lang) }])]}>
+  <section class="wrap pt-16 pb-8 md:pt-24">
+    <h1 class="text-5xl md:text-6xl">{pick(lang, 'Procedures', 'İşlemler')}</h1>
+  </section>
+  <div class="wrap pb-20 md:pb-28">
+    {groups.map(([g, label]) => (
+      <div class="mt-14 grid gap-4 md:grid-cols-12">
+        <h2 class="text-2xl text-clay md:col-span-3 md:text-3xl">{label}</h2>
+        <ul class="border-t border-line md:col-span-9">
+          {all.filter((p) => p.group === g).map((p) => (
+            <li class="grid gap-1 border-b border-line py-6 sm:grid-cols-[3rem_1fr] sm:gap-6">
+              <span class="tnum hidden text-sm text-clay sm:block">{String(++n).padStart(2, '0')}</span>
+              <div>
+                <h3 class="font-display text-2xl md:text-3xl">{p.title}</h3>
+                <p class="mt-1 max-w-xl text-muted">{p.summary}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+    <div class="mt-14 md:pl-[25%]"><WhatsAppButton lang={lang} /></div>
+  </div>
 </Base>

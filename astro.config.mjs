@@ -20,12 +20,12 @@ export default defineConfig({
   build: { format: 'directory' },
   i18n: {
     defaultLocale: 'en',
-    locales: ['en', 'tr'],
+    locales: ['en'],
     routing: { prefixDefaultLocale: false },
   },
   integrations: [
     parityCheck,
     tailwind(),
-    sitemap({ i18n: { defaultLocale: 'en', locales: { en: 'en', tr: 'tr' } } }),
+    sitemap(),
   ],
 });

@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import WhatsAppButton from '../WhatsAppButton.astro';
 import { INFO_PAGES, infoPagePath } from '../../lib/info-pages';
-import { REVIEW_NOTICE, REVIEW_NOTICE_TR, site } from '../../config/site';
+import { site } from '../../config/site';
 import { pick, type Lang } from '../../i18n';
 interface Props { lang: Lang; id: string }
 const { lang, id } = Astro.props;
@@ -11,7 +11,6 @@ const page = INFO_PAGES.find((p) => p.id === id)!;
 <Base lang={lang} title={`${page.title[lang]} | North Western Clinic`} description={page.description[lang]}
   path={infoPagePath(page, lang)} alternates={{ en: infoPagePath(page, 'en'), tr: infoPagePath(page, 'tr') }}>
   <article class="wrap max-w-3xl py-16">
-    {page.draft && <p class="mb-4 rounded-md bg-amber-50 px-3 py-2 text-sm text-amber-900">{pick(lang, REVIEW_NOTICE, REVIEW_NOTICE_TR)}</p>}
     <h1 class="text-4xl md:text-5xl">{page.title[lang]}</h1>
     <div class="mt-6 space-y-4 text-muted">
       {page.body[lang].map((b) => b.h ? <h2 class="pt-4 text-2xl">{b.h}</h2> : <p>{b.p}</p>)}

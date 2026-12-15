@@ -1,5 +1,5 @@
 ---
-title: "Necklift"
+title: "Deep plane neck lift"
 summary: "Tightens loose neck skin and muscle bands and refines the line between the jaw and neck."
 group: face
 order: 2
@@ -19,5 +19,3 @@ Every surgery carries risks, including bleeding, infection, scarring and results
 ## Your consultation
 
 Message us on WhatsApp for a free online consultation. You receive a personal surgery plan and quote there.
-
-*Draft: pending professional review*
