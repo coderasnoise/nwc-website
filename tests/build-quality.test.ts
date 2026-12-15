@@ -33,7 +33,8 @@ describe('build quality', () => {
   it('loads no third-party scripts or forbidden content anywhere', () => {
     for (const [f, h] of htmls) {
       expect(h, f).not.toMatch(/<script[^>]+src=/);
-      expect(h, f).not.toMatch(/<form|<input|swedish|svenska|\/sv\//i);
+      expect(h, f).not.toMatch(/swedish|svenska|\/sv\//i);
+      if (!/dist\/(contact|tr\/iletisim)\/index\.html$/.test(f)) expect(h, f).not.toMatch(/<form|<input/i);
       expect(h, f).not.toMatch(/dental|hair transplant|saç ekimi|obesity|gastric/i);
       expect(h, f).not.toContain('nortwestern');
     }

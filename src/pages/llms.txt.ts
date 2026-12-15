@@ -7,7 +7,7 @@ export async function GET() {
   const lines = [
     `# ${site.name}`,
     '',
-    `> Plastic surgery in Istanbul led by ${site.doctor.name}, a Turkish board-certified plastic surgeon. Facial rejuvenation and body contouring. Contact is through WhatsApp only: a free online consultation, then a personal surgery plan and quote. No prices are published.`,
+    `> Plastic surgery in Istanbul led by ${site.doctor.name}, a Turkish board-certified plastic surgeon. Facial rejuvenation and body contouring. Contact is through WhatsApp or the website contact form: a free online consultation, then a personal surgery plan and quote. No prices are published.`,
     '',
     '## Key pages',
     `- [Dr. Tolga Aksan](${site.url}/doctor/): surgeon profile (Turkish: ${site.url}/tr/doktor/)`,
@@ -21,6 +21,7 @@ export async function GET() {
     '',
     '## Contact',
     `- WhatsApp: https://wa.me/${site.whatsappNumber}`,
+    `- Contact form: ${site.url}/contact/ (Turkish: ${site.url}/tr/iletisim/)`,
     `- Address: ${site.address}`,
     '',
   ];

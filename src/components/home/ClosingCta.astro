@@ -8,6 +8,9 @@ const { lang } = Astro.props;
   <div data-reveal class="wrap">
     <h2 class="max-w-3xl text-5xl md:text-7xl">{pick(lang, 'Tell us what you have in mind.', 'Aklınızdakini bize yazın.')}</h2>
     <p class="mt-6 max-w-md text-muted">{pick(lang, 'Dr. Aksan will answer you personally on WhatsApp. The first consultation is free and online.', 'Dr. Aksan size WhatsApp’tan kişisel olarak yanıt verir. İlk konsültasyon ücretsiz ve online.')}</p>
-    <div class="mt-10"><WhatsAppButton lang={lang} /></div>
+    <div class="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
+      <WhatsAppButton lang={lang} />
+      <a class="link-u" href={pick(lang, '/contact/', '/tr/iletisim/')}>{pick(lang, 'Or send us a message', 'Veya bize mesaj gönderin')}</a>
+    </div>
   </div>
 </section>
