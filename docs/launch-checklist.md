@@ -6,7 +6,7 @@ Nothing here is done by the build. Do not change the domain or deploy until the 
 - [ ] Confirm the WhatsApp number and phone in `src/config/site.ts`; the clinic email is `clinic@northwesternclinic.com` (the old site's footer misspells it).
 - [ ] Contact form: on the host (Vercel: Project Settings > Environment Variables; Cloudflare Pages: Settings > Variables) set env vars `RESEND_API_KEY` (secret), `CONTACT_FROM` (a sender on a domain verified in Resend, e.g. `North Western Clinic <website@northwesternclinic.com>`) and optionally `CONTACT_TO`. Send one real test message. Have the clinic confirm the consent and privacy wording. Consider a Cloudflare rate-limiting rule on `/api/contact`.
 - [ ] Confirm statistics (9000+ operations, 16 years) and set `stats.unverified` to false.
-- [ ] Professional review of privacy, terms, procedure copy, results and medical-advertising wording (Turkey and target countries). Remove the "pending review" notices only after that.
+- [ ] Professional review of privacy, terms, procedure copy, results and medical-advertising wording (Turkey and target countries). (The visible "pending review" notices were removed at Batuğ's request on 2026-12-15.)
 - [ ] Replace placeholders with real portrait, photos and video (see `content-needed.md`).
 - [ ] Add real Trustpilot and Google review links (and approved quotes). Set `reviewLinks.aggregate` only if the numbers are accurate and allowed.
 - [ ] Run the blog import where the old site is reachable: `node scripts/import-wp-blog.mjs https://northwesternclinic.com src/content/blog/en`; review, update and set `draft: false` per post. Add Turkish versions.
