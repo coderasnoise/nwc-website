@@ -1,0 +1,155 @@
+---
+import Base from '../../layouts/Base.astro';
+import WhatsAppButton from '../WhatsAppButton.astro';
+import { INFO_PAGES, infoPagePath } from '../../lib/info-pages';
+import { JOURNEY } from '../../lib/journey';
+import { REVIEW_NOTICE, REVIEW_NOTICE_TR } from '../../config/site';
+import { pick, type Lang } from '../../i18n';
+import { breadcrumbJsonLd } from '../../lib/jsonld';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const page = INFO_PAGES.find((p) => p.id === 'journey')!;
+const j = JOURNEY[lang];
+const doctorPath = pick(lang, '/doctor/', '/tr/doktor/');
+const stayStyle = { hospital: 'bg-navy text-white', hotel: 'bg-navy-100 text-navy', depart: 'bg-paper text-clay', home: 'bg-paper text-clay' } as const;
+---
+<Base lang={lang} title={`${j.hero.title} | North Western Clinic`} description={page.description[lang]}
+  path={infoPagePath(page, lang)} alternates={{ en: infoPagePath(page, 'en'), tr: infoPagePath(page, 'tr') }}
+  jsonLd={[breadcrumbJsonLd([{ name: 'Home', path: pick(lang, '/', '/tr/') }, { name: j.hero.title, path: infoPagePath(page, lang) }])]}>
+  <div class="wrap pt-10">
+    {page.draft && <p class="rounded-md bg-amber-50 px-3 py-2 text-sm text-amber-900">{pick(lang, REVIEW_NOTICE, REVIEW_NOTICE_TR)}</p>}
+  </div>
+
+  <header class="wrap section !pb-12 md:!pb-16">
+    <div class="grid gap-8 md:grid-cols-12">
+      <div class="md:col-span-8">
+        <h1 class="!text-5xl sm:!text-6xl lg:!text-7xl">{j.hero.title}</h1>
+        <p class="mt-6 font-display text-2xl text-navy md:text-3xl">{j.hero.sub}</p>
+      </div>
+      <div class="space-y-4 text-muted md:col-span-10">{j.hero.intro.map((t) => <p>{t}</p>)}</div>
+    </div>
+    <nav aria-label={j.ui.chapters} class="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      {j.chapters.map((c) => (
+        <a href={`#part-${c.n}`} class="group rounded-md border border-line p-5 transition-colors duration-300 ease-out [@media(hover:hover)]:hover:border-navy">
+          <span class="font-display text-3xl text-clay">{c.n}</span>
+          <span class="mt-2 block font-display text-xl text-ink">{c.title}</span>
+          <span class="mt-2 block text-sm text-muted">{c.summary}</span>
+        </a>
+      ))}
+    </nav>
+  </header>
+
+  {j.chapters.map((c) => (
+    <section id={`part-${c.n}`} class="scroll-mt-24 border-t border-line py-16 md:py-24" aria-labelledby={`part-${c.n}-h`}>
+      <div class="wrap">
+        <div class="grid gap-4 md:grid-cols-12">
+          <p class="eyebrow md:col-span-3">{pick(lang, 'Part', 'Bölüm')} {c.n}</p>
+          <h2 id={`part-${c.n}-h`} class="md:col-span-8">{c.title}</h2>
+        </div>
+        <ol class="mt-14 space-y-20 md:space-y-28">
+          {c.steps.map((s) => (
+            <li data-reveal class={`grid gap-8 md:grid-cols-12 md:gap-x-12 md:gap-y-6 ${s.feature ? "" : "md:grid-rows-[auto_1fr]"}`}>
+              <div class={s.feature ? 'md:col-span-12' : 'md:col-span-7'}>
+                <div class="flex items-baseline gap-4">
+                  <span class="font-display text-5xl text-clay/70 tnum">{s.n}</span>
+                  <h3 class="text-3xl md:text-4xl">{s.title}</h3>
+                </div>
+                <p class="mt-3 font-display text-lg italic text-navy">{s.tag}</p>
+              </div>
+              <figure role="img" aria-label={`${j.ui.placeholder}: ${s.image}`}
+                class={`order-last flex flex-col items-center justify-center gap-2 rounded-md border border-dashed border-line bg-paper p-6 text-center text-sm text-muted ${s.feature ? 'aspect-[4/3] md:order-none md:col-span-12 md:aspect-[21/9]' : 'aspect-[4/3] md:col-span-5 md:row-span-2 md:row-start-1 md:col-start-8 md:aspect-[4/3]'}`}>
+                <span class="eyebrow">{j.ui.placeholder}</span>
+                <span class="max-w-sm">{s.image}</span>
+                <span class="text-xs text-clay">{j.ui.draftImages}</span>
+              </figure>
+              <div class={`space-y-4 text-muted ${s.feature ? 'md:col-span-8' : 'md:col-span-7'}`}>
+                {s.blocks.map((b) =>
+                  'p' in b ? <p>{b.p}</p>
+                  : 'ul' in b ? <ul class="list-disc space-y-1.5 pl-5 marker:text-clay">{b.ul.map((i) => <li>{i}</li>)}</ul>
+                  : <p class="font-semibold text-ink">{b.strong}</p>)}
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  ))}
+
+  <section class="section bg-paper" aria-labelledby="glance-h">
+    <div class="wrap">
+      <h2 id="glance-h">{j.glance.title}</h2>
+      <p class="mt-3 font-display text-xl text-navy">{j.glance.sub}</p>
+      <div role="table" aria-label={j.glance.title} class="mt-10 border-t border-line">
+        <div role="row" class="hidden grid-cols-12 gap-6 border-b border-line py-3 text-xs font-medium uppercase tracking-widest text-clay md:grid">
+          <span role="columnheader" class="col-span-2">{j.glance.head[0]}</span>
+          <span role="columnheader" class="col-span-7">{j.glance.head[1]}</span>
+          <span role="columnheader" class="col-span-3">{j.glance.head[2]}</span>
+        </div>
+        {j.glance.rows.map((r) => (
+          <div role="row" class="grid gap-x-6 gap-y-2 border-b border-line py-5 md:grid-cols-12 md:items-center">
+            <span role="cell" class="font-display text-xl text-ink md:col-span-2">{r.day}</span>
+            <span role="cell" class="text-muted md:col-span-7">{r.text}</span>
+            <span role="cell" class="md:col-span-3"><span class={`inline-block rounded-full px-3 py-1 text-sm ${stayStyle[r.kind]}`}>{r.stay}</span></span>
+          </div>
+        ))}
+      </div>
+      <p class="mt-6 text-sm italic text-muted">{j.glance.note}</p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="alone-h">
+    <div class="wrap grid gap-10 md:grid-cols-12">
+      <div class="space-y-4 md:col-span-6">
+        <h2 id="alone-h">{j.alone.title}</h2>
+        <p class="font-display text-xl text-navy">{j.alone.sub}</p>
+        <div class="space-y-3 pt-2 text-muted">{j.alone.intro.map((t) => <p>{t}</p>)}</div>
+      </div>
+      <div class="md:col-span-5 md:col-start-8">
+        <ul class="divide-y divide-line border-y border-line">
+          {j.alone.list.map((i) => <li class="flex gap-3 py-3 text-ink"><span aria-hidden="true" class="mt-0.5 text-clay">✓</span>{i}</li>)}
+        </ul>
+        <p class="mt-6 text-muted">{j.alone.outro}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-ink text-white" aria-labelledby="inc-h">
+    <div class="wrap">
+      <h2 id="inc-h" class="!text-white">{j.included.title}</h2>
+      <div class="mt-12 grid gap-6 md:grid-cols-3">
+        {j.included.cols.map((c) => (
+          <div class="rounded-md border border-white/20 p-7">
+            <svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="text-white/70">
+              {c.icon === 'medical' && <path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z" />}
+              {c.icon === 'travel' && <path d="M2 16l20-8-8 14-3-6zM11 16l-3 4" />}
+              {c.icon === 'support' && <path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.800-8 11-8 11z" />}
+            </svg>
+            <h3 class="mt-5 text-2xl !text-white">{c.title}</h3>
+            <ul class="mt-5 space-y-2.5 text-sm text-white/80">
+              {c.items.map((i) => <li class="flex gap-2.5"><span aria-hidden="true" class="text-white/50">✓</span>{i}</li>)}
+            </ul>
+          </div>
+        ))}
+      </div>
+      <p class="mt-8 text-sm italic text-white/70">{j.included.note}</p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="cta-h">
+    <div class="wrap grid gap-10 md:grid-cols-12">
+      <div class="space-y-4 md:col-span-6">
+        <h2 id="cta-h">{j.cta.title}</h2>
+        <p class="font-display text-xl text-navy">{j.cta.sub}</p>
+        <div class="space-y-3 pt-2 text-muted">{j.cta.body.map((t) => <p>{t}</p>)}</div>
+        <div class="flex flex-wrap gap-3 pt-4">
+          <WhatsAppButton lang={lang} label={j.cta.whatsapp} />
+          <a href={doctorPath} class="inline-flex items-center justify-center rounded-md border border-ink px-6 py-3 text-base font-medium text-ink transition-colors duration-300 ease-out [@media(hover:hover)]:hover:bg-ink [@media(hover:hover)]:hover:text-white">{j.cta.doctor}</a>
+        </div>
+      </div>
+      <div class="flex flex-col justify-center md:col-span-5 md:col-start-8">
+        <p class="font-display text-3xl leading-tight text-ink md:text-4xl">{j.slogan.map((l) => <span class="block">{l}</span>)}</p>
+        <p class="mt-6 text-sm font-semibold text-clay">{j.signoff}</p>
+      </div>
+    </div>
+  </section>
+</Base>

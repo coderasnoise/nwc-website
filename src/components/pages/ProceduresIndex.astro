@@ -20,7 +20,7 @@ let n = 0;
 ---
 <Base lang={lang} title={pick(lang, 'Procedures | Dr. Tolga Aksan | North Western Clinic', 'İşlemler | Dr. Tolga Aksan | North Western Clinic')}
   description={pick(lang, 'Facial rejuvenation and body surgery performed by Dr. Tolga Aksan in Istanbul.', 'Dr. Tolga Aksan tarafından İstanbul’da yapılan yüz gençleştirme ve vücut ameliyatları.')}
-  path={proceduresIndexPath(lang)} alternates={{ en: '/procedures/', tr: '/tr/islemler/' }}
+  path={proceduresIndexPath(lang)} alternates={{ en: '/procedures/' }}
   jsonLd={[...all.map((p) => procedureJsonLd(lang, p)), breadcrumbJsonLd([{ name: 'Home', path: pick(lang, '/', '/tr/') }, { name: pick(lang, 'Procedures', 'İşlemler'), path: proceduresIndexPath(lang) }])]}>
   <section class="wrap pt-16 pb-8 md:pt-24">
     <h1 class="text-5xl md:text-6xl">{pick(lang, 'Procedures', 'İşlemler')}</h1>

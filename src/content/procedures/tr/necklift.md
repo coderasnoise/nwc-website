@@ -1,5 +1,5 @@
 ---
-title: "Boyun germe"
+title: "Derin plan boyun germe"
 summary: "Boyundaki sarkmış cildi ve kas bantlarını sıkılaştırır, çene ile boyun arasındaki çizgiyi belirginleştirir."
 group: face
 order: 2

@@ -1,0 +1,18 @@
+---
+import { site } from '../config/site';
+import { pick, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const { handle, url } = site.instagram;
+---
+<section class="section border-t border-line">
+  <div class="wrap grid gap-10 md:grid-cols-12">
+    <div data-reveal class="md:col-span-3"><p class="eyebrow">Instagram</p></div>
+    <div data-reveal style="--d:100ms" class="md:col-span-9">
+      <h2 class="max-w-[22ch]">{pick(lang, 'Follow the clinic on Instagram.', 'Klinik Instagram’da.')}</h2>
+      <p class="mt-4"><a href={url} rel="noopener" target="_blank" class="link-u">@{handle} ↗</a></p>
+      <iframe src={`${url}embed`} title={`Instagram @${handle}`} loading="lazy" scrolling="no" width="400" height="480"
+        class="mt-8 w-full max-w-[400px] rounded-md border border-line bg-white" style="min-height:480px"></iframe>
+    </div>
+  </div>
+</section>

@@ -31,10 +31,7 @@ describe('resolveLegacyPath', () => {
   });
   it('sends removed procedure detail URLs to the procedures page', () => {
     expect(resolveLegacyPath('/procedures/lip-lift/')).toBe('/procedures/');
-    expect(resolveLegacyPath('/tr/islemler/lip-lift')).toBe('/tr/islemler/');
-    const rules = redirectRules();
-    expect(rules).toContain('/procedures/lip-lift /procedures/ 301');
-    expect(rules).toContain('/tr/islemler/body-surgery/ /tr/islemler/ 301');
+    expect(redirectRules()).toContain('/procedures/lip-lift /procedures/ 301');
   });
   it('generates rules with both slash variants and no price words', () => {
     const rules = redirectRules();

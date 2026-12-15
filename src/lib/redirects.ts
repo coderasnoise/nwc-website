@@ -45,7 +45,7 @@ const PREFIX: [string, string][] = [
   ['/sv/', '/'],
 ];
 
-// Procedure detail pages were removed: each old URL goes to its procedures page.
+// Procedure detail pages were removed: each old URL goes to the procedures page.
 const REMOVED = Object.fromEntries(removedDetailPaths());
 const normalize = (p: string) => p.split('?')[0].split('#')[0].toLowerCase().replace(/\/+$/, '');
 

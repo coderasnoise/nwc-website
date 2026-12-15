@@ -351,16 +351,6 @@
       "permanent": true
     },
     {
-      "source": "/tr/islemler/deep-plane-facelift",
-      "destination": "/tr/islemler/",
-      "permanent": true
-    },
-    {
-      "source": "/tr/islemler/deep-plane-facelift/",
-      "destination": "/tr/islemler/",
-      "permanent": true
-    },
-    {
       "source": "/procedures/necklift",
       "destination": "/procedures/",
       "permanent": true
@@ -368,16 +358,6 @@
     {
       "source": "/procedures/necklift/",
       "destination": "/procedures/",
-      "permanent": true
-    },
-    {
-      "source": "/tr/islemler/necklift",
-      "destination": "/tr/islemler/",
-      "permanent": true
-    },
-    {
-      "source": "/tr/islemler/necklift/",
-      "destination": "/tr/islemler/",
       "permanent": true
     },
     {
@@ -391,16 +371,6 @@
       "permanent": true
     },
     {
-      "source": "/tr/islemler/temporal-lift",
-      "destination": "/tr/islemler/",
-      "permanent": true
-    },
-    {
-      "source": "/tr/islemler/temporal-lift/",
-      "destination": "/tr/islemler/",
-      "permanent": true
-    },
-    {
       "source": "/procedures/upper-eyelid",
       "destination": "/procedures/",
       "permanent": true
@@ -408,16 +378,6 @@
     {
       "source": "/procedures/upper-eyelid/",
       "destination": "/procedures/",
-      "permanent": true
-    },
-    {
-      "source": "/tr/islemler/upper-eyelid",
-      "destination": "/tr/islemler/",
-      "permanent": true
-    },
-    {
-      "source": "/tr/islemler/upper-eyelid/",
-      "destination": "/tr/islemler/",
       "permanent": true
     },
     {
@@ -431,16 +391,6 @@
       "permanent": true
     },
     {
-      "source": "/tr/islemler/lower-eyelid",
-      "destination": "/tr/islemler/",
-      "permanent": true
-    },
-    {
-      "source": "/tr/islemler/lower-eyelid/",
-      "destination": "/tr/islemler/",
-      "permanent": true
-    },
-    {
       "source": "/procedures/browlift",
       "destination": "/procedures/",
       "permanent": true
@@ -448,16 +398,6 @@
     {
       "source": "/procedures/browlift/",
       "destination": "/procedures/",
-      "permanent": true
-    },
-    {
-      "source": "/tr/islemler/browlift",
-      "destination": "/tr/islemler/",
-      "permanent": true
-    },
-    {
-      "source": "/tr/islemler/browlift/",
-      "destination": "/tr/islemler/",
       "permanent": true
     },
     {
@@ -471,13 +411,163 @@
       "permanent": true
     },
     {
-      "source": "/tr/islemler/lip-lift",
-      "destination": "/tr/islemler/",
+      "source": "/procedures/fat-transfer",
+      "destination": "/procedures/",
       "permanent": true
     },
     {
-      "source": "/tr/islemler/lip-lift/",
-      "destination": "/tr/islemler/",
+      "source": "/procedures/fat-transfer/",
+      "destination": "/procedures/",
+      "permanent": true
+    },
+    {
+      "source": "/procedures/rhinoplasty",
+      "destination": "/procedures/",
+      "permanent": true
+    },
+    {
+      "source": "/procedures/rhinoplasty/",
+      "destination": "/procedures/",
+      "permanent": true
+    },
+    {
+      "source": "/procedures/earlobe-reduction",
+      "destination": "/procedures/",
+      "permanent": true
+    },
+    {
+      "source": "/procedures/earlobe-reduction/",
+      "destination": "/procedures/",
+      "permanent": true
+    },
+    {
+      "source": "/procedures/forehead-reduction",
+      "destination": "/procedures/",
+      "permanent": true
+    },
+    {
+      "source": "/procedures/forehead-reduction/",
+      "destination": "/procedures/",
+      "permanent": true
+    },
+    {
+      "source": "/procedures/chin-implant",
+      "destination": "/procedures/",
+      "permanent": true
+    },
+    {
+      "source": "/procedures/chin-implant/",
+      "destination": "/procedures/",
+      "permanent": true
+    },
+    {
+      "source": "/procedures/buccal-fat-removal",
+      "destination": "/procedures/",
+      "permanent": true
+    },
+    {
+      "source": "/procedures/buccal-fat-removal/",
+      "destination": "/procedures/",
+      "permanent": true
+    },
+    {
+      "source": "/procedures/tummy-tuck",
+      "destination": "/procedures/",
+      "permanent": true
+    },
+    {
+      "source": "/procedures/tummy-tuck/",
+      "destination": "/procedures/",
+      "permanent": true
+    },
+    {
+      "source": "/procedures/lipo-360",
+      "destination": "/procedures/",
+      "permanent": true
+    },
+    {
+      "source": "/procedures/lipo-360/",
+      "destination": "/procedures/",
+      "permanent": true
+    },
+    {
+      "source": "/procedures/breast-augmentation",
+      "destination": "/procedures/",
+      "permanent": true
+    },
+    {
+      "source": "/procedures/breast-augmentation/",
+      "destination": "/procedures/",
+      "permanent": true
+    },
+    {
+      "source": "/procedures/breast-lift",
+      "destination": "/procedures/",
+      "permanent": true
+    },
+    {
+      "source": "/procedures/breast-lift/",
+      "destination": "/procedures/",
+      "permanent": true
+    },
+    {
+      "source": "/procedures/breast-lift-with-implants",
+      "destination": "/procedures/",
+      "permanent": true
+    },
+    {
+      "source": "/procedures/breast-lift-with-implants/",
+      "destination": "/procedures/",
+      "permanent": true
+    },
+    {
+      "source": "/procedures/breast-reduction",
+      "destination": "/procedures/",
+      "permanent": true
+    },
+    {
+      "source": "/procedures/breast-reduction/",
+      "destination": "/procedures/",
+      "permanent": true
+    },
+    {
+      "source": "/procedures/breast-implant-exchange-or-removal",
+      "destination": "/procedures/",
+      "permanent": true
+    },
+    {
+      "source": "/procedures/breast-implant-exchange-or-removal/",
+      "destination": "/procedures/",
+      "permanent": true
+    },
+    {
+      "source": "/procedures/bbl",
+      "destination": "/procedures/",
+      "permanent": true
+    },
+    {
+      "source": "/procedures/bbl/",
+      "destination": "/procedures/",
+      "permanent": true
+    },
+    {
+      "source": "/procedures/arm-lift",
+      "destination": "/procedures/",
+      "permanent": true
+    },
+    {
+      "source": "/procedures/arm-lift/",
+      "destination": "/procedures/",
+      "permanent": true
+    },
+    {
+      "source": "/procedures/inner-thigh-lift",
+      "destination": "/procedures/",
+      "permanent": true
+    },
+    {
+      "source": "/procedures/inner-thigh-lift/",
+      "destination": "/procedures/",
       "permanent": true
     },
     {
@@ -488,16 +578,6 @@
     {
       "source": "/procedures/body-surgery/",
       "destination": "/procedures/",
-      "permanent": true
-    },
-    {
-      "source": "/tr/islemler/body-surgery",
-      "destination": "/tr/islemler/",
-      "permanent": true
-    },
-    {
-      "source": "/tr/islemler/body-surgery/",
-      "destination": "/tr/islemler/",
       "permanent": true
     },
     {

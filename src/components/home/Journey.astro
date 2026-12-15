@@ -3,10 +3,10 @@ import { pick, type Lang } from '../../i18n';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const steps = [
-  [pick(lang, 'A message', 'Bir mesaj'), pick(lang, 'Write to us on WhatsApp. The first consultation is free and online.', 'WhatsApp’tan yazın. İlk konsültasyon ücretsiz ve online.')],
-  [pick(lang, 'Your plan', 'Planınız'), pick(lang, 'Dr. Aksan looks at your photos and prepares a surgery plan for you personally.', 'Dr. Aksan fotoğraflarınıza bakar ve size özel bir ameliyat planı hazırlar.')],
-  [pick(lang, 'Istanbul', 'İstanbul'), pick(lang, 'You travel only once you have decided to go ahead.', 'Yalnızca karar verdikten sonra yola çıkarsınız.')],
-  [pick(lang, 'Afterwards', 'Sonrası'), pick(lang, 'Aftercare and check-ups are agreed with you before you leave.', 'Bakım ve kontroller, ayrılmadan önce sizinle konuşulur.')],
+  [pick(lang, 'Message us', 'Bize yazın'), pick(lang, 'Tell our team what you’re considering on WhatsApp. We’ll guide you on what information and photos to share.', 'Düşündüğünüz işlemi WhatsApp’tan ekibimize iletin. Hangi bilgi ve fotoğrafları paylaşmanız gerektiğini size söyleyelim.')],
+  [pick(lang, 'Review your options', 'Seçeneklerinizi inceleyin'), pick(lang, 'We’ll share a proposed plan and a quote, so you can see what’s included before booking.', 'Önerilen planı ve teklifi paylaşırız; böylece rezervasyondan önce nelerin dahil olduğunu görürsünüz.')],
+  [pick(lang, 'Meet Dr. Aksan in Istanbul', 'İstanbul’da Dr. Aksan ile tanışın'), pick(lang, 'You’ll meet Dr. Aksan in person and have your pre-operative tests before the surgical plan is confirmed.', 'Dr. Aksan ile yüz yüze görüşür, cerrahi plan kesinleşmeden önce ameliyat öncesi testlerinizi yaptırırsınız.')],
+  [pick(lang, 'Aftercare and follow-up', 'Bakım ve takip'), pick(lang, 'Before you fly home, we’ll review your recovery instructions and explain how to reach us afterwards.', 'Ülkenize dönmeden önce iyileşme talimatlarınızı gözden geçirir, sonrasında bize nasıl ulaşacağınızı anlatırız.')],
 ];
 ---
 <section class="section bg-ink text-white">
@@ -16,7 +16,7 @@ const steps = [
       <h2 class="!text-white md:col-span-8">{pick(lang, 'From first message to recovery', 'İlk mesajdan iyileşmeye')}</h2>
     </div>
     <ol class="mt-16 grid gap-x-8 gap-y-12 sm:grid-cols-2 md:grid-cols-4">
-      {steps.map(([a, b], i) => <li data-reveal style={`--d:${i * 80}ms`} class="border-t border-white/25 pt-6"><span class="font-display text-5xl text-white/60">{String(i + 1).padStart(2, '0')}</span><h3 class="mt-6 text-2xl !text-white">{a}</h3><p class="mt-3 text-sm text-white/75">{b}</p></li>)}
+      {steps.map(([a, b], i) => <li data-reveal style={`--d:${i * 80}ms`} class="border-t border-white/25 pt-6"><span class="font-display text-5xl text-white">{String(i + 1).padStart(2, '0')}</span><h3 class="mt-6 text-2xl !text-white">{a}</h3><p class="mt-3 text-white/85">{b}</p></li>)}
     </ol>
   </div>
 </section>
