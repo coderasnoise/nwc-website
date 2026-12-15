@@ -19,5 +19,3 @@ Her ameliyatın kanama, enfeksiyon, iz kalması ve sonucun beklentiden farklı o
 ## Konsültasyon
 
 WhatsApp'tan bize yazın, ücretsiz online konsültasyon alın. Kişiye özel ameliyat planı ve teklif orada size iletilir.
-
-*Taslak: profesyonel inceleme bekliyor*

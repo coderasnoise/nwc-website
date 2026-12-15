@@ -19,5 +19,3 @@ Every surgery carries risks, including bleeding, infection, scarring and results
 ## Your consultation
 
 Message us on WhatsApp for a free online consultation. You receive a personal surgery plan and quote there.
-
-*Draft: pending professional review*

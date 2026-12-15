@@ -11,5 +11,3 @@ Throughout his career, he has treated thousands of international patients and co
 Dr. Aksan believes that successful plastic surgery begins with an honest assessment, realistic expectations and a personalised surgical plan.
 
 Outside the operating room, he enjoys music and exploring new destinations on his motorcycle.
-
-*Draft: pending professional review.*

@@ -1,5 +1,5 @@
 ---
-import { site, REVIEW_NOTICE, REVIEW_NOTICE_TR } from '../config/site';
+import { site } from '../config/site';
 import { t, type Lang } from '../i18n';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -29,6 +29,5 @@ const link = 'text-white/80 transition-colors hover:text-white';
       </ul>
     </div>
   </div>
-  {site.draftMode && <p class="border-t border-white/10 px-6 py-2.5 text-center text-xs tracking-wide text-white/70">{p(REVIEW_NOTICE, REVIEW_NOTICE_TR)}</p>}
   <p class="border-t border-white/10 px-6 py-5 text-center text-xs text-white/65">© {new Date().getFullYear()} North Western Clinic</p>
 </footer>
