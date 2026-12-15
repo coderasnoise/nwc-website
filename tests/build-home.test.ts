@@ -6,7 +6,7 @@ const page = (p: string) => readFileSync(`dist/${p}index.html`, 'utf8');
 const h1s = (h: string) => (h.match(/<h1[\s>]/g) ?? []).length;
 
 describe.each([
-  ['en', '', (s: string) => `/procedures/${s}/`],
+  ['en', '', (s: string) => `/procedures/#${s}`],
 ] as const)('home (%s)', (lang, dir, proc) => {
   const html = page(dir);
   it('has one h1 and a whatsapp link', () => {

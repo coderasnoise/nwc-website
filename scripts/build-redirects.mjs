@@ -1,4 +1,5 @@
 import { writeFileSync } from 'node:fs';
-import { redirectRules } from '../src/lib/redirects.ts';
+import { redirectRules, vercelJson } from '../src/lib/redirects.ts';
 writeFileSync('public/_redirects', redirectRules());
-console.log('public/_redirects written');
+writeFileSync('vercel.json', vercelJson());
+console.log('public/_redirects and vercel.json written');
