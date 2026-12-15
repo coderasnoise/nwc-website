@@ -1,6 +1,5 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { REVIEW_NOTICE } from '../src/config/site';
 
 const read = (p: string) => readFileSync(`dist${p}index.html`, 'utf8');
 const EN = ['results', 'journey', 'reviews', 'team', 'clinic', 'privacy', 'terms'];
@@ -15,9 +14,6 @@ describe('info pages', () => {
         expect(html).not.toMatch(/<form|€|\$\d|\bprice\b|\bfiyat\b/i);
       }
   });
-  it('draft pages carry the review notice', () => {
-    for (const s of ['privacy', 'terms', 'team', 'results']) expect(read(`/${s}/`)).toContain(REVIEW_NOTICE);
-  });
   it('results page makes no guarantee and marks placeholders', () => {
     expect(read('/results/')).toMatch(/placeholder/i);
     expect(read('/results/')).toMatch(/not guaranteed|no guarantee|vary/i);
@@ -25,11 +21,10 @@ describe('info pages', () => {
 });
 
 describe('journey page', () => {
-  const pages = [['/journey/', 'en', REVIEW_NOTICE, 13]] as const;
-  it('has 13 steps, four parts, image placeholders, the draft notice and no prices or forms', () => {
-    for (const [p, lang, notice, steps] of pages) {
+  const pages = [['/journey/', 'en', 13]] as const;
+  it('has 13 steps, four parts, image placeholders and no prices or forms', () => {
+    for (const [p, lang, steps] of pages) {
       const html = read(p);
-      expect(html, lang).toContain(notice);
       expect((html.match(/id="part-0\d"/g) ?? []).length, lang).toBe(4);
       expect((html.match(/<figure /g) ?? []).length, lang).toBe(steps);
       expect(html).not.toMatch(/<form|€|£|\$\d|\bprice\b|\bfiyat\b/i);

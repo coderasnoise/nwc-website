@@ -2,7 +2,7 @@
 
 Nothing here is done by the build. Do not change the domain or deploy until the owner (Batuğ) says go.
 
-- [ ] Set `site.draftMode = false` in `src/config/site.ts` (removes noindex, the draft footer notice and the robots.txt block) and update `tests/launch-guard.test.ts` accordingly.
+- [x] Remove noindex, the draft notices and the robots.txt block (done 2026-12-15; `tests/launch-guard.test.ts` guards against them returning).
 - [ ] Confirm the WhatsApp number and phone in `src/config/site.ts`; the clinic email is `clinic@northwesternclinic.com` (the old site's footer misspells it).
 - [ ] Contact form: on the host (Vercel: Project Settings > Environment Variables; Cloudflare Pages: Settings > Variables) set env vars `RESEND_API_KEY` (secret), `CONTACT_FROM` (a sender on a domain verified in Resend, e.g. `North Western Clinic <website@northwesternclinic.com>`) and optionally `CONTACT_TO`. Send one real test message. Have the clinic confirm the consent and privacy wording. Consider a Cloudflare rate-limiting rule on `/api/contact`.
 - [ ] Confirm statistics (9000+ operations, 16 years) and set `stats.unverified` to false.

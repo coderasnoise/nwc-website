@@ -34,7 +34,7 @@ const canonical = new URL(path, site.url).href;
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content={lang === 'en' ? 'en_US' : 'tr_TR'} />
-    {(noindex || site.draftMode) && <meta name="robots" content="noindex" />}
+    {noindex && <meta name="robots" content="noindex" />}
     <link rel="icon" href={site.favicon} type="image/png" />
     {jsonLd.map((o) => <script type="application/ld+json" set:html={JSON.stringify(o)} />)}
   </head>

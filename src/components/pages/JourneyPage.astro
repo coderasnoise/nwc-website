@@ -3,7 +3,6 @@ import Base from '../../layouts/Base.astro';
 import WhatsAppButton from '../WhatsAppButton.astro';
 import { INFO_PAGES, infoPagePath } from '../../lib/info-pages';
 import { JOURNEY } from '../../lib/journey';
-import { REVIEW_NOTICE, REVIEW_NOTICE_TR } from '../../config/site';
 import { pick, type Lang } from '../../i18n';
 import { breadcrumbJsonLd } from '../../lib/jsonld';
 interface Props { lang: Lang }
@@ -16,9 +15,6 @@ const stayStyle = { hospital: 'bg-navy text-white', hotel: 'bg-navy-100 text-nav
 <Base lang={lang} title={`${j.hero.title} | North Western Clinic`} description={page.description[lang]}
   path={infoPagePath(page, lang)} alternates={{ en: infoPagePath(page, 'en'), tr: infoPagePath(page, 'tr') }}
   jsonLd={[breadcrumbJsonLd([{ name: 'Home', path: pick(lang, '/', '/tr/') }, { name: j.hero.title, path: infoPagePath(page, lang) }])]}>
-  <div class="wrap pt-10">
-    {page.draft && <p class="rounded-md bg-amber-50 px-3 py-2 text-sm text-amber-900">{pick(lang, REVIEW_NOTICE, REVIEW_NOTICE_TR)}</p>}
-  </div>
 
   <header class="wrap section !pb-12 md:!pb-16">
     <div class="grid gap-8 md:grid-cols-12">

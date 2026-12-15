@@ -5,5 +5,3 @@ description: "Blog düzenini gösteren yer tutucu yazı. Gerçek içerikle deği
 draft: false
 ---
 Bu bir yer tutucu yazıdır. Her konsültasyonda sorulması gerekenler: işlemin neleri kapsadığı, iyileşmenin nasıl geçeceği, riskler ve sizin için gerçekçi sonuçlar.
-
-*Taslak: profesyonel inceleme bekliyor*
