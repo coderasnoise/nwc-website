@@ -1,5 +1,4 @@
 import { defineConfig } from 'astro/config';
-import tailwind from '@astrojs/tailwind';
 import sitemap from '@astrojs/sitemap';
 import { readdirSync } from 'node:fs';
 import { diffSlugs } from './src/lib/procedure-meta.ts';
@@ -25,7 +24,6 @@ export default defineConfig({
   },
   integrations: [
     parityCheck,
-    tailwind(),
     sitemap(),
   ],
 });
