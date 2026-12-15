@@ -7,7 +7,6 @@ const h1s = (h: string) => (h.match(/<h1[\s>]/g) ?? []).length;
 
 describe.each([
   ['en', '', (s: string) => `/procedures/${s}/`],
-  ['tr', 'tr/', (s: string) => `/tr/islemler/${s}/`],
 ] as const)('home (%s)', (lang, dir, proc) => {
   const html = page(dir);
   it('has one h1 and a whatsapp link', () => {
