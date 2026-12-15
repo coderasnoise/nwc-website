@@ -1,11 +1,15 @@
 ---
 name: "Dr. Tolga Aksan"
-title: "Turkish board-certified plastic surgeon, Istanbul"
+title: "Plastic, Reconstructive & Aesthetic Surgeon | Istanbul"
 ---
-Dr. Tolga Aksan is a plastic surgeon and co-founder of North Western Clinic in Istanbul. He is certified by the Turkish board of plastic surgery. His work focuses on facial rejuvenation and body contouring, with a personal plan for every patient.
+Dr. Tolga Aksan is a plastic surgeon and co-founder of North Western Clinic in Istanbul, with a particular focus on deep plane face and neck lifts, facial rejuvenation and body contouring.
 
-He has mentored more than 20 plastic surgeons and speaks fluent English.
+His surgical philosophy centres on restoring youthful features while preserving each patient’s natural expressions, individuality and facial harmony.
 
-Outside the operating room he enjoys music and riding his motorcycle.
+Throughout his career, he has treated thousands of international patients and contributed to the training of fellow plastic surgeons, sharing his surgical experience and expertise.
 
-*Draft: pending professional review. Figures and credential wording to be confirmed with the clinic.*
+Dr. Aksan believes that successful plastic surgery begins with an honest assessment, realistic expectations and a personalised surgical plan.
+
+Outside the operating room, he enjoys music and exploring new destinations on his motorcycle.
+
+*Draft: pending professional review.*
