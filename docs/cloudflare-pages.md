@@ -5,7 +5,7 @@ Status: repo is ready. Vercel files (`vercel.json`, `api/contact.ts`) are intent
 ## Verified in this repo
 - Build command `npm run build`, output directory `dist` (Astro static, `prebuild` regenerates `public/_redirects`, which is copied into `dist/`).
 - `functions/api/contact.ts` at the repo root is the Pages Functions path: it serves `POST /api/contact`.
-- `public/_redirects` holds all old-URL 301s (124 rules, under the 2,000 static / 100 dynamic limits only if the 7 splat rules stay under 100, which they do).
+- `public/_redirects` holds all old-URL 301s (124 rules: 7 wildcard and the rest static, within Cloudflare's 100 dynamic / 2,000 static limits).
 - Largest built file is well under Cloudflare's 25 MiB per-file limit.
 
 ## Cloudflare settings
