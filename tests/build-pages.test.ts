@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { PROCEDURE_ORDER } from '../src/lib/procedure-meta';
 
 const read = (p: string) => readFileSync(`dist${p}index.html`, 'utf8');
@@ -10,34 +10,37 @@ const waTexts = (h: string) =>
   );
 const waText = (h: string) => waTexts(h).join(' | ');
 
-describe('procedure pages', () => {
-  for (const slug of PROCEDURE_ORDER) {
-    it(`${slug} EN and TR`, () => {
-      for (const [lang, path] of [['en', `/procedures/${slug}/`], ['tr', `/tr/islemler/${slug}/`]] as const) {
-        const html = read(path);
-        expect(h1s(html), path).toBe(1);
-        expect(html).toContain(`<html lang="${lang}"`);
-        expect(waText(html).length, path).toBeGreaterThan(10);
-        expect(html).not.toMatch(/<form|€|\$\d|\bprice\b|\bfiyat\b/i);
-      }
-    });
-  }
-  it('whatsapp text names the procedure', () => {
-    expect(waText(read('/procedures/lip-lift/'))).toContain('Lip lift');
-    expect(waText(read('/tr/islemler/lip-lift/'))).toContain('Dudak kaldırma');
+describe('procedures page', () => {
+  it('has one h1, shows names and short descriptions only, no forms or prices', () => {
+    const html = read('/procedures/');
+    expect(h1s(html)).toBe(1);
+    expect(html).toContain('<html lang="en"');
+    for (const t of ['Deep plane facelift', 'Lip lift', 'Tummy tuck']) expect(html).toContain(t);
+    expect(html).not.toMatch(/Who it may suit|Recovery overview|<details|data-proc/);
+    expect(html).not.toMatch(/<form|€|\$\d|\bprice\b|\bfiyat\b/i);
   });
-  it('index pages list all procedures', () => {
-    for (const p of ['/procedures/', '/tr/islemler/'])
-      for (const s of PROCEDURE_ORDER) expect(read(p)).toContain(s);
+  it('has a whatsapp link', () => {
+    expect(waText(read('/procedures/')).length).toBeGreaterThan(10);
+  });
+  it('detail pages no longer exist, and the sitemap does not list them', () => {
+    for (const slug of PROCEDURE_ORDER) expect(existsSync(`dist/procedures/${slug}/index.html`)).toBe(false);
+    const sm = readdirSync('dist').filter((f) => /^sitemap-\d+\.xml$/.test(f)).map((f) => readFileSync(`dist/${f}`, 'utf8')).join('');
+    expect(sm).toContain('/procedures/');
+    for (const slug of PROCEDURE_ORDER) expect(sm).not.toContain(`/procedures/${slug}/`);
   });
 });
 
 describe('doctor pages', () => {
-  it('mention only the Turkish board', () => {
-    const en = read('/doctor/'), tr = read('/tr/doktor/');
-    expect(en).toMatch(/Turkish board/i);
-    expect(tr).toMatch(/board sertifika/i);
-    for (const h of [en, tr]) expect(h).not.toMatch(/ISAPS|ASPS|ABPS|American Board|FRCS|EBOPRAS/);
+  it('shows the intro video, not a placeholder', () => {
+    const html = read('/doctor/');
+    expect(html).toContain('<video');
+    expect(html).toContain('/video/dr-tolga-aksan-intro.mp4');
+    expect(html).not.toContain('Intro video placeholder');
+    expect(existsSync('dist/video/dr-tolga-aksan-intro.mp4')).toBe(true);
+  });
+  it('make no credential or board claims', () => {
+    const en = read('/doctor/');
+    for (const h of [en]) expect(h).not.toMatch(/board|ISAPS|ASPS|ABPS|FRCS|EBOPRAS|sertifika/i);
     expect(existsSync('dist/doctor/index.html')).toBe(true);
   });
 });

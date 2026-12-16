@@ -85,24 +85,11 @@ describe('handleContact', () => {
 });
 
 describe('contact pages', () => {
-  it.each([['/contact/', 'en', 'consent'], ['/tr/iletisim/', 'tr', 'consent']])('%s has the form and consent', (p, lang, c) => {
+  it.each([['/contact/', 'en', 'consent']])('%s has the form and consent', (p, lang, c) => {
     const h = readFileSync(`dist${p}index.html`, 'utf8');
     expect(h).toContain(`<html lang="${lang}"`);
     expect(h).toContain('action="/api/contact"');
     for (const n of ['firstName', 'lastName', 'phoneCode', 'phone', 'email', 'message', c, 'website']) expect(h).toContain(`name="${n}"`);
-    expect(h).toMatch(/href="\/(tr\/gizlilik|privacy)\/"/);
-  });
-});
-
-describe('host entry points', () => {
-  it('Vercel and Cloudflare entries both delegate to the handler', async () => {
-    const f = vi.fn().mockResolvedValue(new Response('{}'));
-    vi.stubGlobal('fetch', f);
-    vi.setSystemTime(NOW); // handler uses Date.now() by default
-    const vercel = await import('../api/contact');
-    const cf = await import('../functions/api/contact');
-    expect((await vercel.POST(req({ ...good, t: String(Date.now() - 10_000) }))).status).toBe(503); // no env set here
-    expect((await cf.onRequestPost({ request: req({ ...good, t: String(Date.now() - 10_000) }), env })).status).toBe(200);
-    vi.useRealTimers();
+    expect(h).toMatch(/href="\/privacy\/"/);
   });
 });

@@ -1,7 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
-import { site, REVIEW_NOTICE, REVIEW_NOTICE_TR } from '../src/config/site';
 import { redirectRules } from '../src/lib/redirects';
 
 function walk(d: string): string[] {
@@ -19,14 +18,18 @@ describe('redirect rules file', () => {
   });
 });
 
-describe('draft mode guard', () => {
-  it('while draftMode is on, every page is noindex and shows the review notice', () => {
-    expect(site.draftMode).toBe(true);
+describe('launch guard', () => {
+  it('no page is noindex or shows a draft/review notice', () => {
     for (const [f, h] of pages) {
-      expect(h, f).toContain('<meta name="robots" content="noindex"');
-      expect(h, f).toContain(h.includes('<html lang="tr"') ? REVIEW_NOTICE_TR : REVIEW_NOTICE);
+      expect(h, f).not.toMatch(/<meta name="robots"[^>]*noindex/);
+      expect(h, f).not.toMatch(/pending professional review|profesyonel inceleme bekliyor/i);
     }
-    expect(readFileSync('dist/robots.txt', 'utf8')).toMatch(/Disallow: \//);
+  });
+  it('robots.txt allows crawling and points at the sitemap', () => {
+    const robots = readFileSync('dist/robots.txt', 'utf8');
+    expect(robots).not.toMatch(/Disallow: \//);
+    expect(robots).toContain('Sitemap: https://northwesternclinic.com/sitemap.xml');
+    expect(robots).toContain('Content-Signal: search=yes, ai-train=no');
   });
 });
 

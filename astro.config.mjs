@@ -1,7 +1,7 @@
 import { defineConfig } from 'astro/config';
-import tailwind from '@astrojs/tailwind';
 import sitemap from '@astrojs/sitemap';
 import { readdirSync } from 'node:fs';
+import { agentFiles } from './scripts/agent-files.mjs';
 import { diffSlugs } from './src/lib/procedure-meta.ts';
 
 const parityCheck = {
@@ -20,12 +20,13 @@ export default defineConfig({
   build: { format: 'directory' },
   i18n: {
     defaultLocale: 'en',
-    locales: ['en', 'tr'],
+    locales: ['en'],
     routing: { prefixDefaultLocale: false },
   },
   integrations: [
     parityCheck,
-    tailwind(),
-    sitemap({ i18n: { defaultLocale: 'en', locales: { en: 'en', tr: 'tr' } } }),
+    // lastmod = build date: the site is rebuilt and redeployed whenever content changes.
+    sitemap({ lastmod: new Date() }),
+    agentFiles(),
   ],
 });

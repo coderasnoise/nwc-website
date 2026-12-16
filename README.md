@@ -8,3 +8,11 @@ npm run dev     # local dev
 npm test        # unit and build-output tests
 npm run build   # static output in dist/
 ```
+
+## Hostinger (Node.js) hosting
+
+`server.mjs` serves `dist/`, the legacy 301 redirects (from `dist/_redirects`) and `POST /api/contact`.
+`npm run build` also compiles the contact handler to `server/contact.mjs` (git-ignored).
+
+- Build script: `build`, start: `node server.mjs` (`npm start`), entry file: `server.mjs`, app type: `other`/`express` (not `astro`, whose entry is resolved inside `dist/`).
+- Environment variables (set in hPanel, never committed): `RESEND_API_KEY`, `CONTACT_FROM`, optional `CONTACT_TO` (defaults to clinic@northwesternclinic.com).

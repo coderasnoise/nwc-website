@@ -11,5 +11,3 @@ Kariyeri boyunca binlerce yabancı hastayı tedavi etmiş, cerrahi deneyim ve bi
 Dr. Aksan, başarılı bir plastik cerrahinin dürüst bir değerlendirme, gerçekçi beklentiler ve kişiye özel bir cerrahi planla başladığına inanır.
 
 Ameliyathane dışında müziğin tadını çıkarır ve motosikletiyle yeni yerler keşfetmeyi sever.
-
-*Taslak: profesyonel inceleme bekliyor.*

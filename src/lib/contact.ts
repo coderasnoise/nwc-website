@@ -1,5 +1,5 @@
 // Contact form: validation, email building and the request handler.
-// Runs inside a Cloudflare Pages Function (functions/api/contact.ts). No secrets live in the repo:
+// Used by the Hostinger Node server (server.mjs). No secrets live in the repo:
 // RESEND_API_KEY and CONTACT_FROM are set as environment variables on the host.
 
 import { combinePhone } from './countries';

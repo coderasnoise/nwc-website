@@ -1,0 +1,139 @@
+// Production server for Node hosts (Hostinger): serves dist/ with the legacy 301 redirects
+// and handles POST /api/contact. Uses only Node built-ins plus server/contact.mjs (built by `npm run build`).
+// Env: RESEND_API_KEY, CONTACT_FROM, CONTACT_TO (optional), PORT (set by the host).
+import { createServer } from 'node:http';
+import { readFileSync, existsSync, statSync, createReadStream } from 'node:fs';
+import { extname, join, normalize, resolve, sep } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { handleContact } from './server/contact.mjs';
+
+const ROOT = resolve(fileURLToPath(new URL('./dist', import.meta.url)));
+const PORT = Number(process.env.PORT) || 3000;
+
+const TYPES = {
+  '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
+  '.mjs': 'text/javascript; charset=utf-8', '.json': 'application/json', '.xml': 'application/xml',
+  '.txt': 'text/plain; charset=utf-8', '.md': 'text/markdown; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.avif': 'image/avif', '.gif': 'image/gif', '.ico': 'image/x-icon',
+  '.woff': 'font/woff', '.woff2': 'font/woff2', '.mp4': 'video/mp4', '.webm': 'video/webm', '.pdf': 'application/pdf',
+};
+
+// Redirects come from the generated dist/_redirects ("from to status"; "/x/*" is a prefix rule).
+const exact = new Map();
+const prefixes = [];
+const redirectsFile = join(ROOT, '_redirects');
+if (existsSync(redirectsFile)) {
+  for (const line of readFileSync(redirectsFile, 'utf8').split('\n')) {
+    const [from, to, status] = line.trim().split(/\s+/);
+    if (!from || from.startsWith('#') || !to) continue;
+    const code = Number(status) || 301;
+    if (from.endsWith('/*')) prefixes.push([from.slice(0, -1), to, code]);
+    else exact.set(from, [to, code]);
+  }
+}
+function redirectFor(pathname) {
+  const hit = exact.get(pathname);
+  if (hit) return hit;
+  for (const [prefix, to, code] of prefixes) if (pathname.startsWith(prefix)) return [to, code];
+  return null;
+}
+
+function resolveFile(pathname) {
+  let p;
+  try { p = decodeURIComponent(pathname); } catch { return null; }
+  if (p.includes('\0')) return null;
+  const full = normalize(join(ROOT, p));
+  if (full !== ROOT && !full.startsWith(ROOT + sep)) return null;
+  for (const c of [full, join(full, 'index.html'), full + '.html']) {
+    if (existsSync(c) && statSync(c).isFile() && !c.endsWith('_redirects')) return c;
+  }
+  return null;
+}
+
+// Markdown for agents: `Accept: text/markdown` on a page serves its build-time index.md (see scripts/agent-files.mjs).
+function wantsMarkdown(req) {
+  const weights = {};
+  for (const part of String(req.headers.accept || '').split(',')) {
+    const [type, ...params] = part.trim().toLowerCase().split(';');
+    const q = params.map((x) => x.trim()).find((x) => x.startsWith('q='));
+    weights[type] = q ? Number(q.slice(2)) : 1;
+  }
+  return (weights['text/markdown'] ?? 0) > 0 && weights['text/markdown'] >= (weights['text/html'] ?? 0);
+}
+// RFC 8288 Link header for HTML pages: Markdown alternate, llms.txt and sitemap.
+function linkHeader(pathname) {
+  const links = ['</llms.txt>; rel="describedby"; type="text/plain"', '</sitemap.xml>; rel="sitemap"; type="application/xml"'];
+  if (pathname.endsWith('/')) links.unshift(`<${pathname}index.md>; rel="alternate"; type="text/markdown"`);
+  return links.join(', ');
+}
+
+function send(res, status, body, headers = {}) {
+  res.writeHead(status, { 'Cache-Control': 'no-store', ...headers });
+  res.end(body);
+}
+
+async function readBody(req, max = 100_000) {
+  const chunks = [];
+  let size = 0;
+  for await (const c of req) {
+    size += c.length;
+    if (size > max) throw new Error('too large');
+    chunks.push(c);
+  }
+  return Buffer.concat(chunks);
+}
+
+async function api(req, res, url) {
+  if (req.method !== 'POST') return send(res, 405, '{"ok":false,"error":"method_not_allowed"}', { Allow: 'POST', 'Content-Type': 'application/json' });
+  let body;
+  try { body = await readBody(req); } catch { return send(res, 413, '{"ok":false,"error":"bad_request"}', { 'Content-Type': 'application/json' }); }
+  const proto = req.headers['x-forwarded-proto'] || 'https';
+  const host = req.headers['x-forwarded-host'] || req.headers.host || 'localhost';
+  const request = new Request(`${proto}://${host}${url.pathname}`, { method: 'POST', headers: req.headers, body });
+  try {
+    const r = await handleContact(request, process.env);
+    send(res, r.status, await r.text(), { 'Content-Type': 'application/json' });
+  } catch (e) {
+    console.error('contact handler error', e?.message);
+    send(res, 500, '{"ok":false,"error":"server_error"}', { 'Content-Type': 'application/json' });
+  }
+}
+
+const server = createServer(async (req, res) => {
+  try {
+    const url = new URL(req.url || '/', 'http://localhost');
+    if (url.pathname === '/api/contact' || url.pathname === '/api/contact/') return await api(req, res, url);
+    if (req.method !== 'GET' && req.method !== 'HEAD') return send(res, 405, 'Method Not Allowed', { Allow: 'GET, HEAD' });
+
+    const redirect = redirectFor(url.pathname.toLowerCase());
+    if (redirect) return send(res, redirect[1], '', { Location: redirect[0] });
+
+    let file = resolveFile(url.pathname);
+    const isPage = file && file.endsWith('.html');
+    let markdown = false;
+    if (isPage && wantsMarkdown(req)) {
+      const md = file.replace(/\.html$/, '.md');
+      if (existsSync(md)) { file = md; markdown = true; }
+    }
+    if (file) {
+      const immutable = file.includes(`${sep}_astro${sep}`);
+      res.writeHead(200, {
+        'Content-Type': TYPES[extname(file)] || 'application/octet-stream',
+        'Content-Length': statSync(file).size,
+        'Cache-Control': immutable ? 'public, max-age=31536000, immutable' : 'public, max-age=300',
+        ...(isPage ? { Vary: 'Accept', Link: linkHeader(url.pathname.endsWith('/') || url.pathname.endsWith('.html') ? url.pathname : `${url.pathname}/`) } : {}),
+        ...(url.pathname.startsWith('/.well-known/') ? { 'Access-Control-Allow-Origin': '*' } : {}),
+      });
+      if (req.method === 'HEAD') return res.end();
+      return createReadStream(file).pipe(res);
+    }
+    const nf = join(ROOT, '404.html');
+    if (existsSync(nf)) return send(res, 404, readFileSync(nf), { 'Content-Type': 'text/html; charset=utf-8' });
+    send(res, 404, 'Not found', { 'Content-Type': 'text/plain' });
+  } catch (e) {
+    console.error('request error', e?.message);
+    if (!res.headersSent) send(res, 500, 'Server error');
+  }
+});
+
+server.listen(PORT, () => console.log(`nwc-website listening on ${PORT}`));

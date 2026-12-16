@@ -1,27 +1,30 @@
 import { getCollection } from 'astro:content';
 import { site } from '../config/site';
-import { procedurePath } from '../lib/procedure-meta';
 
 export async function GET() {
   const procs = (await getCollection('procedures')).filter((e) => e.id.startsWith('en/'));
   const lines = [
     `# ${site.name}`,
     '',
-    `> Plastic surgery in Istanbul led by ${site.doctor.name}, a Turkish board-certified plastic surgeon. Facial rejuvenation and body contouring. Contact is through WhatsApp or the website contact form: a free online consultation, then a personal surgery plan and quote. No prices are published.`,
+    `> Plastic surgery in Istanbul led by ${site.doctor.name}, a plastic surgeon. Facial rejuvenation and body contouring. Contact is through WhatsApp or the website contact form: a free online consultation, then a personal surgery plan and quote. No prices are published.`,
     '',
     '## Key pages',
-    `- [Dr. Tolga Aksan](${site.url}/doctor/): surgeon profile (Turkish: ${site.url}/tr/doktor/)`,
-    `- [Procedures](${site.url}/procedures/): all procedures (Turkish: ${site.url}/tr/islemler/)`,
+    `- [Dr. Tolga Aksan](${site.url}/doctor/): surgeon profile`,
+    `- [Procedures](${site.url}/procedures/): all procedures`,
     `- [Patient journey](${site.url}/journey/): how it works`,
     `- [Reviews](${site.url}/reviews/): independent reviews on Trustpilot and Google`,
     `- [Blog](${site.url}/blog/)`,
     '',
     '## Procedures',
-    ...procs.map((e) => `- [${e.data.title}](${site.url}${procedurePath('en', e.id.split('/')[1])}): ${e.data.summary}`),
+    ...procs.map((e) => `- ${e.data.title}: ${e.data.summary}`),
+    '',
+    '## For agents',
+    `- Sitemap: ${site.url}/sitemap.xml`,
+    '- Markdown version of any page: add index.md to its URL path (e.g. /doctor/index.md), or send Accept: text/markdown',
     '',
     '## Contact',
     `- WhatsApp: https://wa.me/${site.whatsappNumber}`,
-    `- Contact form: ${site.url}/contact/ (Turkish: ${site.url}/tr/iletisim/)`,
+    `- Contact form: ${site.url}/contact/`,
     `- Address: ${site.address}`,
     '',
   ];

@@ -148,7 +148,7 @@
 
 - [ ] **Step 1:** Write tests: `clinicJsonLd` and `procedureJsonLd` contain no `aggregateRating`, `review`, `offers` or `price` keys unless `site.reviewLinks.aggregate` is set; `resolveLegacyPath('/plasticsurgery/rhinoplasty-nose-job/')` is `null` (procedure not offered, falls back) while `'/PlasticSurgery/Facelift-Rhytidectomy'` resolves to `/procedures/deep-plane-facelift/`; dental, hair-transplant and obesity paths resolve to `/procedures/`; `'/about-us/our-legacy/'` resolves to `/doctor/`; unknown paths return `null`. Hreflang test: for every built page with an alternate, the target page links back and each has a self-referencing canonical.
 - [ ] **Step 2:** Run; expect FAIL.
-- [ ] **Step 3:** Implement helpers; generate `public/_redirects` from `src/lib/redirects.ts` via `scripts/build-redirects.mjs` (Cloudflare/Netlify syntax, 301, lowercase and trailing-slash variants); add canonical, hreflang, Open Graph, JSON-LD to `Base`; `llms.txt` lists clinic summary, doctor, procedures and key pages in both languages; sitemap via `@astrojs/sitemap` with i18n.
+- [ ] **Step 3:** Implement helpers; generate `public/_redirects` from `src/lib/redirects.ts` via `scripts/build-redirects.mjs` (`from to status` syntax, 301, lowercase and trailing-slash variants); add canonical, hreflang, Open Graph, JSON-LD to `Base`; `llms.txt` lists clinic summary, doctor, procedures and key pages in both languages; sitemap via `@astrojs/sitemap` with i18n.
 - [ ] **Step 4:** Run `npx vitest run`, `npm run build`; expect PASS.
 - [ ] **Step 5:** Commit `feat: seo, structured data, redirects and llms.txt`.
 

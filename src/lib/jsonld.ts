@@ -1,5 +1,5 @@
 import { site } from '../config/site';
-import { procedurePath } from './procedure-meta';
+import { proceduresIndexPath } from './procedure-meta';
 import type { Lang } from '../i18n';
 
 const abs = (path: string) => new URL(path, site.url).href;
@@ -20,9 +20,13 @@ export function physicianJsonLd(lang: Lang) {
 export function clinicJsonLd(lang: Lang) {
   const base: Record<string, unknown> = {
     '@context': 'https://schema.org',
-    '@type': 'MedicalClinic',
+    '@type': ['MedicalClinic', 'LocalBusiness', 'Organization'],
+    '@id': `${site.url}/#clinic`,
     name: site.name,
     url: abs(lang === 'en' ? '/' : '/tr/'),
+    logo: abs(site.logo),
+    // Only profiles that already exist in the site content (Instagram, Trustpilot, Google Business/Maps).
+    sameAs: [site.instagram.url, site.reviewLinks.trustpilot, site.reviewLinks.google],
     telephone: site.phoneDisplay,
     address: { '@type': 'PostalAddress', streetAddress: site.address, addressLocality: 'Üsküdar, İstanbul', addressCountry: 'TR' },
     medicalSpecialty: 'PlasticSurgery',
@@ -39,7 +43,7 @@ export function procedureJsonLd(lang: Lang, p: { slug: string; title: string; su
     '@type': 'MedicalProcedure',
     name: p.title,
     description: p.summary,
-    url: abs(procedurePath(lang, p.slug)),
+    url: abs(proceduresIndexPath(lang)),
     procedureType: 'https://schema.org/SurgicalProcedure',
     performer: { '@type': 'Physician', name: site.doctor.name },
   };

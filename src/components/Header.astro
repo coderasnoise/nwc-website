@@ -1,9 +1,9 @@
 ---
+import { site } from '../config/site';
 import { t, localePath, type Lang } from '../i18n';
-import LangSwitch from './LangSwitch.astro';
 import WhatsAppButton from './WhatsAppButton.astro';
-interface Props { lang: Lang; altHref: string }
-const { lang, altHref } = Astro.props;
+interface Props { lang: Lang }
+const { lang } = Astro.props;
 const nav = [
   ['nav.doctor', lang === 'en' ? '/doctor/' : '/tr/doktor/'],
   ['nav.procedures', lang === 'en' ? '/procedures/' : '/tr/islemler/'],
@@ -17,14 +17,12 @@ const isCur = (href: string) => current === href || current.startsWith(href);
 <header class="sticky top-0 z-40 border-b border-line bg-ivory" style="padding-top: env(safe-area-inset-top, 0px)">
   <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-3">
     <a href={localePath(lang, '/')} class="flex items-center gap-3">
-      <img src="/placeholders/logo.svg" alt="" width="28" height="28" />
-      <span class="font-display text-base tracking-tight text-ink sm:text-lg">North Western <span class="text-clay">Clinic</span></span>
+      <img src={site.logo} alt={site.name} width="120" height="48" class="h-10 w-auto sm:h-11" />
     </a>
     <nav aria-label="Main" class="hidden items-center gap-8 text-sm md:flex">
       {nav.map(([k, href]) => <a href={href} aria-current={isCur(href) ? 'page' : undefined} class:list={['transition-colors duration-300 ease-out hover:text-ink', isCur(href) ? 'text-ink' : 'text-muted']}>{t(lang, k)}</a>)}
     </nav>
     <div class="flex items-center gap-3">
-      <LangSwitch lang={lang} href={altHref} />
       <div class="hidden sm:block"><WhatsAppButton lang={lang} label={t(lang, 'nav.cta')} size="sm" /></div>
       <button id="menu-btn" type="button" aria-expanded="false" aria-controls="menu-panel" aria-label={lang === 'en' ? 'Menu' : 'Menü'} class="menu-btn flex h-11 w-11 items-center justify-center rounded-md border border-line md:hidden">
         <span class="relative block h-3 w-5"><i class="bar absolute left-0 top-0 block h-px w-5 bg-ink"></i><i class="bar absolute bottom-0 left-0 block h-px w-5 bg-ink"></i></span>
