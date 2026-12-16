@@ -76,14 +76,12 @@ describe('contact pages', () => {
 });
 
 describe('host entry points', () => {
-  it('Vercel and Cloudflare entries both delegate to the handler', async () => {
+  it('Vercel entry delegates to the handler', async () => {
     const f = vi.fn().mockResolvedValue(new Response('{}'));
     vi.stubGlobal('fetch', f);
     vi.setSystemTime(NOW); // handler uses Date.now() by default
     const vercel = await import('../api/contact');
-    const cf = await import('../functions/api/contact');
     expect((await vercel.POST(req({ ...good, t: String(Date.now() - 10_000) }))).status).toBe(503); // no env set here
-    expect((await cf.onRequestPost({ request: req({ ...good, t: String(Date.now() - 10_000) }), env })).status).toBe(200);
     vi.useRealTimers();
   });
 });

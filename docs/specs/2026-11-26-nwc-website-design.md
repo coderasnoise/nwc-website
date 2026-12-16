@@ -46,7 +46,7 @@ Adapted for NWC **[my call]**:
 - Look: calm and light, lots of white space, existing navy as accent, one serif display font with one clean sans for body **[my call]**. Mobile first because most WhatsApp traffic is on phones.
 
 ## 5. Approaches considered
-A. **Astro (static), Markdown/MDX content, Tailwind, Cloudflare Pages or Vercel** - recommended. Minimal JavaScript = fastest pages, best for SEO; built-in i18n for EN/TR; content in files is easy for me and for AI to read; free or cheap hosting; edits via Git or a light CMS later.
+A. **Astro (static), Markdown/MDX content, Tailwind, static hosting (now Hostinger)** - recommended. Minimal JavaScript = fastest pages, best for SEO; built-in i18n for EN/TR; content in files is easy for me and for AI to read; free or cheap hosting; edits via Git or a light CMS later.
 B. Next.js. More power (logins, dashboards, server features) that this site does not need; heavier by default.
 C. Framer or another no-code builder (like the reference). Quick to launch, but less control over SEO structure, structured data, URL redirects and long-term ownership.
 
