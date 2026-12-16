@@ -69,17 +69,3 @@ export function redirectRules(): string {
   for (const [prefix, to] of PREFIX) lines.push(`${prefix}* ${to} 301`);
   return lines.join('\n') + '\n';
 }
-
-// Vercel ignores public/_redirects, so the same rules are also emitted as vercel.json.
-export function vercelConfig() {
-  const redirects: { source: string; destination: string; permanent: true }[] = [];
-  const add = (source: string, destination: string) => redirects.push({ source, destination, permanent: true });
-  for (const [from, to] of Object.entries(EXACT)) add(from, to), add(`${from}/`, to);
-  for (const [from, to] of removedDetailPaths()) add(from, to), add(`${from}/`, to);
-  for (const [prefix, to] of PREFIX) add(`${prefix}:path*`, to);
-  return { redirects };
-}
-
-export function vercelJson(): string {
-  return JSON.stringify(vercelConfig(), null, 2) + '\n';
-}
