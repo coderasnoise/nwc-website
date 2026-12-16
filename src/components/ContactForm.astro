@@ -38,9 +38,8 @@ const msgs = {
         <select id="cf-code" name="phoneCode" autocomplete="tel-country-code" aria-label={L('Country code', 'Ülke kodu')} class="block w-[8.5rem] shrink-0 rounded-md border border-line bg-white px-2 py-3 text-base text-ink">
           {sorted.map((c) => <option value={c.dial} selected={c.iso === 'TR'}>{flag(c.iso)} {c.name} ({c.dial})</option>)}
         </select>
-        <input class={input.replace('mt-2 ', '') + ' min-w-0'} id="cf-phone" name="phone" type="tel" autocomplete="tel-national" inputmode="tel" maxlength="30" required placeholder="5xx xxx xx xx" aria-describedby="cf-phone-hint" />
+        <input class={input.replace('mt-2 ', '') + ' min-w-0'} id="cf-phone" name="phone" type="tel" autocomplete="tel-national" inputmode="tel" maxlength="30" required value={DEFAULT_DIAL + ' '} />
       </div>
-      <p id="cf-phone-hint" class="mt-1 text-xs text-muted">{L('Choose your country, or type your number with the country code (for example +44 7700 900123).', 'Ülkenizi seçin veya numaranızı ülke koduyla birlikte yazın (örneğin +44 7700 900123).')}</p>
     </div>
     <div>
       <label class={label} for="cf-email">{L('Email', 'E-posta')}</label>
@@ -83,6 +82,18 @@ const msgs = {
   var status = document.getElementById('cf-status');
   var btn = document.getElementById('cf-submit');
   form.elements.t.value = String(Date.now());
+  // Picking a country writes its code at the start of the phone field, so nobody has to type it.
+  var code = document.getElementById('cf-code');
+  var phone = document.getElementById('cf-phone');
+  var prev = code.value;
+  code.addEventListener('change', function () {
+    var v = phone.value;
+    var rest = v.indexOf(prev) === 0 ? v.slice(prev.length) : v.replace(/^\+?[\d\s]*?(?=\s|$)/, '');
+    phone.value = code.value + ' ' + rest.replace(/^\s+/, '');
+    prev = code.value;
+    phone.focus();
+  });
+  form.addEventListener('reset', function () { setTimeout(function () { prev = code.value; }, 0); });
   var byName = { firstName: 'cf-first', lastName: 'cf-last', phone: 'cf-phone', email: 'cf-email', message: 'cf-message', consent: 'cf-consent' };
   function say(text, ok) { status.textContent = text; status.className = 'text-sm ' + (ok ? 'text-wa' : 'text-clay'); }
   function mark(fields) {
