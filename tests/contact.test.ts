@@ -52,7 +52,9 @@ describe('handleContact', () => {
     expect(sent.to).toEqual([DEFAULT_TO]);
     expect(sent.reply_to).toBe('ayse@example.com');
     expect(sent.text).toContain('necklift');
-    expect(sent.text).toContain('Phone      : +90 532 000 00 00');
+    expect(sent.text.split('\n')).toContain('+90 532 000 00 00');
+    expect(sent.text.split('\n')[sent.text.split('\n').indexOf('Phone:') + 1]).toBe('+90 532 000 00 00');
+    expect(sent.html).not.toMatch(/<table|<a /);
     expect(sent.html).toContain('New website enquiry');
   });
   it('escapes html in the message', async () => {

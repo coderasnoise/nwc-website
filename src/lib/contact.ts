@@ -68,35 +68,34 @@ export function buildEmail(d: ContactData, env: ContactEnv, sentAt = new Date())
     ['Phone', d.phone],
     ['Email', d.email],
   ];
+  // Plain text: label on its own line, value on the line below, so a triple-click
+  // (or a line copy) selects exactly the value.
   const text = [
     'NEW WEBSITE ENQUIRY',
-    `${name} · ${d.phone}`,
     '',
-    ...rows.map(([k, v]) => `${k.padEnd(11)}: ${v}`),
-    '',
-    'MESSAGE',
-    '-------',
+    ...rows.flatMap(([k, v]) => [`${k}:`, v, '']),
+    'Message:',
     d.message,
     '',
     '-------',
-    `Page language : ${lang}`,
-    `Consent       : yes (message incl. any health information may be processed to reply)`,
-    `Received      : ${when}`,
+    `Page language: ${lang}`,
+    'Consent: yes (message incl. any health information may be processed to reply)',
+    `Received: ${when}`,
     'Reply to this email to answer the sender directly.',
   ].join('\n');
-  const cell = 'padding:8px 12px;border-bottom:1px solid #e6e2da;font-size:15px;';
+  // HTML: no tables or styled boxes. Every value is a block of plain text (no tel/mailto
+  // links), so triple-click selects just that value and nothing else.
+  const label = (l: string) => `<div style="color:#6b7280;font-size:12px;margin-top:14px">${l}</div>`;
+  const value = (v: string, extra = '') => `<div style="font-size:16px;${extra}">${esc(v)}</div>`;
   const html =
     `<div style="font-family:Arial,Helvetica,sans-serif;color:#14243b;max-width:600px">` +
-    `<div style="background:#14243b;color:#fff;padding:16px 20px;border-radius:6px 6px 0 0">` +
-    `<div style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.75">New website enquiry</div>` +
-    `<div style="font-size:20px;font-weight:bold;margin-top:4px">${esc(name)}</div>` +
-    `<div style="font-size:15px;margin-top:2px">${esc(d.phone)} · ${esc(d.email)}</div></div>` +
-    `<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="border:1px solid #e6e2da;border-top:0;border-collapse:collapse">` +
-    rows.map(([k, v]) => `<tr><td style="${cell}width:120px;color:#6b7280">${k}</td><td style="${cell}font-weight:bold">${esc(v)}</td></tr>`).join('') +
-    `</table>` +
-    `<div style="margin-top:16px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#6b7280">Message</div>` +
-    `<div style="margin-top:6px;padding:14px 16px;background:#f6f3ee;border-radius:6px;font-size:15px;line-height:1.6;white-space:pre-wrap">${esc(d.message)}</div>` +
-    `<p style="margin-top:16px;font-size:12px;line-height:1.6;color:#6b7280">Page language: ${lang} · Consent given: yes · Received: ${when}<br>Reply to this email to answer the sender directly.</p></div>`;
+    `<div style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#6b7280">New website enquiry</div>` +
+    rows.map(([k, v]) => label(k) + value(v)).join('') +
+    label('Message') + value(d.message, 'white-space:pre-wrap;line-height:1.6') +
+    `<div style="margin-top:24px;font-size:12px;color:#6b7280">Page language: ${lang}</div>` +
+    `<div style="font-size:12px;color:#6b7280">Consent given: yes</div>` +
+    `<div style="font-size:12px;color:#6b7280">Received: ${when}</div>` +
+    `<div style="font-size:12px;color:#6b7280">Reply to this email to answer the sender directly.</div></div>`;
   return {
     from: env.CONTACT_FROM as string,
     to: [env.CONTACT_TO || DEFAULT_TO],
