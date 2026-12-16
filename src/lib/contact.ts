@@ -1,5 +1,5 @@
 // Contact form: validation, email building and the request handler.
-// Shared by the Hostinger Node server (server.mjs) and the Vercel function (api/contact.ts). No secrets live in the repo:
+// Used by the Hostinger Node server (server.mjs). No secrets live in the repo:
 // RESEND_API_KEY and CONTACT_FROM are set as environment variables on the host.
 
 export type Lang = 'en' | 'tr';

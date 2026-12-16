@@ -74,14 +74,3 @@ describe('contact pages', () => {
     expect(h).toMatch(/href="\/privacy\/"/);
   });
 });
-
-describe('host entry points', () => {
-  it('Vercel entry delegates to the handler', async () => {
-    const f = vi.fn().mockResolvedValue(new Response('{}'));
-    vi.stubGlobal('fetch', f);
-    vi.setSystemTime(NOW); // handler uses Date.now() by default
-    const vercel = await import('../api/contact');
-    expect((await vercel.POST(req({ ...good, t: String(Date.now() - 10_000) }))).status).toBe(503); // no env set here
-    vi.useRealTimers();
-  });
-});
