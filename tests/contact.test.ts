@@ -1,5 +1,6 @@
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import { readFileSync } from 'node:fs';
+import { combinePhone } from '../src/lib/countries';
 import { handleContact, validate, MIN_FILL_MS, DEFAULT_TO } from '../src/lib/contact';
 
 const NOW = 1_800_000_000_000;
@@ -22,6 +23,22 @@ describe('validate', () => {
   });
 });
 
+describe('phone with country code', () => {
+  it('prepends the selected code and drops a national leading 0', () => {
+    expect(combinePhone('+90', '0532 000 00 00')).toBe('+90 532 000 00 00');
+    expect(combinePhone('+44', '7700 900123')).toBe('+44 7700 900123');
+  });
+  it('lets a typed + or 00 prefix override the selector', () => {
+    expect(combinePhone('+90', '+44 7700 900123')).toBe('+44 7700 900123');
+    expect(combinePhone('+90', '0044 7700 900123')).toBe('+44 7700 900123');
+  });
+  it('falls back to +90 for an unknown code and validate combines the fields', () => {
+    expect(combinePhone('+999', '532 000 00 00')).toBe('+90 532 000 00 00');
+    const r = validate({ ...good, phone: '7700 900123', phoneCode: '+44' });
+    expect(r.ok && r.data.phone).toBe('+44 7700 900123');
+  });
+});
+
 describe('handleContact', () => {
   it('emails the clinic with reply-to set to the sender', async () => {
     const f = vi.fn().mockResolvedValue(new Response('{}', { status: 200 }));
@@ -35,6 +52,8 @@ describe('handleContact', () => {
     expect(sent.to).toEqual([DEFAULT_TO]);
     expect(sent.reply_to).toBe('ayse@example.com');
     expect(sent.text).toContain('necklift');
+    expect(sent.text).toContain('Phone      : +90 532 000 00 00');
+    expect(sent.html).toContain('New website enquiry');
   });
   it('escapes html in the message', async () => {
     const f = vi.fn().mockResolvedValue(new Response('{}'));
@@ -70,7 +89,7 @@ describe('contact pages', () => {
     const h = readFileSync(`dist${p}index.html`, 'utf8');
     expect(h).toContain(`<html lang="${lang}"`);
     expect(h).toContain('action="/api/contact"');
-    for (const n of ['firstName', 'lastName', 'phone', 'email', 'message', c, 'website']) expect(h).toContain(`name="${n}"`);
+    for (const n of ['firstName', 'lastName', 'phoneCode', 'phone', 'email', 'message', c, 'website']) expect(h).toContain(`name="${n}"`);
     expect(h).toMatch(/href="\/(tr\/gizlilik|privacy)\/"/);
   });
 });

@@ -2,6 +2,8 @@
 // Runs inside a Cloudflare Pages Function (functions/api/contact.ts). No secrets live in the repo:
 // RESEND_API_KEY and CONTACT_FROM are set as environment variables on the host.
 
+import { combinePhone } from './countries';
+
 export type Lang = 'en' | 'tr';
 
 export interface ContactEnv {
@@ -39,7 +41,7 @@ export function validate(raw: Record<string, unknown>):
   | { ok: false; fields: FieldName[] } {
   const firstName = clean(raw.firstName, LIMITS.name);
   const lastName = clean(raw.lastName, LIMITS.name);
-  const phone = clean(raw.phone, LIMITS.phone);
+  const phone = combinePhone(clean(raw.phoneCode, 8), clean(raw.phone, LIMITS.phone)).slice(0, LIMITS.phone + 6);
   const email = clean(raw.email, LIMITS.email);
   const message = clean(raw.message, LIMITS.messageMax);
   const fields: FieldName[] = [];
@@ -58,24 +60,43 @@ const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 
 export function buildEmail(d: ContactData, env: ContactEnv, sentAt = new Date()) {
   const name = `${d.firstName} ${d.lastName}`;
+  const lang = d.lang === 'tr' ? 'Turkish' : 'English';
+  const when = sentAt.toISOString().replace('T', ' ').slice(0, 16) + ' UTC';
+  const rows: Array<[string, string]> = [
+    ['First name', d.firstName],
+    ['Last name', d.lastName],
+    ['Phone', d.phone],
+    ['Email', d.email],
+  ];
   const text = [
-    'New message from the website contact form',
+    'NEW WEBSITE ENQUIRY',
+    `${name} · ${d.phone}`,
     '',
-    `Name: ${name}`,
-    `Phone: ${d.phone}`,
-    `Email: ${d.email}`,
-    `Page language: ${d.lang === 'tr' ? 'Turkish' : 'English'}`,
-    `Consent to process the message (incl. any health information): yes`,
-    `Received: ${sentAt.toISOString()}`,
+    ...rows.map(([k, v]) => `${k.padEnd(11)}: ${v}`),
     '',
-    'Message:',
+    'MESSAGE',
+    '-------',
     d.message,
+    '',
+    '-------',
+    `Page language : ${lang}`,
+    `Consent       : yes (message incl. any health information may be processed to reply)`,
+    `Received      : ${when}`,
+    'Reply to this email to answer the sender directly.',
   ].join('\n');
+  const cell = 'padding:8px 12px;border-bottom:1px solid #e6e2da;font-size:15px;';
   const html =
-    `<p><strong>New message from the website contact form</strong></p>` +
-    `<p>Name: ${esc(name)}<br>Phone: ${esc(d.phone)}<br>Email: ${esc(d.email)}<br>` +
-    `Page language: ${d.lang === 'tr' ? 'Turkish' : 'English'}<br>Consent given: yes<br>Received: ${sentAt.toISOString()}</p>` +
-    `<p style="white-space:pre-wrap">${esc(d.message)}</p>`;
+    `<div style="font-family:Arial,Helvetica,sans-serif;color:#14243b;max-width:600px">` +
+    `<div style="background:#14243b;color:#fff;padding:16px 20px;border-radius:6px 6px 0 0">` +
+    `<div style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.75">New website enquiry</div>` +
+    `<div style="font-size:20px;font-weight:bold;margin-top:4px">${esc(name)}</div>` +
+    `<div style="font-size:15px;margin-top:2px">${esc(d.phone)} · ${esc(d.email)}</div></div>` +
+    `<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="border:1px solid #e6e2da;border-top:0;border-collapse:collapse">` +
+    rows.map(([k, v]) => `<tr><td style="${cell}width:120px;color:#6b7280">${k}</td><td style="${cell}font-weight:bold">${esc(v)}</td></tr>`).join('') +
+    `</table>` +
+    `<div style="margin-top:16px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#6b7280">Message</div>` +
+    `<div style="margin-top:6px;padding:14px 16px;background:#f6f3ee;border-radius:6px;font-size:15px;line-height:1.6;white-space:pre-wrap">${esc(d.message)}</div>` +
+    `<p style="margin-top:16px;font-size:12px;line-height:1.6;color:#6b7280">Page language: ${lang} · Consent given: yes · Received: ${when}<br>Reply to this email to answer the sender directly.</p></div>`;
   return {
     from: env.CONTACT_FROM as string,
     to: [env.CONTACT_TO || DEFAULT_TO],
