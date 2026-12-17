@@ -3,13 +3,13 @@ import Base from '../../layouts/Base.astro';
 import WhatsAppButton from '../WhatsAppButton.astro';
 import { INFO_PAGES, infoPagePath } from '../../lib/info-pages';
 import { site } from '../../config/site';
-import { pick, type Lang } from '../../i18n';
+import { type Lang } from '../../i18n';
 interface Props { lang: Lang; id: string }
 const { lang, id } = Astro.props;
 const page = INFO_PAGES.find((p) => p.id === id)!;
 ---
 <Base lang={lang} title={`${page.title[lang]} | North Western Clinic`} description={page.description[lang]}
-  path={infoPagePath(page, lang)} alternates={{ en: infoPagePath(page, 'en'), tr: infoPagePath(page, 'tr') }}>
+  path={infoPagePath(page, lang)}>
   <article class="wrap max-w-3xl py-16">
     <h1 class="text-4xl md:text-5xl">{page.title[lang]}</h1>
     <div class="mt-6 space-y-4 text-muted">
@@ -17,7 +17,7 @@ const page = INFO_PAGES.find((p) => p.id === id)!;
     </div>
     {page.placeholderGallery && (
       <ul class="mt-8 grid gap-4 sm:grid-cols-2">
-        {[1, 2, 3, 4].map((n) => <li class="flex aspect-[4/3] items-center justify-center rounded-xl bg-paper text-sm text-navy/70">{pick(lang, `Before/after placeholder ${n}`, `Öncesi/sonrası yer tutucu ${n}`)}</li>)}
+        {[1, 2, 3, 4].map((n) => <li class="flex aspect-[4/3] items-center justify-center rounded-xl bg-paper text-sm text-navy/70">{`Before/after placeholder ${n}`}</li>)}
       </ul>
     )}
     {page.reviewLinks && (

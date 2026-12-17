@@ -1,10 +1,10 @@
 # North Western Clinic website: project rules
 
-Astro static site, English + Turkish, WhatsApp-only conversion, doctor-first design. Spec: `docs/specs/2026-11-26-nwc-website-design.md`. Plans: `docs/plans/`.
+Astro static site, English only, WhatsApp-only conversion, doctor-first design. Spec: `docs/specs/2026-11-26-nwc-website-design.md`. Plans: `docs/plans/`.
 
 Hard rules from the owner (Batuğ):
-- No prices anywhere. WhatsApp is the main action. The only form is the contact form (`/contact/`, `/tr/iletisim/`), added at Batuğ's request on 2026-12-12; it emails clinic@northwesternclinic.com via `server.mjs` (Hostinger Node server). No other forms.
-- Languages: English and Turkish only. No Swedish.
+- No prices anywhere. WhatsApp is the main action. The only form is the contact form (`/contact/`), added at Batuğ's request on 2026-12-12; it emails clinic@northwesternclinic.com via `server.mjs` (Hostinger Node server). No other forms.
+- Languages: English only (the Turkish version was dropped on 2026-12-17 at Batuğ's request). No other languages.
 - No credential or certification claims are shown (Turkish board mention removed on 2026-12-09 at Batuğ's request).
 - No dental, hair transplant or obesity pages.
 - Draft/"pending professional review" notices and noindex were removed for launch on 2026-12-15 at Batuğ's request. Do not re-add them unless he asks.

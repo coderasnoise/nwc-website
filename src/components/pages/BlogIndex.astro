@@ -1,14 +1,14 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import { pick, type Lang } from '../../i18n';
+import { type Lang } from '../../i18n';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
-const base = pick(lang, '/blog/', '/tr/blog/');
+const base = '/blog/';
 const posts = (await getCollection('blog', (e) => e.id.startsWith(`${lang}/`) && !e.data.draft)).sort((a, b) => +b.data.date - +a.data.date);
 ---
-<Base lang={lang} title={pick(lang, 'Blog | North Western Clinic', 'Blog yazıları | North Western Clinic')} description={pick(lang, 'Articles by Dr. Tolga Aksan.', 'Dr. Tolga Aksan’dan yazılar.')}
-  path={base} alternates={{ en: '/blog/', tr: '/tr/blog/' }}>
+<Base lang={lang} title={'Blog | North Western Clinic'} description={'Articles by Dr. Tolga Aksan.'}
+  path={base}>
   <section class="wrap max-w-3xl py-16">
     <h1 class="text-4xl md:text-5xl">Blog</h1>
     <ul class="mt-8 space-y-6">

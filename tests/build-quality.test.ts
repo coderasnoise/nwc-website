@@ -12,7 +12,7 @@ describe('build quality', () => {
   it('builds the expected number of pages', () => expect(files.length).toBeGreaterThanOrEqual(12));
   it('every page has lang, one h1, a title and a description', () => {
     for (const [f, h] of htmls) {
-      expect(h, f).toMatch(/<html lang="(en|tr)"/);
+      expect(h, f).toMatch(/<html lang="en"/);
       expect((h.match(/<h1[\s>]/g) ?? []).length, f).toBe(1);
       expect(h, f).toMatch(/<title>[^<]{5,}<\/title>/);
       expect(h, f).toMatch(/<meta name="description" content="[^"]{20,}/);

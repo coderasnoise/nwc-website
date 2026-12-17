@@ -1,17 +1,17 @@
 ---
 import { getProcedures, proceduresIndexPath } from '../../lib/procedures';
-import { pick, type Lang } from '../../i18n';
+import { type Lang } from '../../i18n';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const all = await getProcedures(lang);
-const groups = [['face', pick(lang, 'Face', 'Yüz')], ['body', pick(lang, 'Body', 'Vücut')]] as const;
+const groups = [['face', 'Face'], ['body', 'Body']] as const;
 let n = 0;
 ---
 <section class="section border-t border-line">
   <div class="wrap">
     <div data-reveal class="grid gap-6 md:grid-cols-12">
-      <p class="eyebrow md:col-span-3">{pick(lang, 'Procedures', 'İşlemler')}</p>
-      <h2 class="md:col-span-8">{pick(lang, 'What Dr. Aksan operates on', 'Dr. Aksan’ın ameliyat ettiği bölgeler')}</h2>
+      <p class="eyebrow md:col-span-3">{'Procedures'}</p>
+      <h2 class="md:col-span-8">{'What Dr. Aksan operates on'}</h2>
     </div>
     {groups.map(([g, label]) => (
       <div data-reveal class="mt-16 grid gap-4 md:grid-cols-12">
@@ -29,6 +29,6 @@ let n = 0;
         </ul>
       </div>
     ))}
-    <p class="mt-12 md:pl-[25%]"><a href={proceduresIndexPath(lang)} class="link-u">{pick(lang, 'All procedures', 'Tüm işlemler')}</a></p>
+    <p class="mt-12 md:pl-[25%]"><a href={proceduresIndexPath(lang)} class="link-u">{'All procedures'}</a></p>
   </div>
 </section>

@@ -4,7 +4,7 @@
 
 import { combinePhone } from './countries';
 
-export type Lang = 'en' | 'tr';
+export type Lang = 'en';
 
 export interface ContactEnv {
   RESEND_API_KEY?: string;
@@ -53,14 +53,14 @@ export function validate(raw: Record<string, unknown>):
   const consent = raw.consent === 'on' || raw.consent === 'true' || raw.consent === true;
   if (!consent) fields.push('consent');
   if (fields.length) return { ok: false, fields };
-  return { ok: true, data: { firstName, lastName, phone, email, message, lang: raw.lang === 'tr' ? 'tr' : 'en' } };
+  return { ok: true, data: { firstName, lastName, phone, email, message, lang: 'en' } };
 }
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 export function buildEmail(d: ContactData, env: ContactEnv, sentAt = new Date()) {
   const name = `${d.firstName} ${d.lastName}`;
-  const lang = d.lang === 'tr' ? 'Turkish' : 'English';
+  const lang = 'English';
   const when = sentAt.toISOString().replace('T', ' ').slice(0, 16) + ' UTC';
   const rows: Array<[string, string]> = [
     ['First name', d.firstName],

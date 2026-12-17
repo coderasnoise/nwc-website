@@ -9,26 +9,20 @@ const toPath = (url: string) => new URL(url).pathname;
 const pages = walk('dist').map((f) => {
   const html = readFileSync(f, 'utf8');
   const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
-  const alts = Object.fromEntries([...html.matchAll(/<link rel="alternate" hreflang="(en|tr)" href="([^"]+)"/g)].map((m) => [m[1], m[2]]));
-  return { f, path: '/' + f.replace(/^dist\//, '').replace(/index\.html$/, ''), canonical, alts };
+  return { f, path: '/' + f.replace(/^dist\//, '').replace(/index\.html$/, ''), canonical, html };
 });
 
-describe('hreflang and canonical', () => {
+describe('canonical and no alternates', () => {
   it('every page has a self-referencing canonical', () => {
     for (const p of pages) {
       expect(p.canonical, p.f).toBeDefined();
       expect(toPath(p.canonical!), p.f).toBe(p.path);
     }
   });
-  it('alternates are reciprocal', () => {
-    const byPath = new Map(pages.map((p) => [p.path, p]));
-    for (const p of pages)
-      for (const [lang, url] of Object.entries(p.alts)) {
-        const target = byPath.get(toPath(url));
-        expect(target, `${p.path} -> ${url}`).toBeDefined();
-        const back = Object.values(target!.alts).map(toPath);
-        expect(back, `${toPath(url)} should link back to ${p.path}`).toContain(p.path);
-        expect(lang === 'tr' ? toPath(url).startsWith('/tr/') : !toPath(url).startsWith('/tr/')).toBe(true);
-      }
+  it('has no hreflang alternates and no /tr/ URLs (English-only site)', () => {
+    for (const p of pages) {
+      expect(p.html, p.f).not.toContain('hreflang');
+      expect(p.path, p.f).not.toMatch(/^\/tr\//);
+    }
   });
 });

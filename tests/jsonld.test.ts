@@ -8,7 +8,7 @@ describe('jsonld', () => {
   const proc = { slug: 'lip-lift', title: 'Lip lift', summary: 'Shortens the lip.' };
   it('has correct types', () => {
     expect(clinicJsonLd('en')['@type']).toEqual(['MedicalClinic', 'LocalBusiness', 'Organization']);
-    expect(physicianJsonLd('tr')['@type']).toBe('Physician');
+    expect(physicianJsonLd('en')['@type']).toBe('Physician');
     expect(procedureJsonLd('en', proc)['@type']).toBe('MedicalProcedure');
     expect(faqJsonLd([{ q: 'Q?', a: 'A.' }])['@type']).toBe('FAQPage');
     expect(breadcrumbJsonLd([{ name: 'Home', path: '/' }])['@type']).toBe('BreadcrumbList');
@@ -26,7 +26,7 @@ describe('jsonld', () => {
     expect(clinicJsonLd('en').sameAs).toEqual([site.instagram.url, site.reviewLinks.trustpilot, site.reviewLinks.google]);
   });
   it('uses absolute urls', () => {
-    expect(procedureJsonLd('tr', proc).url).toBe('https://northwesternclinic.com/tr/islemler/');
+    expect(procedureJsonLd('en', proc).url).toBe('https://northwesternclinic.com/procedures/');
     expect(breadcrumbJsonLd([{ name: 'Home', path: '/' }]).itemListElement[0].item).toBe('https://northwesternclinic.com/');
   });
 });

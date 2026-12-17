@@ -11,9 +11,9 @@ export function physicianJsonLd(lang: Lang) {
     name: site.doctor.name,
     medicalSpecialty: 'PlasticSurgery',
     jobTitle: site.doctor.title[lang],
-    url: abs(lang === 'en' ? '/doctor/' : '/tr/doktor/'),
+    url: abs('/doctor/'),
     worksFor: { '@type': 'MedicalClinic', name: site.name, url: site.url },
-    knowsLanguage: ['en', 'tr'],
+    knowsLanguage: ['en'],
   };
 }
 
@@ -23,7 +23,7 @@ export function clinicJsonLd(lang: Lang) {
     '@type': ['MedicalClinic', 'LocalBusiness', 'Organization'],
     '@id': `${site.url}/#clinic`,
     name: site.name,
-    url: abs(lang === 'en' ? '/' : '/tr/'),
+    url: abs('/'),
     logo: abs(site.logo),
     // Only profiles that already exist in the site content (Instagram, Trustpilot, Google Business/Maps).
     sameAs: [site.instagram.url, site.reviewLinks.trustpilot, site.reviewLinks.google],

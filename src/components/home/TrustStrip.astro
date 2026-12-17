@@ -1,11 +1,11 @@
 ---
 import { site } from '../../config/site';
-import { pick, type Lang } from '../../i18n';
+import { type Lang } from '../../i18n';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const items = [
-  [site.stats.operations, pick(lang, 'Surgical procedures performed', 'Gerçekleştirilen cerrahi işlem')],
-  [site.stats.years, pick(lang, 'Years in practice', 'Yıllık deneyim')],
+  [site.stats.operations, 'Surgical procedures performed'],
+  [site.stats.years, 'Years in practice'],
 ];
 ---
 <section class="border-y border-ink">
