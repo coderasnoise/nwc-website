@@ -16,6 +16,12 @@ describe.each([
     expect(html).toContain('href="/procedures/"');
     expect(html).not.toMatch(/href="\/procedures\/[^"]+"/);
   });
+  it('shows only 5 face and 5 body procedures', () => {
+    const titles = html.slice(html.indexOf('What Dr. Aksan')).match(/font-display text-2xl">/g) ?? [];
+    expect(titles).toHaveLength(10);
+    expect(html).toContain('All procedures');
+    expect(html).not.toContain('Inner thigh');
+  });
   it('has no prices or forms', () => {
     expect(html).not.toMatch(/<form|<input|€|\$\d|£|\bprice\b|\bfiyat\b/i);
   });
