@@ -1,51 +1,14 @@
 import { removedDetailPaths } from './procedure-meta.ts';
 
-// Old WordPress URL -> new page. Never leave an old URL as a 404.
-const FACE: Record<string, string> = {
-  'facelift-rhytidectomy': 'deep-plane-facelift',
-  'neck-lift': 'necklift',
-  'eyelid-surgery-blepharoplasty': 'upper-eyelid',
-  'forehead-lift-brow-lift': 'browlift',
-};
-const BODY = [
-  'breast-augmentation', 'breast-lift-mastopexy', 'gynecomastia-surgery', 'liposuction', 'tummy-tuck-abdominoplasty',
-  'arm-lift-brachioplasty', 'thigh-lift', 'buttock-augmentation-brazilian-butt-lift', 'buttock-lift', 'mommy-makeover',
-];
-const OTHER_SURGERY = [
-  'rhinoplasty-nose-job', 'chin-augmentation', 'otoplasty-ear-surgery', 'dermal-fillers', 'fat-transfer-fat-grafting', 'labiaplasty', 'foot-aesthetic',
-];
-
+// Redirects for this site's own paths. Old WordPress URLs are intentionally not redirected (owner decision, 2026-12-17).
 const EXACT: Record<string, string> = {
-  '/sv': '/',
   '/about': '/doctor/',
-  '/about-us': '/doctor/',
   '/team': '/doctor/',
-  '/doctors': '/doctor/',
-  '/doctors/dr-tolga-aksan': '/doctor/',
-  '/patient-care-coordinators': '/doctor/',
-  '/plasticsurgery': '/procedures/',
-  '/other-treatments': '/procedures/',
-  '/patients': '/reviews/',
-  '/patient-guide': '/journey/',
-  '/faq': '/',
-  '/before-after': '/results/',
-  '/hotel-transfer': '/journey/',
-  '/prices': '/journey/',
 };
-for (const old of Object.keys(FACE)) EXACT[`/plasticsurgery/${old}`] = '/procedures/';
-for (const b of BODY) EXACT[`/plasticsurgery/${b}`] = '/procedures/';
-for (const o of OTHER_SURGERY) EXACT[`/plasticsurgery/${o}`] = '/procedures/';
 
 // Prefix rules (everything below the prefix), checked after exact matches.
 const PREFIX: [string, string][] = [
   ['/about/', '/doctor/'],
-  ['/about-us/', '/doctor/'],
-  ['/doctors/', '/doctor/'],
-  ['/patient-care-coordinators/', '/doctor/'],
-  ['/plasticsurgery/', '/procedures/'],
-  ['/other-treatments/', '/procedures/'],
-  ['/patient-guide/', '/journey/'],
-  ['/sv/', '/'],
 ];
 
 // Procedure detail pages were removed: each old URL goes to the procedures page.
@@ -54,7 +17,6 @@ const normalize = (p: string) => p.split('?')[0].split('#')[0].toLowerCase().rep
 
 export function resolveLegacyPath(path: string): string | null {
   const n = normalize(path);
-  if (n === '/sv') return '/';
   if (EXACT[n]) return EXACT[n];
   if (REMOVED[n]) return REMOVED[n];
   for (const [prefix, to] of PREFIX) if (`${n}/`.startsWith(prefix)) return to;
