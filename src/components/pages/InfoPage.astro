@@ -1,11 +1,13 @@
 ---
 import Base from '../../layouts/Base.astro';
 import WhatsAppButton from '../WhatsAppButton.astro';
-import { INFO_PAGES, infoPagePath } from '../../lib/info-pages';
+import { Image } from 'astro:assets';
+import { INFO_PAGES, RESULT_PHOTOS, infoPagePath } from '../../lib/info-pages';
 import { site } from '../../config/site';
 import { type Lang } from '../../i18n';
 interface Props { lang: Lang; id: string }
 const { lang, id } = Astro.props;
+const photos = import.meta.glob<{ default: ImageMetadata }>('../../assets/results/*.png', { eager: true });
 const page = INFO_PAGES.find((p) => p.id === id)!;
 ---
 <Base lang={lang} title={`${page.title[lang]} | North Western Clinic`} description={page.description[lang]}
@@ -15,9 +17,14 @@ const page = INFO_PAGES.find((p) => p.id === id)!;
     <div class="mt-6 space-y-4 text-muted">
       {page.body[lang].map((b) => b.h ? <h2 class="pt-4 text-2xl">{b.h}</h2> : <p>{b.p}</p>)}
     </div>
-    {page.placeholderGallery && (
+    {page.gallery && (
       <ul class="mt-8 grid gap-4 sm:grid-cols-2">
-        {[1, 2, 3, 4].map((n) => <li class="flex aspect-[4/3] items-center justify-center rounded-xl bg-paper text-sm text-navy/70">{`Before/after placeholder ${n}`}</li>)}
+        {RESULT_PHOTOS.map((r, n) => (
+          <li class="overflow-hidden rounded-xl bg-paper">
+            <Image src={photos[`../../assets/results/${r.file}.png`].default} alt={r.alt} widths={[420, 640, 860]} sizes="(min-width: 768px) 400px, 100vw"
+              format="webp" quality={80} loading={n < 2 ? 'eager' : 'lazy'} class="h-auto w-full" />
+          </li>
+        ))}
       </ul>
     )}
     {page.reviewLinks && (

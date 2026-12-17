@@ -15,8 +15,10 @@ describe('info pages', () => {
         expect(html).not.toMatch(/<form|€|\$\d|\bprice\b|\bfiyat\b/i);
       }
   });
-  it('results page makes no guarantee and marks placeholders', () => {
-    expect(read('/results/')).toMatch(/placeholder/i);
+  it('results page makes no guarantee and shows the four real photos with alt text', () => {
+    expect(read('/results/').match(/<img[^>]+alt="[^"]*(?:deep plane)[^"]*"/g) ?? []).toHaveLength(4);
+    expect(read('/results/')).toMatch(/\.webp/);
+    expect(read('/results/')).not.toMatch(/placeholder 1|are placeholders/i);
     expect(read('/results/')).toMatch(/not guaranteed|no guarantee|vary/i);
   });
 });
