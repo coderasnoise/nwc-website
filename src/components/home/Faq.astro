@@ -17,4 +17,17 @@ const entry = await getEntry('faq', lang);
   .faq summary::-webkit-details-marker { display: none; }
   .faq .v { transition: transform 400ms var(--ease); }
   .faq[open] .v { transform: scaleY(0); }
+  .faq .plus { transition: transform 400ms var(--ease); }
+  .faq[open] .plus { transform: rotate(180deg); }
+  .faq[open] > p { animation: faq-in 350ms var(--ease) both; }
+  @keyframes faq-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+  @supports (interpolate-size: allow-keywords) {
+    .faq { interpolate-size: allow-keywords; }
+    .faq::details-content { height: 0; overflow: clip; transition: height 350ms var(--ease), content-visibility 350ms allow-discrete; }
+    .faq[open]::details-content { height: auto; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .faq .v, .faq .plus, .faq::details-content { transition: none; }
+    .faq[open] > p { animation: none; }
+  }
 </style>
