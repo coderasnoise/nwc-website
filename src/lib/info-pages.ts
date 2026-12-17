@@ -8,18 +8,25 @@ export type InfoPage = {
   title: Record<Lang, string>;
   description: Record<Lang, string>;
   body: Record<Lang, Block[]>;
-  placeholderGallery?: boolean;
+  gallery?: boolean;
   reviewLinks?: boolean;
 };
 
+export const RESULT_PHOTOS = [
+  { file: 'face-neck-lift-3-weeks', alt: 'Before and 3 weeks after a deep plane face and neck lift with lower blepharoplasty, 53-year-old patient' },
+  { file: 'face-neck-lift-1-month-profile', alt: 'Profile view before and 1 month after a deep plane face and neck lift with upper and lower blepharoplasty and temporal lift, 58-year-old patient' },
+  { file: 'face-neck-lift-1-month-front', alt: 'Before and 1 month after a deep plane face and neck lift with lower blepharoplasty and temporal lift, 58-year-old patient' },
+  { file: 'face-neck-lift-47-days', alt: 'Before and 47 days after a deep plane face and neck lift with temporal lift and upper and lower eyelid surgery, 56-year-old patient' },
+];
+
 export const INFO_PAGES: InfoPage[] = [
   {
-    id: 'results', draft: true, placeholderGallery: true,
+    id: 'results', draft: true, gallery: true,
     slug: { en: 'results' },
     title: { en: 'Results' },
     description: { en: 'Before and after results from Dr. Tolga Aksan.' },
     body: {
-      en: [{ p: 'Results vary from person to person and are not guaranteed. Photos are published only with the patient’s written consent.' }, { p: 'The images below are placeholders until real, consented photos are added.' }],
+      en: [{ p: 'Results vary from person to person and are not guaranteed. Photos are published only with the patient’s written consent.' }],
     },
   },
   {
