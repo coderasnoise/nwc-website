@@ -1,7 +1,6 @@
 ---
 import { site } from '../../config/site';
 import { type Lang } from '../../i18n';
-import ContactForm from '../ContactForm.astro';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const links = [
@@ -23,12 +22,6 @@ const readLabel = 'Read reviews';
           </a></li>
         ))}
       </ul>
-      <div id="contact" class="mt-16 max-w-3xl scroll-mt-24">
-        <p class="eyebrow">Contact</p>
-        <h3 class="mt-3 text-3xl md:text-4xl">Send us a message</h3>
-        <p class="mt-4 mb-8 text-muted">Let us know how we can help and the clinic will get back to you.</p>
-        <ContactForm lang={lang} />
-      </div>
     </div>
   </div>
 </section>

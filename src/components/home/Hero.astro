@@ -1,6 +1,7 @@
 ---
 import { site } from '../../config/site';
 import { type Lang } from '../../i18n';
+import ContactForm from '../ContactForm.astro';
 import TrustpilotWidget from '../TrustpilotWidget.astro';
 import WhatsAppButton from '../WhatsAppButton.astro';
 interface Props { lang: Lang }
@@ -32,6 +33,12 @@ const facts = [
     </div>
     <img src={site.doctor.photos.hero.src} alt={site.doctor.photos.hero.alt[lang]} width="1206" height="1190" fetchpriority="high"
       class="hero-in order-first aspect-[1206/1190] w-full rounded-md object-cover md:order-none md:col-span-5" style="--d:150ms" />
+    <div id="contact" class="hero-in max-w-3xl scroll-mt-24 md:col-span-12" style="--d:250ms">
+      <p class="eyebrow">Contact</p>
+      <h2 class="mt-3 text-3xl md:text-4xl">Send us a message</h2>
+      <p class="mb-8 mt-4 text-muted">Let us know how we can help and the clinic will get back to you.</p>
+      <ContactForm lang={lang} />
+    </div>
     <dl class="hero-in border-t border-ink md:col-span-12 md:grid md:grid-cols-4 md:gap-x-8" style="--d:250ms">
       {facts.map(([k, v]) => <div class="flex justify-between gap-6 border-b border-line py-3 md:flex-col md:gap-1"><dt class="text-sm text-muted">{k}</dt><dd class="text-right text-ink md:text-left">{v}</dd></div>)}
     </dl>
