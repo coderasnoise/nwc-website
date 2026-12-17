@@ -1,20 +1,29 @@
 ---
 import { site } from '../config/site';
 import { type Lang } from '../i18n';
-interface Props { lang: Lang }
-const { lang } = Astro.props;
+interface Props { lang: Lang; variant?: 'mini' | 'carousel' }
+const { lang, variant = 'mini' } = Astro.props;
 const w = site.trustpilotWidget;
 const live = Boolean(w.businessUnitId);
 const url = site.reviewLinks.trustpilot;
 ---
 {live ? (
   <>
-    <div class="w-full max-w-[300px]">
-    <div class="trustpilot-widget" data-locale={w.locale[lang]} data-template-id={w.templateId} data-businessunit-id={w.businessUnitId}
-      data-style-height="150px" data-style-width="100%" data-theme="light">
-      <a href={url} target="_blank" rel="noopener">Trustpilot</a>
-    </div>
-    </div>
+    {variant === 'carousel' ? (
+      <div class="w-full">
+        <div class="trustpilot-widget" data-locale={w.locale[lang]} data-template-id={w.carouselTemplateId} data-businessunit-id={w.businessUnitId}
+          data-style-height="140px" data-style-width="100%" data-theme="light" data-stars="4,5" data-review-languages="en">
+          <a href={url} target="_blank" rel="noopener">Trustpilot</a>
+        </div>
+      </div>
+    ) : (
+      <div class="w-full max-w-[300px]">
+        <div class="trustpilot-widget" data-locale={w.locale[lang]} data-template-id={w.templateId} data-businessunit-id={w.businessUnitId}
+          data-style-height="150px" data-style-width="100%" data-theme="light">
+          <a href={url} target="_blank" rel="noopener">Trustpilot</a>
+        </div>
+      </div>
+    )}
     <script is:inline async src="https://widget.trustpilot.com/bootstrap/v5/tp.widget.bootstrap.min.js"></script>
   </>
 ) : (

@@ -32,8 +32,8 @@ describe('phone with country code', () => {
     expect(combinePhone('+90', '+44 7700 900123')).toBe('+44 7700 900123');
     expect(combinePhone('+90', '0044 7700 900123')).toBe('+44 7700 900123');
   });
-  it('falls back to +90 for an unknown code and validate combines the fields', () => {
-    expect(combinePhone('+999', '532 000 00 00')).toBe('+90 532 000 00 00');
+  it('falls back to +44 for an unknown code and validate combines the fields', () => {
+    expect(combinePhone('+999', '7700 900123')).toBe('+44 7700 900123');
     const r = validate({ ...good, phone: '7700 900123', phoneCode: '+44' });
     expect(r.ok && r.data.phone).toBe('+44 7700 900123');
   });

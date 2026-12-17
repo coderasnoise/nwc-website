@@ -29,7 +29,7 @@ export const site = {
   // unverified: confirm with the clinic before launch.
   stats: { operations: '9000+', years: '16', unverified: true },
   // Trustpilot TrustBox (Mini). If businessUnitId is empty a plain link badge is shown instead.
-  trustpilotWidget: { businessUnitId: '6985c68452b30924cefa06ad', templateId: '53aa8807dec7e10d38f59f32', locale: { en: 'en-US' } },
+  trustpilotWidget: { businessUnitId: '6985c68452b30924cefa06ad', templateId: '53aa8807dec7e10d38f59f32', carouselTemplateId: '53aa8912dec7e10d38f59f36', locale: { en: 'en-US' } },
   reviewLinks: {
     trustpilot: 'https://www.trustpilot.com/review/northwesternclinic.com',
     google: 'https://maps.app.goo.gl/8krXMKcgznFEqYLK6',
