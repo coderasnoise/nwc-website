@@ -9,7 +9,6 @@ export const AGENT_PAGES = [
   { path: '/journey/', title: 'Patient journey' },
   { path: '/reviews/', title: 'Patient reviews' },
   { path: '/clinic/', title: 'The clinic' },
-  { path: '/team/', title: 'Our team' },
   { path: '/blog/', title: 'Blog' },
   { path: '/contact/', title: 'Contact form' },
   { path: '/privacy/', title: 'Privacy' },

@@ -19,7 +19,7 @@ describe('resolveLegacyPath', () => {
   it('maps about, doctors, guide, prices, swedish', () => {
     expect(resolveLegacyPath('/about-us/our-legacy/')).toBe('/doctor/');
     expect(resolveLegacyPath('/doctors/dr-tolga-aksan/')).toBe('/doctor/');
-    expect(resolveLegacyPath('/doctors/dr-bilge-odabasi/')).toBe('/team/');
+    expect(resolveLegacyPath('/doctors/dr-bilge-odabasi/')).toBe('/doctor/');
     expect(resolveLegacyPath('/patient-guide/after-surgery/')).toBe('/journey/');
     expect(resolveLegacyPath('/prices/')).toBe('/journey/');
     expect(resolveLegacyPath('/sv/')).toBe('/');

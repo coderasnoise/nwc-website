@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { site } from '../src/config/site';
 
 const read = (p: string) => readFileSync(`dist${p}index.html`, 'utf8');
-const EN = ['results', 'journey', 'reviews', 'team', 'clinic', 'privacy', 'terms'];
+const EN = ['results', 'journey', 'reviews', 'clinic', 'privacy', 'terms'];
 
 describe('info pages', () => {
   it('exist in both languages with one h1 and no prices or forms', () => {

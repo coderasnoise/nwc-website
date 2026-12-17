@@ -37,7 +37,7 @@ const msgs = {
       <label class={label} for="cf-phone">{'Phone number'}</label>
       <div class="mt-2 flex gap-2">
         <select id="cf-code" name="phoneCode" autocomplete="tel-country-code" aria-label={'Country code'} class="block w-[8.5rem] shrink-0 rounded-md border border-line bg-white px-2 py-3 text-base text-ink">
-          {sorted.map((c) => <option value={c.dial} selected={c.iso === 'TR'}>{flag(c.iso)} {c.name} ({c.dial})</option>)}
+          {sorted.map((c) => <option value={c.dial} selected={c.iso === 'GB'}>{flag(c.iso)} {c.name} ({c.dial})</option>)}
         </select>
         <input class={input.replace('mt-2 ', '') + ' min-w-0'} id="cf-phone" name="phone" type="tel" autocomplete="tel-national" inputmode="tel" maxlength="30" required value={DEFAULT_DIAL + ' '} />
       </div>

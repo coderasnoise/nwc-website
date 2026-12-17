@@ -53,15 +53,6 @@ export const INFO_PAGES: InfoPage[] = [
     },
   },
   {
-    id: 'team', draft: true,
-    slug: { en: 'team' },
-    title: { en: 'Our team' },
-    description: { en: 'The doctors and patient care team of North Western Clinic.' },
-    body: {
-      en: [{ h: 'Dr. Tolga Aksan' }, { p: 'Plastic surgeon and co-founder.' }, { h: 'Other doctors and patient care coordinators' }, { p: 'To be completed by the clinic.' }],
-    },
-  },
-  {
     id: 'clinic', draft: false,
     slug: { en: 'clinic' },
     title: { en: 'The clinic' },

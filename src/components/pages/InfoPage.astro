@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import WhatsAppButton from '../WhatsAppButton.astro';
+import TrustpilotWidget from '../TrustpilotWidget.astro';
 import { Image } from 'astro:assets';
 import { INFO_PAGES, RESULT_PHOTOS, infoPagePath } from '../../lib/info-pages';
 import { site } from '../../config/site';
@@ -27,12 +28,25 @@ const page = INFO_PAGES.find((p) => p.id === id)!;
         ))}
       </ul>
     )}
+    {page.gallery && (
+      <div class="mt-12 flex flex-col items-center gap-3 text-center" data-results-cta>
+        <p class="font-display text-2xl text-ink md:text-3xl">For more results, contact us</p>
+        <svg aria-hidden="true" class="h-14 w-32 text-clay" viewBox="0 0 120 56" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10 4C10 30 40 36 56 46M56 46l-12-2M56 46l-5-11" />
+          <path d="M110 4C110 30 80 36 64 46M64 46l12-2M64 46l5-11" />
+        </svg>
+        <WhatsAppButton lang={lang} />
+      </div>
+    )}
+    {page.reviewLinks && (
+      <div class="mt-8 max-w-2xl"><TrustpilotWidget lang={lang} variant="carousel" /></div>
+    )}
     {page.reviewLinks && (
       <div class="mt-8 flex flex-wrap gap-3">
         <a class="rounded-md bg-ink px-6 py-3 text-sm font-semibold text-white" href={site.reviewLinks.trustpilot} rel="noopener" target="_blank">Trustpilot</a>
         <a class="rounded-md border border-ink px-6 py-3 text-sm font-semibold text-ink" href={site.reviewLinks.google} rel="noopener" target="_blank">Google</a>
       </div>
     )}
-    <div class="mt-10"><WhatsAppButton lang={lang} /></div>
+    {!page.gallery && <div class="mt-10"><WhatsAppButton lang={lang} /></div>}
   </article>
 </Base>
