@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
+import { site } from '../src/config/site';
 
 const read = (p: string) => readFileSync(`dist${p}index.html`, 'utf8');
 const EN = ['results', 'journey', 'reviews', 'team', 'clinic', 'privacy', 'terms'];
@@ -26,7 +27,7 @@ describe('journey page', () => {
     for (const [p, lang, steps] of pages) {
       const html = read(p);
       expect((html.match(/id="part-0\d"/g) ?? []).length, lang).toBe(4);
-      expect((html.match(/<figure /g) ?? []).length, lang).toBe(steps);
+      expect((html.match(/<figure /g) ?? []).length, lang).toBe(site.showJourneyPhotoPlaceholders ? steps : 0);
       expect(html).not.toMatch(/<form|€|£|\$\d|\bprice\b|\bfiyat\b/i);
     }
   });

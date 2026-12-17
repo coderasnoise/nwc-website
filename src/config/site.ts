@@ -1,4 +1,9 @@
 export const site = {
+  // Feature flags. Flip to true to switch each back on (see PR notes).
+  // Photo placeholder boxes on the journey page (/journey/, /tr/yolculuk/): turn on when the real photos are ready.
+  showJourneyPhotoPlaceholders: false,
+  // Blog links in the navbar, mobile menu and llms.txt. The blog pages themselves stay in the code.
+  showBlog: false,
   name: 'North Western Clinic',
   url: 'https://northwesternclinic.com',
   logo: '/brand/logo.png', // blue, for light backgrounds

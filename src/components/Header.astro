@@ -9,7 +9,7 @@ const nav = [
   ['nav.procedures', lang === 'en' ? '/procedures/' : '/tr/islemler/'],
   ['nav.results', lang === 'en' ? '/results/' : '/tr/sonuclar/'],
   ['nav.journey', lang === 'en' ? '/journey/' : '/tr/yolculuk/'],
-  ['nav.blog', lang === 'en' ? '/blog/' : '/tr/blog/'],
+  ...(site.showBlog ? [['nav.blog', lang === 'en' ? '/blog/' : '/tr/blog/']] : []),
 ];
 const current = Astro.url.pathname;
 const isCur = (href: string) => current === href || current.startsWith(href);
