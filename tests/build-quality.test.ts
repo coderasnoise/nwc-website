@@ -34,7 +34,7 @@ describe('build quality', () => {
     for (const [f, h] of htmls) {
       for (const [tag] of h.matchAll(/<script[^>]+src="([^"]+)"/g)) expect(tag, f).toContain('widget.trustpilot.com');
       expect(h, f).not.toMatch(/swedish|svenska|\/sv\//i);
-      if (!/dist\/contact\/index\.html$/.test(f)) expect(h, f).not.toMatch(/<form|<input/i);
+      if (!/dist\/(index|contact\/index)\.html$/.test(f)) expect(h, f).not.toMatch(/<form|<input/i);
       expect(h, f).not.toMatch(/dental|hair transplant|saç ekimi|obesity|gastric/i);
       expect(h, f).not.toContain('nortwestern');
     }

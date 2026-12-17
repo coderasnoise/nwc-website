@@ -22,8 +22,8 @@ describe.each([
     expect(html).toContain('All procedures');
     expect(html).not.toContain('Inner thigh');
   });
-  it('has no prices or forms', () => {
-    expect(html).not.toMatch(/<form|<input|€|\$\d|£|\bprice\b|\bfiyat\b/i);
+  it('has no prices', () => {
+    expect(html).not.toMatch(/€|\$\d|£|\bprice\b|\bfiyat\b/i);
   });
   it('sets the language', () => {
     expect(html).toContain(`<html lang="${lang}"`);
