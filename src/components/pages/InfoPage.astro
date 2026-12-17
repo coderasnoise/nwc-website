@@ -39,12 +39,12 @@ const page = INFO_PAGES.find((p) => p.id === id)!;
       </div>
     )}
     {page.reviewLinks && (
-      <div class="mt-8 max-w-2xl"><TrustpilotWidget lang={lang} variant="carousel" /></div>
-    )}
-    {page.reviewLinks && (
-      <div class="mt-8 flex flex-wrap gap-3">
-        <a class="rounded-md bg-ink px-6 py-3 text-sm font-semibold text-white" href={site.reviewLinks.trustpilot} rel="noopener" target="_blank">Trustpilot</a>
-        <a class="rounded-md border border-ink px-6 py-3 text-sm font-semibold text-ink" href={site.reviewLinks.google} rel="noopener" target="_blank">Google</a>
+      <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+        <TrustpilotWidget lang={lang} />
+        <p class="text-sm text-muted">
+          {'Patient reviews:'}
+          <a href={site.reviewLinks.google} rel="noopener" target="_blank" class="text-ink underline">Google</a>
+        </p>
       </div>
     )}
     {!page.gallery && <div class="mt-10"><WhatsAppButton lang={lang} /></div>}
