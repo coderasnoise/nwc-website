@@ -13,7 +13,7 @@ export async function GET() {
     `- [Procedures](${site.url}/procedures/): all procedures`,
     `- [Patient journey](${site.url}/journey/): how it works`,
     `- [Reviews](${site.url}/reviews/): independent reviews on Trustpilot and Google`,
-    `- [Blog](${site.url}/blog/)`,
+    ...(site.showBlog ? [`- [Blog](${site.url}/blog/)`] : []),
     '',
     '## Procedures',
     ...procs.map((e) => `- ${e.data.title}: ${e.data.summary}`),
