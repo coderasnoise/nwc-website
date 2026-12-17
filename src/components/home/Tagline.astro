@@ -1,10 +1,8 @@
 ---
-import { pick, type Lang } from '../../i18n';
+import { type Lang } from '../../i18n';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
-const lines = pick(lang,
-  'Looking refreshed.|Still looking like yourself.',
-  'Dinç görünün.|Yine de kendiniz gibi.').split('|');
+const lines = 'Looking refreshed.|Still looking like yourself.'.split('|');
 ---
 <section class="section">
   <div class="wrap">

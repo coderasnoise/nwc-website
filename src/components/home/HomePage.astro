@@ -10,7 +10,7 @@ import Reviews from './Reviews.astro';
 import Faq from './Faq.astro';
 import InstagramFeed from '../InstagramFeed.astro';
 import ClosingCta from './ClosingCta.astro';
-import { pick, type Lang } from '../../i18n';
+import { type Lang } from '../../i18n';
 import { getEntry } from 'astro:content';
 import { clinicJsonLd, physicianJsonLd, faqJsonLd } from '../../lib/jsonld';
 interface Props { lang: Lang }
@@ -18,9 +18,9 @@ const { lang } = Astro.props;
 const faq = (await getEntry('faq', lang))!;
 ---
 <Base lang={lang}
-  title={pick(lang, 'Dr. Tolga Aksan | Plastic Surgeon in Istanbul | North Western Clinic', 'Dr. Tolga Aksan | İstanbul Plastik Cerrah | North Western Clinic')}
-  description={pick(lang, 'Facial rejuvenation and body contouring with plastic surgeon Dr. Tolga Aksan in Istanbul. Free online consultation on WhatsApp.', 'İstanbul’da plastik cerrah Dr. Tolga Aksan ile yüz gençleştirme ve vücut şekillendirme. WhatsApp’tan ücretsiz online konsültasyon.')}
-  path={pick(lang, '/', '/tr/')} alternates={{ en: '/', tr: '/tr/' }} jsonLd={[clinicJsonLd(lang), physicianJsonLd(lang), faqJsonLd(faq.data.items)]}>
+  title={'Dr. Tolga Aksan | Plastic Surgeon in Istanbul | North Western Clinic'}
+  description={'Facial rejuvenation and body contouring with plastic surgeon Dr. Tolga Aksan in Istanbul. Free online consultation on WhatsApp.'}
+  path={'/'} jsonLd={[clinicJsonLd(lang), physicianJsonLd(lang), faqJsonLd(faq.data.items)]}>
   <Hero lang={lang} /><TrustStrip lang={lang} /><Tagline lang={lang} /><AboutDoctor lang={lang} /><ProcedureGrid lang={lang} />
   <Journey lang={lang} /><Reviews lang={lang} /><Faq lang={lang} /><InstagramFeed lang={lang} /><ClosingCta lang={lang} />
 </Base>

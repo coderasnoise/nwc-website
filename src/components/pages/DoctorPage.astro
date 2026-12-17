@@ -3,7 +3,7 @@ import { getEntry, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import WhatsAppButton from '../WhatsAppButton.astro';
 import { site } from '../../config/site';
-import { pick, type Lang } from '../../i18n';
+import { type Lang } from '../../i18n';
 import { physicianJsonLd, breadcrumbJsonLd } from '../../lib/jsonld';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -11,9 +11,9 @@ const entry = (await getEntry('doctor', lang))!;
 const { Content } = await render(entry);
 ---
 <Base lang={lang} title={`${entry.data.name} | ${entry.data.title}`}
-  description={pick(lang, 'Dr. Tolga Aksan, plastic surgeon in Istanbul. Co-founder of North Western Clinic.', 'Dr. Tolga Aksan, İstanbul’da plastik cerrah. North Western Clinic kurucu ortağı.')}
-  path={pick(lang, '/doctor/', '/tr/doktor/')} alternates={{ en: '/doctor/', tr: '/tr/doktor/' }}
-  jsonLd={[physicianJsonLd(lang), breadcrumbJsonLd([{ name: 'Home', path: pick(lang, '/', '/tr/') }, { name: entry.data.name, path: pick(lang, '/doctor/', '/tr/doktor/') }])]}>
+  description={'Dr. Tolga Aksan, plastic surgeon in Istanbul. Co-founder of North Western Clinic.'}
+  path={'/doctor/'}
+  jsonLd={[physicianJsonLd(lang), breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: entry.data.name, path: '/doctor/' }])]}>
   <div class="wrap grid gap-8 py-16 md:grid-cols-12 md:gap-x-12 md:gap-y-8">
     <img src={site.doctor.photos.doctor.src} alt={site.doctor.photos.doctor.alt[lang]} width="960" height="1200" class="order-1 aspect-[4/5] w-full rounded-md object-cover md:col-span-5 md:col-start-1 md:row-start-1" />
     <div class="contents md:col-span-6 md:col-start-7 md:row-span-2 md:row-start-1 md:block md:space-y-5 md:self-start md:sticky md:top-24">
@@ -27,10 +27,10 @@ const { Content } = await render(entry);
       </div>
     </div>
     <video controls preload="metadata" playsinline poster="/video/dr-tolga-aksan-intro-poster.jpg" width="720" height="1280"
-      aria-label={pick(lang, 'Introduction video: Dr. Tolga Aksan', 'Tanıtım videosu: Dr. Tolga Aksan')}
+      aria-label={'Introduction video: Dr. Tolga Aksan'}
       class="order-3 mx-auto aspect-[9/16] w-full max-w-xs rounded-md border border-line bg-ink object-cover md:col-span-5 md:col-start-1 md:row-start-2 md:mx-0 md:self-start">
       <source src="/video/dr-tolga-aksan-intro.mp4" type="video/mp4" />
-      {pick(lang, 'Your browser does not support video playback.', 'Tarayıcınız video oynatmayı desteklemiyor.')}
+      {'Your browser does not support video playback.'}
     </video>
   </div>
 </Base>

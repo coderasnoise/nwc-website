@@ -12,11 +12,10 @@ interface Props {
   title: string;
   description: string;
   path: string; // canonical path of this page
-  alternates?: { en?: string; tr?: string };
   jsonLd?: object[];
   noindex?: boolean;
 }
-const { lang, title, description, path, alternates = {}, jsonLd = [], noindex = false } = Astro.props;
+const { lang, title, description, path, jsonLd = [], noindex = false } = Astro.props;
 const canonical = new URL(path, site.url).href;
 const markdownHref = path.endsWith('/') ? `${path}index.md` : undefined;
 const webmcp = `${webmcpScript()}${JSON.stringify(webmcpData())});`;
@@ -31,20 +30,19 @@ const webmcp = `${webmcpScript()}${JSON.stringify(webmcpData())});`;
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    {alternates.en && <link rel="alternate" hreflang="en" href={new URL(alternates.en, site.url).href} />}
     {markdownHref && <link rel="alternate" type="text/markdown" href={markdownHref} />}
     <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonical} />
-    <meta property="og:locale" content={lang === 'en' ? 'en_US' : 'tr_TR'} />
+    <meta property="og:locale" content="en_US" />
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="icon" href={site.favicon} type="image/png" />
     {jsonLd.map((o) => <script type="application/ld+json" set:html={JSON.stringify(o)} />)}
   </head>
   <body class="font-sans antialiased">
-    <a href="#main" class="sr-only rounded-md bg-ink px-5 py-3 text-sm text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50">{lang === 'en' ? 'Skip to content' : 'İçeriğe geç'}</a>
+    <a href="#main" class="sr-only rounded-md bg-ink px-5 py-3 text-sm text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50">Skip to content</a>
     <Header lang={lang} />
     <main id="main"><slot /></main>
     <Footer lang={lang} />

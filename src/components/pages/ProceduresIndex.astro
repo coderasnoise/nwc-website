@@ -2,20 +2,20 @@
 import Base from '../../layouts/Base.astro';
 import WhatsAppButton from '../WhatsAppButton.astro';
 import { getProcedures, proceduresIndexPath } from '../../lib/procedures';
-import { pick, type Lang } from '../../i18n';
+import { type Lang } from '../../i18n';
 import { procedureJsonLd, breadcrumbJsonLd } from '../../lib/jsonld';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const all = await getProcedures(lang);
-const groups = [['face', pick(lang, 'Face', 'Yüz')], ['body', pick(lang, 'Body', 'Vücut')]] as const;
+const groups = [['face', 'Face'], ['body', 'Body']] as const;
 let n = 0;
 ---
-<Base lang={lang} title={pick(lang, 'Procedures | Dr. Tolga Aksan | North Western Clinic', 'İşlemler | Dr. Tolga Aksan | North Western Clinic')}
-  description={pick(lang, 'Facial rejuvenation and body surgery performed by Dr. Tolga Aksan in Istanbul.', 'Dr. Tolga Aksan tarafından İstanbul’da yapılan yüz gençleştirme ve vücut ameliyatları.')}
-  path={proceduresIndexPath(lang)} alternates={{ en: '/procedures/' }}
-  jsonLd={[...all.map((p) => procedureJsonLd(lang, p)), breadcrumbJsonLd([{ name: 'Home', path: pick(lang, '/', '/tr/') }, { name: pick(lang, 'Procedures', 'İşlemler'), path: proceduresIndexPath(lang) }])]}>
+<Base lang={lang} title={'Procedures | Dr. Tolga Aksan | North Western Clinic'}
+  description={'Facial rejuvenation and body surgery performed by Dr. Tolga Aksan in Istanbul.'}
+  path={proceduresIndexPath(lang)}
+  jsonLd={[...all.map((p) => procedureJsonLd(lang, p)), breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Procedures', path: proceduresIndexPath(lang) }])]}>
   <section class="wrap pt-16 pb-8 md:pt-24">
-    <h1 class="text-5xl md:text-6xl">{pick(lang, 'Procedures', 'İşlemler')}</h1>
+    <h1 class="text-5xl md:text-6xl">{'Procedures'}</h1>
   </section>
   <div class="wrap pb-20 md:pb-28">
     {groups.map(([g, label]) => (

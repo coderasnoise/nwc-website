@@ -1,19 +1,19 @@
 ---
 import { site } from '../../config/site';
-import { pick, type Lang } from '../../i18n';
+import { type Lang } from '../../i18n';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const links = [
   ['Trustpilot', site.reviewLinks.trustpilot, 'text-clay'],
   ['Google', site.reviewLinks.google, ''],
 ];
-const readLabel = pick(lang, 'Read reviews', 'Yorumları okuyun');
+const readLabel = 'Read reviews';
 ---
 <section class="section border-t border-line">
   <div class="wrap grid gap-10 md:grid-cols-12">
-    <div data-reveal class="md:col-span-3"><p class="eyebrow">{pick(lang, 'Reviews', 'Yorumlar')}</p></div>
+    <div data-reveal class="md:col-span-3"><p class="eyebrow">{'Reviews'}</p></div>
     <div data-reveal style="--d:100ms" class="md:col-span-9">
-      <h2>{pick(lang, 'What our patients say', 'Hastalarımız ne diyor')}</h2>
+      <h2>{'What our patients say'}</h2>
       <ul class="mt-10 border-t border-ink">
         {links.map(([name, href, tone]) => (
           <li class="border-b border-line"><a href={href} aria-label={`${name}: ${readLabel}`} rel="noopener" target="_blank" class="group flex items-baseline justify-between gap-6 py-6">

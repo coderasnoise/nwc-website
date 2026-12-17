@@ -1,6 +1,6 @@
 # North Western Clinic website
 
-Astro static site (EN/TR). See `CLAUDE.md`, `docs/specs/` and `docs/plans/`.
+Astro static site (English only). See `CLAUDE.md`, `docs/specs/` and `docs/plans/`.
 
 ```
 npm install

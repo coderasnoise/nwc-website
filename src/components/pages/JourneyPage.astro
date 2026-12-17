@@ -3,19 +3,19 @@ import Base from '../../layouts/Base.astro';
 import WhatsAppButton from '../WhatsAppButton.astro';
 import { INFO_PAGES, infoPagePath } from '../../lib/info-pages';
 import { JOURNEY } from '../../lib/journey';
-import { pick, type Lang } from '../../i18n';
+import { type Lang } from '../../i18n';
 import { site } from '../../config/site';
 import { breadcrumbJsonLd } from '../../lib/jsonld';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const page = INFO_PAGES.find((p) => p.id === 'journey')!;
 const j = JOURNEY[lang];
-const doctorPath = pick(lang, '/doctor/', '/tr/doktor/');
+const doctorPath = '/doctor/';
 const stayStyle = { hospital: 'bg-navy text-white', hotel: 'bg-navy-100 text-navy', depart: 'bg-paper text-clay', home: 'bg-paper text-clay' } as const;
 ---
 <Base lang={lang} title={`${j.hero.title} | North Western Clinic`} description={page.description[lang]}
-  path={infoPagePath(page, lang)} alternates={{ en: infoPagePath(page, 'en'), tr: infoPagePath(page, 'tr') }}
-  jsonLd={[breadcrumbJsonLd([{ name: 'Home', path: pick(lang, '/', '/tr/') }, { name: j.hero.title, path: infoPagePath(page, lang) }])]}>
+  path={infoPagePath(page, lang)}
+  jsonLd={[breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: j.hero.title, path: infoPagePath(page, lang) }])]}>
 
   <header class="wrap section !pb-12 md:!pb-16">
     <div class="grid gap-8 md:grid-cols-12">
@@ -40,7 +40,7 @@ const stayStyle = { hospital: 'bg-navy text-white', hotel: 'bg-navy-100 text-nav
     <section id={`part-${c.n}`} class="scroll-mt-24 border-t border-line py-16 md:py-24" aria-labelledby={`part-${c.n}-h`}>
       <div class="wrap">
         <div class="grid gap-4 md:grid-cols-12">
-          <p class="eyebrow md:col-span-3">{pick(lang, 'Part', 'Bölüm')} {c.n}</p>
+          <p class="eyebrow md:col-span-3">{'Part'} {c.n}</p>
           <h2 id={`part-${c.n}-h`} class="md:col-span-8">{c.title}</h2>
         </div>
         <ol class="mt-14 space-y-20 md:space-y-28">

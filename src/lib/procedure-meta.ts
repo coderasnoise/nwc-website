@@ -27,13 +27,6 @@ export const PROCEDURE_ORDER = [
   'body-surgery',
 ] as const;
 
-export function diffSlugs(en: string[], tr: string[]): void {
-  const missingTr = en.filter((s) => !tr.includes(s));
-  const missingEn = tr.filter((s) => !en.includes(s));
-  if (missingTr.length) throw new Error(`Missing TR: ${missingTr.join(', ')}`);
-  if (missingEn.length) throw new Error(`Missing EN: ${missingEn.join(', ')}`);
-}
-
 export function sortBySlugOrder<T extends { slug: string }>(items: T[]): T[] {
   const rank = (s: string) => {
     const i = (PROCEDURE_ORDER as readonly string[]).indexOf(s);
@@ -48,5 +41,5 @@ export function removedDetailPaths(): [string, string][] {
 }
 
 export function proceduresIndexPath(lang: Lang): string {
-  return lang === 'en' ? '/procedures/' : '/tr/islemler/';
+  return '/procedures/';
 }

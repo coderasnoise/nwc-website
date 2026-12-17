@@ -34,9 +34,9 @@ describe('launch guard', () => {
 });
 
 describe('one-language blog post', () => {
-  it('EN-only post has a self canonical and no hreflang to a missing page', () => {
+  it('EN-only post has a self canonical and no hreflang', () => {
     const html = readFileSync('dist/blog/what-to-bring-sample/index.html', 'utf8');
     expect(html).toContain('rel="canonical" href="https://northwesternclinic.com/blog/what-to-bring-sample/"');
-    expect(html).not.toContain('<link rel="alternate" hreflang="tr"');
+    expect(html).not.toContain('hreflang');
   });
 });
