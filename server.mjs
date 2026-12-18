@@ -1,11 +1,13 @@
 // Production server for Node hosts (Hostinger): serves dist/ with the legacy 301 redirects
 // and handles POST /api/contact. Uses only Node built-ins plus server/contact.mjs (built by `npm run build`).
-// Env: RESEND_API_KEY, CONTACT_FROM, CONTACT_TO (optional), PORT (set by the host).
+// Env: RESEND_API_KEY, CONTACT_FROM, CONTACT_TO (optional), PORT (set by the host),
+// INSTAGRAM_TOKEN (+ optional INSTAGRAM_APP_ID, INSTAGRAM_APP_SECRET for automatic refresh), see src/lib/instagram.ts.
 import { createServer } from 'node:http';
-import { readFileSync, existsSync, statSync, createReadStream } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, existsSync, statSync, createReadStream } from 'node:fs';
 import { extname, join, normalize, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { handleContact } from './server/contact.mjs';
+import { createInstagramFeed } from './server/instagram.mjs';
 
 const ROOT = resolve(fileURLToPath(new URL('./dist', import.meta.url)));
 const PORT = Number(process.env.PORT) || 3000;
@@ -83,6 +85,21 @@ async function readBody(req, max = 100_000) {
   return Buffer.concat(chunks);
 }
 
+// Instagram: a refreshed token is kept in .data/ (the env var holds the first one). Never logged or sent to browsers.
+const DATA_DIR = resolve(process.env.INSTAGRAM_DATA_DIR || fileURLToPath(new URL('./.data', import.meta.url)));
+const tokenFile = join(DATA_DIR, 'instagram-token.json');
+const instagram = createInstagramFeed(process.env, {
+  store: {
+    read() { try { return JSON.parse(readFileSync(tokenFile, 'utf8')); } catch { return null; } },
+    write(rec) { mkdirSync(DATA_DIR, { recursive: true }); writeFileSync(tokenFile, JSON.stringify(rec), { mode: 0o600 }); },
+  },
+});
+async function instagramApi(req, res, url) {
+  if (req.method !== 'GET') return send(res, 405, '{"ok":false,"error":"method_not_allowed"}', { Allow: 'GET', 'Content-Type': 'application/json' });
+  const r = await instagram.get(url.searchParams.get('after') || '');
+  send(res, r.status, JSON.stringify(r.body), { 'Content-Type': 'application/json', 'Cache-Control': r.status === 200 ? 'public, max-age=300' : 'no-store' });
+}
+
 async function api(req, res, url) {
   if (req.method !== 'POST') return send(res, 405, '{"ok":false,"error":"method_not_allowed"}', { Allow: 'POST', 'Content-Type': 'application/json' });
   let body;
@@ -102,6 +119,7 @@ async function api(req, res, url) {
 const server = createServer(async (req, res) => {
   try {
     const url = new URL(req.url || '/', 'http://localhost');
+    if (url.pathname === '/api/instagram' || url.pathname === '/api/instagram/') return await instagramApi(req, res, url);
     if (url.pathname === '/api/contact' || url.pathname === '/api/contact/') return await api(req, res, url);
     if (req.method !== 'GET' && req.method !== 'HEAD') return send(res, 405, 'Method Not Allowed', { Allow: 'GET, HEAD' });
 

@@ -9,22 +9,79 @@ const { handle, url } = site.instagram;
   <div class="wrap grid gap-10 md:grid-cols-12">
     <div data-reveal class="md:col-span-3"><p class="eyebrow">Instagram</p></div>
     <div data-reveal style="--d:100ms" class="md:col-span-9">
-      <div class="grid gap-10 lg:grid-cols-12 lg:items-start">
-        <div class="lg:col-span-5">
-          <h2 id="instagram-heading" class="max-w-[16ch]">{'Follow the clinic on Instagram.'}</h2>
-          <p class="mt-4 max-w-[34ch] text-muted">{'Recent work, patient stories and day-to-day life at the clinic. Scroll the feed to see older posts.'}</p>
-          <a href={url} rel="noopener" target="_blank" class="group mt-8 inline-flex items-baseline gap-3 border-b border-ink pb-1 font-display text-2xl transition-colors duration-300 hover:text-clay">
-            @{handle}<span aria-hidden="true" class="text-lg text-clay transition-transform duration-300 group-hover:translate-x-1">↗</span>
-          </a>
-        </div>
-        <div class="lg:col-span-7">
-          <div class="relative mx-auto w-full max-w-[640px] overflow-hidden rounded-md border border-line bg-white">
-            <iframe src={`${url}embed/`} title={`Instagram @${handle}`} loading="lazy" scrolling="yes" width="640" height="720"
-              class="block w-full" style="height:min(720px,80svh);min-height:520px"></iframe>
-          </div>
-          <p class="mt-3 text-center text-xs text-muted lg:text-left">{'Scroll inside the feed to load more posts.'}</p>
+      <div class="flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
+        <h2 id="instagram-heading" class="max-w-[18ch]">{'Follow the clinic on Instagram.'}</h2>
+        <a href={url} rel="noopener" target="_blank" class="group inline-flex items-baseline gap-3 border-b border-ink pb-1 font-display text-2xl transition-colors duration-300 hover:text-clay">
+          @{handle}<span aria-hidden="true" class="text-lg text-clay transition-transform duration-300 group-hover:translate-x-1">↗</span>
+        </a>
+      </div>
+      <div data-ig-feed data-endpoint="/api/instagram" class="mt-10">
+        <ul data-ig-grid class="grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3" hidden></ul>
+        <p data-ig-fallback class="max-w-[44ch] text-muted">
+          {'Recent work, patient stories and day-to-day life at the clinic. '}<a href={url} rel="noopener" target="_blank" class="link-u">{'See our latest posts on Instagram'}</a>.
+        </p>
+        <div class="mt-8" data-ig-more-wrap hidden>
+          <button type="button" data-ig-more class="border border-ink px-6 py-3 text-sm transition-colors duration-300 hover:bg-ink hover:text-white">{'Show more posts'}</button>
         </div>
       </div>
     </div>
   </div>
 </section>
+
+<script>
+  // Progressive enhancement: if /api/instagram answers, show the post grid; otherwise the plain link above stays.
+  const root = document.querySelector<HTMLElement>('[data-ig-feed]');
+  if (root) {
+    const grid = root.querySelector<HTMLElement>('[data-ig-grid]')!;
+    const fallback = root.querySelector<HTMLElement>('[data-ig-fallback]')!;
+    const moreWrap = root.querySelector<HTMLElement>('[data-ig-more-wrap]')!;
+    const more = root.querySelector<HTMLButtonElement>('[data-ig-more]')!;
+    const endpoint = root.dataset.endpoint!;
+    let next: string | null = null;
+    let busy = false;
+
+    const tile = (p: { url: string; image: string; alt: string; video: boolean }) => {
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      a.href = p.url; a.target = '_blank'; a.rel = 'noopener';
+      a.className = 'group relative block aspect-square overflow-hidden bg-line';
+      a.setAttribute('aria-label', `${p.alt} (opens Instagram)`);
+      const img = document.createElement('img');
+      img.src = p.image; img.alt = ''; img.loading = 'lazy'; img.decoding = 'async'; img.referrerPolicy = 'no-referrer';
+      img.className = 'h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]';
+      a.append(img);
+      if (p.video) {
+        const badge = document.createElement('span');
+        badge.setAttribute('aria-hidden', 'true');
+        badge.textContent = '▶';
+        badge.className = 'absolute right-2 top-2 rounded-full bg-ink/60 px-2 py-1 text-[10px] leading-none text-white';
+        a.append(badge);
+      }
+      li.append(a);
+      return li;
+    };
+
+    const load = async () => {
+      if (busy) return;
+      busy = true;
+      more.disabled = true;
+      try {
+        const res = await fetch(next ? `${endpoint}?after=${encodeURIComponent(next)}` : endpoint, { headers: { Accept: 'application/json' } });
+        const data = await res.json();
+        if (!res.ok || !data.ok || !Array.isArray(data.posts) || (!data.posts.length && !grid.children.length)) throw new Error('feed');
+        for (const p of data.posts) grid.append(tile(p));
+        grid.hidden = false;
+        fallback.hidden = true;
+        next = data.next || null;
+        moreWrap.hidden = !next;
+      } catch {
+        // keep whatever is already shown; on first load the fallback link stays visible
+      } finally {
+        busy = false;
+        more.disabled = false;
+      }
+    };
+    more.addEventListener('click', load);
+    load();
+  }
+</script>
