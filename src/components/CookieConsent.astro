@@ -1,0 +1,48 @@
+---
+import { localePath, type Lang } from '../i18n';
+import { site } from '../config/site';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const privacy = localePath(lang, '/privacy/');
+const btn = 'inline-flex min-h-11 items-center justify-center rounded-md px-5 text-sm font-medium transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy';
+---
+<div id="cookie-banner" role="dialog" aria-label={'Cookie consent'} hidden data-clarity-id={site.clarityId}
+  class="fixed inset-x-3 bottom-24 z-40 mx-auto max-w-xl rounded-md border border-line bg-ivory p-5 shadow-lg sm:bottom-4 sm:left-4 sm:right-auto sm:mx-0">
+  <p class="text-sm leading-6 text-ink">{'With your permission we use Microsoft Clarity to see which parts of the site are clicked, so we can make it easier to use. Your contact form and personal details are never recorded.'} <a class="underline" href={privacy}>{'Privacy'}</a></p>
+  <div class="mt-4 flex flex-wrap gap-3">
+    <button type="button" data-cookie="granted" class={`${btn} bg-navy text-white hover:bg-navy-700`}>{'Accept'}</button>
+    <button type="button" data-cookie="denied" class={`${btn} border border-navy text-navy hover:bg-navy-100`}>{'Decline'}</button>
+  </div>
+</div>
+<script is:inline>
+  (function () {
+    var KEY = 'nwc-analytics-consent', banner = document.getElementById('cookie-banner');
+    if (!banner) return;
+    var id = banner.getAttribute('data-clarity-id'), loaded = false;
+    var get = function () { try { return localStorage.getItem(KEY); } catch (e) { return null; } };
+    var set = function (v) { try { localStorage.setItem(KEY, v); } catch (e) {} };
+    var load = function () {
+      if (loaded || !id) return; loaded = true;
+      (function (c, l, a, r, i, t, y) {
+        c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+        t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i;
+        y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+      })(window, document, 'clarity', 'script', id);
+      window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'granted' });
+    };
+    var stop = function () {
+      if (window.clarity) window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'denied' });
+    };
+    var saved = get();
+    if (saved === 'granted') load(); else if (saved !== 'denied') banner.hidden = false;
+    banner.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-cookie]'); if (!b) return;
+      var v = b.getAttribute('data-cookie'); set(v); banner.hidden = true;
+      if (v === 'granted') load(); else stop();
+    });
+    document.addEventListener('click', function (e) {
+      if (e.target.closest('[data-cookie-settings]')) { banner.hidden = false; var f = banner.querySelector('button'); if (f) f.focus(); }
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !banner.hidden && get()) banner.hidden = true; });
+  })();
+</script>
