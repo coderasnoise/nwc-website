@@ -24,9 +24,9 @@ const { Content } = await render(entry);
         <WhatsAppButton lang={lang} />
       </div>
     </div>
-    <video controls preload="metadata" playsinline poster="/video/dr-tolga-aksan-intro-poster.jpg" width="720" height="1280"
+    <video controls controlsList="nofullscreen" preload="metadata" playsinline poster="/video/dr-tolga-aksan-intro-poster.jpg" width="720" height="1280"
       aria-label={'Introduction video: Dr. Tolga Aksan'}
-      class="order-3 mx-auto aspect-[9/16] w-full max-w-xs rounded-md border border-line bg-ink object-cover md:col-span-5 md:col-start-1 md:row-start-1 md:self-center">
+      class="order-3 mx-auto aspect-[9/16] w-full max-w-xs rounded-md border border-line bg-ink object-cover [&:fullscreen]:object-contain [&:-webkit-full-screen]:object-contain md:col-span-5 md:col-start-1 md:row-start-1 md:self-center">
       <source src="/video/dr-tolga-aksan-intro.mp4" type="video/mp4" />
       {'Your browser does not support video playback.'}
     </video>
