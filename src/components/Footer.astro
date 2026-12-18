@@ -26,6 +26,7 @@ const link = 'text-white/80 transition-colors hover:text-white';
         <li><a class={link} href={lang === 'en' ? '/clinic/' : '/tr/klinik/'}>{t(lang, 'footer.clinic')}</a></li>
         <li><a class={link} href={lang === 'en' ? '/privacy/' : '/tr/gizlilik/'}>{t(lang, 'footer.privacy')}</a></li>
         <li><a class={link} href={lang === 'en' ? '/terms/' : '/tr/kosullar/'}>{t(lang, 'footer.terms')}</a></li>
+        <li><button type="button" class={link} data-cookie-settings>{p('Cookie settings', 'Çerez ayarları')}</button></li>
       </ul>
     </div>
   </div>

@@ -14,7 +14,7 @@ const msgs = {
   failed: L('Your message could not be sent. Please try again, or message us on WhatsApp.', 'Mesajınız gönderilemedi. Lütfen tekrar deneyin veya WhatsApp’tan yazın.'),
 };
 ---
-<form id="contact-form" method="post" action="/api/contact" novalidate class="space-y-5" data-msgs={JSON.stringify(msgs)}>
+<form id="contact-form" data-clarity-mask="True" method="post" action="/api/contact" novalidate class="space-y-5" data-msgs={JSON.stringify(msgs)}>
   <input type="hidden" name="lang" value={lang} />
   <input type="hidden" name="t" value="" />
   <div class="grid gap-5 sm:grid-cols-2">

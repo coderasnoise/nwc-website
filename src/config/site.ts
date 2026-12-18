@@ -5,6 +5,8 @@ export const site = {
   // Set to false only at launch (see docs/launch-checklist.md): removes noindex and the draft notice.
   draftMode: true,
   name: 'North Western Clinic',
+  // Microsoft Clarity project ID. Loaded only after the visitor accepts analytics (see CookieConsent.astro).
+  clarityId: 'zuxz4fy8a0',
   url: 'https://northwesternclinic.com',
   doctor: {
     name: 'Dr. Tolga Aksan',
