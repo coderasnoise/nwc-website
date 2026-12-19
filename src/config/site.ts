@@ -5,6 +5,8 @@ export const site = {
   // Blog links in the navbar, mobile menu and llms.txt. The blog pages themselves stay in the code.
   showBlog: false,
   name: 'North Western Clinic',
+  // Google Search Console HTML-tag verification token (content value only). Leave empty if verifying via DNS.
+  googleSiteVerification: '',
   // Microsoft Clarity project ID. Loaded only after the visitor accepts analytics (see CookieConsent.astro).
   clarityId: 'zuxz4fy8a0',
   url: 'https://northwesternclinic.com',

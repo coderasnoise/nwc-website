@@ -17,6 +17,7 @@ interface Props {
   noindex?: boolean;
 }
 const { lang, title, description, path, jsonLd = [], noindex = false } = Astro.props;
+const ogImage = new URL(site.doctor.photos.hero.src, site.url).href;
 const canonical = new URL(path, site.url).href;
 const markdownHref = path.endsWith('/') ? `${path}index.md` : undefined;
 const webmcp = `${webmcpScript()}${JSON.stringify(webmcpData())});`;
@@ -38,7 +39,15 @@ const webmcp = `${webmcpScript()}${JSON.stringify(webmcpData())});`;
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content="en_US" />
-    {noindex && <meta name="robots" content="noindex" />}
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:alt" content={site.doctor.photos.hero.alt.en} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    {site.googleSiteVerification && <meta name="google-site-verification" content={site.googleSiteVerification} />}
+    {noindex ? <meta name="robots" content="noindex" /> : <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />}
     <link rel="icon" href={site.favicon} type="image/png" />
     {jsonLd.map((o) => <script type="application/ld+json" set:html={JSON.stringify(o)} />)}
   </head>
