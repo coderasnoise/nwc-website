@@ -5,6 +5,8 @@ export const site = {
   // Blog links in the navbar, mobile menu and llms.txt. The blog pages themselves stay in the code.
   showBlog: false,
   name: 'North Western Clinic',
+  // Microsoft Clarity project ID. Loaded only after the visitor accepts analytics (see CookieConsent.astro).
+  clarityId: 'zuxz4fy8a0',
   url: 'https://northwesternclinic.com',
   logo: '/brand/logo.png', // blue, for light backgrounds
   logoWhite: '/brand/logo-white.png', // for dark backgrounds (footer)
