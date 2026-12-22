@@ -85,13 +85,13 @@ const SECURITY_HEADERS = {
 // 'unsafe-inline' stays for now because pages use inline scripts; the allowed hosts are the third parties the site loads.
 const CSP_REPORT_ONLY = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' https://widget.trustpilot.com https://*.clarity.ms",
+  "script-src 'self' 'unsafe-inline' https://widget.trustpilot.com https://*.clarity.ms https://challenges.cloudflare.com",
   "style-src 'self' 'unsafe-inline' https://widget.trustpilot.com",
   "img-src 'self' data: https:",
   "font-src 'self' data:",
   "media-src 'self'",
-  "connect-src 'self' https://*.clarity.ms https://widget.trustpilot.com https://*.trustpilot.com",
-  "frame-src https://widget.trustpilot.com https://*.trustpilot.com",
+  "connect-src 'self' https://*.clarity.ms https://widget.trustpilot.com https://*.trustpilot.com https://challenges.cloudflare.com",
+  "frame-src https://widget.trustpilot.com https://*.trustpilot.com https://challenges.cloudflare.com",
   "report-uri /api/csp-report",
 ].join('; ');
 // The blog panel and login pages must never be framed, even by our own pages.
