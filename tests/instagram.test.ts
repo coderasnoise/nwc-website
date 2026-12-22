@@ -1,7 +1,9 @@
+import { createHash } from 'node:crypto';
 import { describe, it, expect, vi } from 'vitest';
 import { createInstagramFeed, toPost, REFRESH_AFTER_MS, CACHE_MS } from '../src/lib/instagram';
 
 const TOKEN = 'SECRET-TOKEN-123';
+const fp = (t: string) => createHash('sha256').update(t).digest('hex').slice(0, 16);
 const media = (n: number, extra: Record<string, unknown> = {}) => ({
   data: Array.from({ length: n }, (_, i) => ({ id: `m${i}`, media_type: 'IMAGE', media_url: `https://cdn.example/${i}.jpg`, permalink: `https://www.instagram.com/p/c${i}/`, caption: `Post ${i}`, timestamp: '2026-12-01T10:00:00+0000' })),
   paging: { cursors: { after: 'CUR1' }, next: `https://graph.facebook.com/next?access_token=${TOKEN}` },
@@ -75,10 +77,10 @@ describe('feed', () => {
     let t = REFRESH_AFTER_MS * 2;
     const f = mock((u) => (u.pathname.endsWith('/oauth/access_token') ? json({ access_token: 'NEW', expires_in: 5000000 }) : ok(u)));
     const env = { INSTAGRAM_TOKEN: TOKEN, INSTAGRAM_APP_ID: 'id', INSTAGRAM_APP_SECRET: 'sec' };
-    const store = { read: () => ({ token: 'OLD', refreshedAt: 1 }), write: (r: any) => written.push(r) };
+    const store = { read: () => ({ token: 'OLD', refreshedAt: 1, envFp: fp(TOKEN) }), write: (r: any) => written.push(r) };
     const feed = createInstagramFeed(env, { fetch: f as any, now: () => t, store });
     await feed.get();
-    expect(written).toEqual([{ token: 'NEW', refreshedAt: t }]);
+    expect(written).toEqual([{ token: 'NEW', refreshedAt: t, envFp: fp(TOKEN) }]);
     const lookup = f.mock.calls.map(([u]) => new URL(String(u))).find((u) => u.pathname.endsWith('/me/accounts'))!;
     expect(lookup.searchParams.get('access_token')).toBe('NEW');
     // fresh token: no second refresh
@@ -91,5 +93,21 @@ describe('feed', () => {
     const f = mock((u) => (u.pathname.endsWith('/oauth/access_token') ? json({ error: { code: 1 } }, 400) : ok(u)));
     const feed = createInstagramFeed({ INSTAGRAM_TOKEN: TOKEN, INSTAGRAM_APP_ID: 'id', INSTAGRAM_APP_SECRET: 's' }, { fetch: f as any, log: () => {} });
     expect((await feed.get()).status).toBe(200);
+  });
+
+  it('ignores a saved token when INSTAGRAM_TOKEN was replaced with a new one', async () => {
+    const f = mock(ok);
+    const store = { read: () => ({ token: 'DEAD-SAVED', refreshedAt: 5, envFp: fp('OLD-ENV') }), write: () => {} };
+    await createInstagramFeed({ INSTAGRAM_TOKEN: TOKEN }, { fetch: f as any, store }).get();
+    const lookup = f.mock.calls.map(([u]) => new URL(String(u))).find((u) => u.pathname.endsWith('/me/accounts'))!;
+    expect(lookup.searchParams.get('access_token')).toBe(TOKEN);
+  });
+
+  it('refreshIfDue renews the token without anyone loading the feed', async () => {
+    const f = mock((u) => (u.pathname.endsWith('/oauth/access_token') ? json({ access_token: 'NEW' }) : ok(u)));
+    const written: any[] = [];
+    const env = { INSTAGRAM_TOKEN: TOKEN, INSTAGRAM_APP_ID: 'id', INSTAGRAM_APP_SECRET: 's' };
+    await createInstagramFeed(env, { fetch: f as any, store: { read: () => null, write: (r: any) => written.push(r) } }).refreshIfDue();
+    expect(written[0].token).toBe('NEW');
   });
 });

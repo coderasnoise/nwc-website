@@ -7,6 +7,7 @@ import { createServer } from 'node:http';
 import { readFileSync, writeFileSync, mkdirSync, existsSync, statSync, createReadStream } from 'node:fs';
 import { extname, join, normalize, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { homedir } from 'node:os';
 import { handleContact } from './server/contact.mjs';
 import { createInstagramFeed } from './server/instagram.mjs';
 import { handleAuth, handleCallback } from './server/oauth.mjs';
@@ -88,7 +89,8 @@ async function readBody(req, max = 100_000) {
 }
 
 // Instagram: a refreshed token is kept in .data/ (the env var holds the first one). Never logged or sent to browsers.
-const DATA_DIR = resolve(process.env.INSTAGRAM_DATA_DIR || fileURLToPath(new URL('./.data', import.meta.url)));
+// Default is outside the app folder so a redeploy cannot wipe it (the env token alone expires after ~60 days).
+const DATA_DIR = resolve(process.env.INSTAGRAM_DATA_DIR || join(homedir(), '.nwc-data'));
 const tokenFile = join(DATA_DIR, 'instagram-token.json');
 const instagram = createInstagramFeed(process.env, {
   store: {
@@ -96,6 +98,8 @@ const instagram = createInstagramFeed(process.env, {
     write(rec) { mkdirSync(DATA_DIR, { recursive: true }); writeFileSync(tokenFile, JSON.stringify(rec), { mode: 0o600 }); },
   },
 });
+instagram.refreshIfDue().catch(() => {});
+setInterval(() => instagram.refreshIfDue().catch(() => {}), 12 * 60 * 60 * 1000).unref();
 async function instagramApi(req, res, url) {
   if (req.method !== 'GET') return send(res, 405, '{"ok":false,"error":"method_not_allowed"}', { Allow: 'GET', 'Content-Type': 'application/json' });
   const r = await instagram.get(url.searchParams.get('after') || '');
