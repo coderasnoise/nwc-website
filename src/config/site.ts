@@ -6,7 +6,7 @@ export const site = {
   showBlog: true,
   // Cloudflare Turnstile site key (public). Empty = no challenge on the contact form. To switch it on, put the site key here and
   // set TURNSTILE_SECRET on the host; the server then refuses any submission without a valid token.
-  turnstileSiteKey: '',
+  turnstileSiteKey: '0x4AAAAAAG8LiwonyfyGXgFx',
   name: 'North Western Clinic',
   // Microsoft Clarity project ID. Loaded only after the visitor accepts analytics (see CookieConsent.astro).
   clarityId: 'zuxz4fy8a0',
