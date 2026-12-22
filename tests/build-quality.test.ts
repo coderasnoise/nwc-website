@@ -34,12 +34,13 @@ describe('build quality', () => {
     for (const [f, h] of htmls) {
       for (const [tag] of h.matchAll(/<script[^>]+src="([^"]+)"/g)) expect(tag, f).toMatch(/widget\.trustpilot\.com|challenges\.cloudflare\.com/); // Trustpilot widget and the Turnstile challenge
       expect(h, f).not.toMatch(/swedish|svenska|\/sv\//i);
-      if (!/dist\/(index|contact\/index)\.html$/.test(f)) expect(h, f).not.toMatch(/<form|<input/i);
+      if (!/dist\/(index|contact\/index)\.html$/.test(f)) expect(h.replace(/<input[^>]*type="checkbox"[^>]*disabled[^>]*>|<input[^>]*disabled[^>]*type="checkbox"[^>]*>/g, ''), f).not.toMatch(/<form|<input/i); // markdown task lists render disabled checkboxes
       expect(h, f).not.toMatch(/dental|hair transplant|saç ekimi|obesity|gastric/i);
       expect(h, f).not.toContain('nortwestern');
     }
   });
   it('ships robots, llms.txt, redirects and sitemap', () => {
-    for (const f of ['robots.txt', 'llms.txt', '_redirects', 'sitemap-index.xml']) expect(existsSync(`dist/${f}`), f).toBe(true);
+    for (const f of ['robots.txt', 'llms.txt', 'sitemap-index.xml']) expect(existsSync(`dist/${f}`), f).toBe(true);
+    expect(existsSync('server/redirects.txt'), 'server/redirects.txt (moved out of dist by the build)').toBe(true);
   });
 });
