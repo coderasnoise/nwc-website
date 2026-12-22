@@ -26,7 +26,6 @@ const msgs = {
 <form id="contact-form" data-clarity-mask="True" {...webmcp} method="post" action="/api/contact" novalidate class="space-y-5" data-msgs={JSON.stringify(msgs)}>
   <input type="hidden" name="lang" value={lang} />
   <input type="hidden" name="t" value="" />
-  {site.turnstileSiteKey && <div class="cf-turnstile" data-sitekey={site.turnstileSiteKey} data-theme="light"></div>}
   {site.turnstileSiteKey && <script is:inline async defer src="https://challenges.cloudflare.com/turnstile/v0/api.js"></script>}
   <div class="grid gap-5 sm:grid-cols-2">
     <div>
@@ -69,7 +68,8 @@ const msgs = {
   </div>
   <div class="flex flex-wrap items-center gap-4">
     <button type="submit" id="cf-submit" class="rounded-md bg-ink px-6 py-3 text-base font-medium text-white transition-[transform,background-color] duration-300 ease-out active:scale-[0.97] disabled:opacity-60">{'Send message'}</button>
-    <p id="cf-status" role="status" aria-live="polite" class="text-sm"></p>
+    {site.turnstileSiteKey && <div class="cf-turnstile min-h-[65px]" data-sitekey={site.turnstileSiteKey} data-theme="light"></div>}
+    <p id="cf-status" role="status" aria-live="polite" class="basis-full text-sm empty:hidden"></p>
   </div>
   <noscript><p class="text-sm text-muted">{'Please turn on JavaScript to send this form, or message us on WhatsApp.'}</p></noscript>
 </form>
