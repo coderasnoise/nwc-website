@@ -139,6 +139,8 @@ const server = createServer(async (req, res) => {
     if (url.pathname === '/api/contact' || url.pathname === '/api/contact/') return await api(req, res, url);
     if (req.method !== 'GET' && req.method !== 'HEAD') return send(res, 405, 'Method Not Allowed', { Allow: 'GET, HEAD' });
 
+    if (url.pathname === '/admin') return send(res, 301, '', { Location: '/admin/' }); // the panel loads config.yml relative to /admin/
+
     const redirect = redirectFor(url.pathname.toLowerCase());
     if (redirect) return send(res, redirect[1], '', { Location: redirect[0] });
 

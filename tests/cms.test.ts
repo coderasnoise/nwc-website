@@ -7,6 +7,10 @@ describe('blog CMS (Decap)', () => {
     expect(readFileSync('dist/admin/index.html', 'utf8')).toContain('noindex');
     expect(readFileSync('src/pages/robots.txt.ts', 'utf8')).toContain('Disallow: /admin/');
   });
+  it('loads its config from an absolute path (works with or without the trailing slash)', () => {
+    expect(readFileSync('dist/admin/index.html', 'utf8')).toContain('rel="cms-config-url"');
+    expect(readFileSync('server.mjs', 'utf8')).toContain("'/admin'");
+  });
   it('edits only the EN blog folder with the editorial workflow', () => {
     expect(cfg).toContain('folder: src/content/blog/en');
     expect(cfg).toContain('publish_mode: editorial_workflow');
