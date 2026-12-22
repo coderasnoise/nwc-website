@@ -1,6 +1,6 @@
 // Production server for Node hosts (Hostinger): serves dist/ with the legacy 301 redirects
 // and handles POST /api/contact. Uses only Node built-ins plus server/contact.mjs (built by `npm run build`).
-// Env: RESEND_API_KEY, CONTACT_FROM, CONTACT_TO (optional), PORT (set by the host),
+// Env: TURNSTILE_SECRET (optional, see src/config/site.ts), RESEND_API_KEY, CONTACT_FROM, CONTACT_TO (optional), PORT (set by the host),
 // GITHUB_OAUTH_ID, GITHUB_OAUTH_SECRET, ADMIN_ORIGIN (blog panel login, see src/lib/oauth.ts),
 // INSTAGRAM_TOKEN (+ optional INSTAGRAM_APP_ID, INSTAGRAM_APP_SECRET for automatic refresh), see src/lib/instagram.ts.
 import { createServer } from 'node:http';
@@ -85,13 +85,13 @@ const SECURITY_HEADERS = {
 // 'unsafe-inline' stays for now because pages use inline scripts; the allowed hosts are the third parties the site loads.
 const CSP_REPORT_ONLY = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' https://widget.trustpilot.com https://*.clarity.ms",
+  "script-src 'self' 'unsafe-inline' https://widget.trustpilot.com https://*.clarity.ms https://challenges.cloudflare.com",
   "style-src 'self' 'unsafe-inline' https://widget.trustpilot.com",
   "img-src 'self' data: https:",
   "font-src 'self' data:",
   "media-src 'self'",
-  "connect-src 'self' https://*.clarity.ms https://widget.trustpilot.com https://*.trustpilot.com",
-  "frame-src https://widget.trustpilot.com https://*.trustpilot.com",
+  "connect-src 'self' https://*.clarity.ms https://widget.trustpilot.com https://*.trustpilot.com https://challenges.cloudflare.com",
+  "frame-src https://widget.trustpilot.com https://*.trustpilot.com https://challenges.cloudflare.com",
   "report-uri /api/csp-report",
 ].join('; ');
 // The blog panel and login pages must never be framed, even by our own pages.
@@ -150,9 +150,13 @@ async function oauthApi(req, res, url) {
   return sendResponse(res, await handleCallback(request, process.env));
 }
 
-// Contact form flood protection: per client IP and overall. The proxy appends the real client address last.
-const perIp = createRateLimiter(5, 60 * 60 * 1000);
-const overall = createRateLimiter(60, 60 * 60 * 1000);
+// Contact form flood protection. The proxy appends the real client address last, so that is the one we trust.
+// Only submissions that are valid and about to be emailed count towards the email limits, so invalid junk can
+// never lock real patients out. The loose request limit just keeps one address from hammering the server.
+// Counters live in memory per Node process; with Turnstile switched on (TURNSTILE_SECRET) a script cannot reach them at all.
+const requestsPerIp = createRateLimiter(120, 60 * 60 * 1000);
+const emailsPerIp = createRateLimiter(5, 60 * 60 * 1000);
+const emailsOverall = createRateLimiter(40, 60 * 60 * 1000);
 function clientIp(req) {
   const xff = String(req.headers['x-forwarded-for'] || '').split(',').map((x) => x.trim()).filter(Boolean);
   return xff[xff.length - 1] || req.socket.remoteAddress || 'unknown';
@@ -174,14 +178,15 @@ async function cspReport(req, res) {
 
 async function api(req, res, url) {
   if (req.method !== 'POST') return send(res, 405, '{"ok":false,"error":"method_not_allowed"}', { Allow: 'POST', 'Content-Type': 'application/json' });
-  if (!perIp(clientIp(req)) || !overall('all')) return send(res, 429, '{"ok":false,"error":"rate_limited"}', { 'Content-Type': 'application/json', 'Retry-After': '3600' });
+  const ip = clientIp(req);
+  if (!requestsPerIp(ip)) return send(res, 429, '{"ok":false,"error":"rate_limited"}', { 'Content-Type': 'application/json', 'Retry-After': '3600' });
   let body;
   try { body = await readBody(req); } catch { return send(res, 413, '{"ok":false,"error":"bad_request"}', { 'Content-Type': 'application/json' }); }
   const proto = req.headers['x-forwarded-proto'] || 'https';
   const host = req.headers['x-forwarded-host'] || req.headers.host || 'localhost';
   const request = new Request(`${proto}://${host}${url.pathname}`, { method: 'POST', headers: req.headers, body });
   try {
-    const r = await handleContact(request, process.env);
+    const r = await handleContact(request, process.env, Date.now(), { ip, allowSend: () => emailsPerIp(ip) && emailsOverall('all') });
     send(res, r.status, await r.text(), { 'Content-Type': 'application/json' });
   } catch (e) {
     console.error('contact handler error', e?.message);

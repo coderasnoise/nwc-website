@@ -1,5 +1,6 @@
 ---
 import { localePath, type Lang } from '../i18n';
+import { site } from '../config/site';
 import { COUNTRIES, DEFAULT_DIAL } from '../lib/countries';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -18,12 +19,15 @@ const msgs = {
   sent: 'Thank you. Your message has been sent and the clinic will get back to you.',
   invalid: 'Please check the highlighted fields.',
   tooFast: 'That was very quick. Please wait a moment and send again.',
+  captcha: 'Please complete the security check and send again.',
   failed: 'Your message could not be sent. Please try again, or message us on WhatsApp.',
 };
 ---
 <form id="contact-form" data-clarity-mask="True" {...webmcp} method="post" action="/api/contact" novalidate class="space-y-5" data-msgs={JSON.stringify(msgs)}>
   <input type="hidden" name="lang" value={lang} />
   <input type="hidden" name="t" value="" />
+  {site.turnstileSiteKey && <div class="cf-turnstile" data-sitekey={site.turnstileSiteKey} data-theme="light"></div>}
+  {site.turnstileSiteKey && <script is:inline async defer src="https://challenges.cloudflare.com/turnstile/v0/api.js"></script>}
   <div class="grid gap-5 sm:grid-cols-2">
     <div>
       <label class={label} for="cf-first">{'First name'}</label>
@@ -117,10 +121,11 @@ const msgs = {
         if (x.j.ok) { form.reset(); form.elements.t.value = String(Date.now()); mark([]); say(msgs.sent, true); return; }
         if (x.j.error === 'validation') { mark(x.j.fields || []); say(msgs.invalid, false); }
         else if (x.j.error === 'too_fast') say(msgs.tooFast, false);
+        else if (x.j.error === 'captcha') say(msgs.captcha, false);
         else say(msgs.failed, false);
       })
       .catch(function () { say(msgs.failed, false); })
-      .then(function () { btn.disabled = false; });
+      .then(function () { btn.disabled = false; if (window.turnstile) try { window.turnstile.reset(); } catch (e) {} });
   });
 })();
 </script>

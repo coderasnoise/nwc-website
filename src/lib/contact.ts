@@ -12,6 +12,10 @@ export interface ContactEnv {
   CONTACT_FROM?: string;
   /** Recipient. Defaults to the clinic inbox. */
   CONTACT_TO?: string;
+  /** Cloudflare Turnstile secret. When set, every submission must carry a valid Turnstile token. */
+  TURNSTILE_SECRET?: string;
+  /** Test hook only: overrides the Turnstile verify endpoint. */
+  TURNSTILE_VERIFY_URL?: string;
   /** Test hook only: overrides the Resend endpoint. */
   RESEND_API_URL?: string;
 }
@@ -122,7 +126,27 @@ export function createRateLimiter(max: number, windowMs: number) {
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
 
-export async function handleContact(request: Request, env: ContactEnv, now = Date.now()): Promise<Response> {
+export interface ContactOptions {
+  /** Called once a submission is valid and about to be emailed; return false to refuse it with 429. Only real emails count. */
+  allowSend?: () => boolean;
+  /** Client address, passed on to Turnstile. */
+  ip?: string;
+}
+
+async function turnstileOk(token: unknown, env: ContactEnv, ip?: string): Promise<boolean> {
+  if (typeof token !== 'string' || !token || token.length > 2048) return false;
+  try {
+    const form = new URLSearchParams({ secret: env.TURNSTILE_SECRET as string, response: token });
+    if (ip) form.set('remoteip', ip);
+    const res = await fetch(env.TURNSTILE_VERIFY_URL || 'https://challenges.cloudflare.com/turnstile/v0/siteverify', { method: 'POST', body: form });
+    const data = (await res.json()) as { success?: boolean };
+    return data.success === true;
+  } catch {
+    return false;
+  }
+}
+
+export async function handleContact(request: Request, env: ContactEnv, now = Date.now(), opts: ContactOptions = {}): Promise<Response> {
   // Same-origin only: browsers always send Origin on a cross-site POST.
   const origin = request.headers.get('origin');
   if (origin) {
@@ -151,6 +175,9 @@ export async function handleContact(request: Request, env: ContactEnv, now = Dat
   if (!v.ok) return json({ ok: false, error: 'validation', fields: v.fields }, 422);
 
   if (!env.RESEND_API_KEY || !env.CONTACT_FROM) return json({ ok: false, error: 'not_configured' }, 503);
+
+  if (env.TURNSTILE_SECRET && !(await turnstileOk(raw['cf-turnstile-response'], env, opts.ip))) return json({ ok: false, error: 'captcha' }, 403);
+  if (opts.allowSend && !opts.allowSend()) return json({ ok: false, error: 'rate_limited' }, 429);
 
   try {
     const res = await fetch(env.RESEND_API_URL || 'https://api.resend.com/emails', {

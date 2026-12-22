@@ -4,6 +4,9 @@ export const site = {
   showJourneyPhotoPlaceholders: false,
   // Blog links in the navbar, mobile menu and llms.txt. Posts come from the CMS at /admin (drafts stay hidden).
   showBlog: true,
+  // Cloudflare Turnstile site key (public). Empty = no challenge on the contact form. To switch it on, put the site key here and
+  // set TURNSTILE_SECRET on the host; the server then refuses any submission without a valid token.
+  turnstileSiteKey: '',
   name: 'North Western Clinic',
   // Microsoft Clarity project ID. Loaded only after the visitor accepts analytics (see CookieConsent.astro).
   clarityId: 'zuxz4fy8a0',
