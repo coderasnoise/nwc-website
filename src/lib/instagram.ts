@@ -3,10 +3,13 @@
 //
 // Env: INSTAGRAM_TOKEN (long-lived Facebook user token; needs instagram_basic, pages_show_list, pages_read_engagement, business_management).
 // Optional INSTAGRAM_APP_ID + INSTAGRAM_APP_SECRET enable automatic token refresh (Meta requires them to extend a token).
-// Optional INSTAGRAM_DATA_DIR: where a refreshed token is kept (default ./.data next to server.mjs).
+// Optional INSTAGRAM_DATA_DIR: where a refreshed token is kept (default ~/.nwc-data, outside the app folder so deploys keep it).
+// The saved token is used only while INSTAGRAM_TOKEN is unchanged; pasting a new token in the env vars replaces it.
 //
 // The token is only ever sent to graph.facebook.com. It is never logged and never returned to the browser;
 // paging uses Meta's opaque `after` cursor, not Meta's paging URLs (those contain the token).
+
+import { createHash } from 'node:crypto';
 
 export interface InstagramEnv {
   INSTAGRAM_TOKEN?: string;
@@ -14,7 +17,7 @@ export interface InstagramEnv {
   INSTAGRAM_APP_SECRET?: string;
 }
 export interface Post { id: string; url: string; image: string; alt: string; video: boolean; date: string }
-export interface TokenRecord { token: string; refreshedAt: number }
+export interface TokenRecord { token: string; refreshedAt: number; envFp?: string }
 export interface TokenStore { read(): TokenRecord | null; write(rec: TokenRecord): void }
 export interface FeedOptions {
   fetch?: typeof fetch;
@@ -29,7 +32,8 @@ export const PAGE_SIZE = 12;
 export const CACHE_MS = 30 * 60 * 1000; // posts
 export const STALE_OK_MS = 24 * 60 * 60 * 1000; // serve old posts this long if Meta is failing
 export const ACCOUNT_MS = 12 * 60 * 60 * 1000; // page / account lookup
-export const REFRESH_AFTER_MS = 20 * 24 * 60 * 60 * 1000; // long-lived tokens last ~60 days
+export const REFRESH_AFTER_MS = 7 * 24 * 60 * 60 * 1000; // long-lived tokens last ~60 days
+const fingerprint = (t: string) => createHash('sha256').update(t).digest('hex').slice(0, 16);
 const CURSOR = /^[A-Za-z0-9_=-]{1,300}$/;
 
 class GraphError extends Error {
@@ -56,9 +60,13 @@ export function createInstagramFeed(env: InstagramEnv, opts: FeedOptions = {}) {
   const store = opts.store;
 
   let token = env.INSTAGRAM_TOKEN || '';
+  // A saved (refreshed) token wins only while INSTAGRAM_TOKEN is still the one it came from.
+  // Pasting a new token into the env vars therefore replaces a stale or dead saved one.
+  const envFp = fingerprint(token);
   const saved = store?.read();
-  if (saved?.token) token = saved.token;
-  let refreshedAt = saved?.refreshedAt ?? 0;
+  const useSaved = !!saved?.token && saved.envFp === envFp;
+  if (useSaved) token = saved!.token;
+  let refreshedAt = useSaved ? saved!.refreshedAt : 0;
   let refreshing: Promise<void> | null = null;
   let account: { id: string; token: string; at: number } | null = null;
   const pages = new Map<string, { at: number; posts: Post[]; next: string | null }>();
@@ -83,7 +91,7 @@ export function createInstagramFeed(env: InstagramEnv, opts: FeedOptions = {}) {
         token = json.access_token;
         refreshedAt = now();
         account = null;
-        try { store?.write({ token, refreshedAt }); } catch { log('instagram: could not save refreshed token'); }
+        try { store?.write({ token, refreshedAt, envFp }); } catch { log('instagram: could not save refreshed token'); }
       }
     } catch (e) {
       log(`instagram: token refresh failed (${(e as GraphError).code})`);
@@ -120,6 +128,8 @@ export function createInstagramFeed(env: InstagramEnv, opts: FeedOptions = {}) {
   }
 
   return {
+    // Called at startup and on a timer, so the token is renewed even when nobody opens the feed for days.
+    async refreshIfDue() { await maybeRefresh(); },
     async get(after = ''): Promise<FeedResult> {
       if (after && !CURSOR.test(after)) return { status: 400, body: { ok: false, error: 'bad_request' } };
       if (!token) return { status: 503, body: { ok: false, error: 'not_configured' } };
