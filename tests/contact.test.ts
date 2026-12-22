@@ -114,5 +114,7 @@ describe('abuse protection', () => {
     for (const h of ['Strict-Transport-Security', 'X-Content-Type-Options', 'frame-ancestors', 'Referrer-Policy']) expect(s).toContain(h);
     expect(s).toContain('createRateLimiter');
     expect(s).toContain('rate_limited');
+    expect(s).toContain('Content-Security-Policy-Report-Only');
+    expect(s).toContain('/api/csp-report');
   });
 });
