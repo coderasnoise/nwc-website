@@ -19,6 +19,37 @@ describe('blog CMS (Decap)', () => {
   });
   it('no secrets in the repo and an upload folder exists', () => {
     expect(readdirSync('public')).toContain('uploads');
-    expect(readFileSync('api/callback.ts', 'utf8')).not.toMatch(/gho_|client_secret: ['"]/);
+    expect(readFileSync('src/lib/oauth.ts', 'utf8')).not.toMatch(/gho_|client_secret: ['"]/);
+  });
+});
+
+import { handleAuth, handleCallback } from '../src/lib/oauth';
+
+describe('GitHub login handler', () => {
+  const env = { GITHUB_OAUTH_ID: 'id', GITHUB_OAUTH_SECRET: 'secret' };
+  it('auth redirects to GitHub with a state cookie and the Hostinger callback', () => {
+    const r = handleAuth(env);
+    expect(r.status).toBe(302);
+    const loc = new URL(r.headers.get('location')!);
+    expect(loc.host).toBe('github.com');
+    expect(loc.searchParams.get('redirect_uri')).toBe('https://northwesternclinic.com/api/callback');
+    expect(r.headers.get('set-cookie')).toContain(`oauth_state=${loc.searchParams.get('state')}`);
+  });
+  it('callback rejects a missing or mismatched state', async () => {
+    const r = await handleCallback(new Request('https://x/api/callback?code=c&state=a', { headers: { cookie: 'oauth_state=b' } }), env);
+    expect(await r.text()).toContain('authorization:github:error');
+  });
+  it('callback returns the token to the opener only on a good state', async () => {
+    const orig = globalThis.fetch;
+    globalThis.fetch = (async () => new Response(JSON.stringify({ access_token: 'tok' }))) as typeof fetch;
+    try {
+      const r = await handleCallback(new Request('https://x/api/callback?code=c&state=a', { headers: { cookie: 'oauth_state=a' } }), env);
+      const html = await r.text();
+      expect(html).toContain('authorization:github:success');
+      expect(html).toContain('https://northwesternclinic.com');
+    } finally { globalThis.fetch = orig; }
+  });
+  it('is unconfigured without env', () => {
+    expect(handleAuth({}).status).toBe(500);
   });
 });
