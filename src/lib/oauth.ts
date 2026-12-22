@@ -11,6 +11,13 @@ export interface OAuthEnv {
   GITHUB_TOKEN_URL?: string;
 }
 
+function safeEqual(a: string, b: string): boolean {
+  if (a.length !== b.length) return false;
+  let d = 0;
+  for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return d === 0;
+}
+
 const origin = (env: OAuthEnv) => (env.ADMIN_ORIGIN ?? 'https://northwesternclinic.com').replace(/\/$/, '');
 
 export function handleAuth(env: OAuthEnv): Response {
@@ -19,7 +26,8 @@ export function handleAuth(env: OAuthEnv): Response {
   const url = new URL('https://github.com/login/oauth/authorize');
   url.searchParams.set('client_id', env.GITHUB_OAUTH_ID);
   url.searchParams.set('redirect_uri', `${origin(env)}/api/callback`);
-  url.searchParams.set('scope', 'repo');
+  // public_repo is enough for this public repo; `repo` would expose every private repo of the editor.
+  url.searchParams.set('scope', 'public_repo');
   url.searchParams.set('state', state);
   return new Response(null, {
     status: 302,
@@ -48,13 +56,18 @@ export async function handleCallback(request: Request, env: OAuthEnv): Promise<R
   const code = url.searchParams.get('code');
   const state = url.searchParams.get('state');
   const cookieState = /(?:^|; )oauth_state=([^;]+)/.exec(request.headers.get('cookie') ?? '')?.[1];
-  if (!code || !state || state !== cookieState) return page(env, 'error', { message: 'Invalid login state. Please try again.' });
-  const res = await fetch(env.GITHUB_TOKEN_URL ?? 'https://github.com/login/oauth/access_token', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-    body: JSON.stringify({ client_id: env.GITHUB_OAUTH_ID, client_secret: env.GITHUB_OAUTH_SECRET, code }),
-  });
-  const data = (await res.json()) as { access_token?: string; error?: string };
-  if (!data.access_token) return page(env, 'error', { message: data.error ?? 'GitHub login failed' });
+  if (!code || !state || !cookieState || !safeEqual(state, cookieState)) return page(env, 'error', { message: 'Invalid login state. Please try again.' });
+  let data: { access_token?: string; error?: string } = {};
+  try {
+    const res = await fetch(env.GITHUB_TOKEN_URL ?? 'https://github.com/login/oauth/access_token', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({ client_id: env.GITHUB_OAUTH_ID, client_secret: env.GITHUB_OAUTH_SECRET, code }),
+    });
+    data = (await res.json()) as typeof data;
+  } catch {
+    return page(env, 'error', { message: 'GitHub login failed. Please try again.' });
+  }
+  if (!data.access_token) return page(env, 'error', { message: 'GitHub login failed. Please try again.' });
   return page(env, 'success', { token: data.access_token, provider: 'github' });
 }

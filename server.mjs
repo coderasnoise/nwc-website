@@ -8,7 +8,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync, statSync, createRea
 import { extname, join, normalize, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { homedir } from 'node:os';
-import { handleContact } from './server/contact.mjs';
+import { handleContact, createRateLimiter } from './server/contact.mjs';
 import { createInstagramFeed } from './server/instagram.mjs';
 import { handleAuth, handleCallback } from './server/oauth.mjs';
 
@@ -72,8 +72,26 @@ function linkHeader(pathname) {
   return links.join(', ');
 }
 
+// Security headers on every response. A full script-src CSP is not set: the site relies on inline scripts and
+// third parties (Trustpilot, Clarity), so it needs a report-only trial first.
+const SECURITY_HEADERS = {
+  'Strict-Transport-Security': 'max-age=31536000',
+  'X-Content-Type-Options': 'nosniff',
+  'Referrer-Policy': 'strict-origin-when-cross-origin',
+  'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
+  'Content-Security-Policy': "frame-ancestors 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests",
+};
+// The blog panel and login pages must never be framed, even by our own pages.
+function securityHeaders(pathname) {
+  // Editor uploads are only ever embedded as images: an uploaded SVG/HTML opened directly gets no script rights.
+  if (pathname.startsWith('/uploads/')) return { ...SECURITY_HEADERS, 'Content-Security-Policy': "sandbox; default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; media-src 'self'" };
+  return pathname.startsWith('/admin') || pathname.startsWith('/api/')
+    ? { ...SECURITY_HEADERS, 'Content-Security-Policy': "frame-ancestors 'none'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests", 'X-Frame-Options': 'DENY' }
+    : { ...SECURITY_HEADERS, 'X-Frame-Options': 'SAMEORIGIN' };
+}
+
 function send(res, status, body, headers = {}) {
-  res.writeHead(status, { 'Cache-Control': 'no-store', ...headers });
+  res.writeHead(status, { 'Cache-Control': 'no-store', ...securityHeaders(res.nwcPath || '/'), ...headers });
   res.end(body);
 }
 
@@ -119,8 +137,17 @@ async function oauthApi(req, res, url) {
   return sendResponse(res, await handleCallback(request, process.env));
 }
 
+// Contact form flood protection: per client IP and overall. The proxy appends the real client address last.
+const perIp = createRateLimiter(5, 60 * 60 * 1000);
+const overall = createRateLimiter(60, 60 * 60 * 1000);
+function clientIp(req) {
+  const xff = String(req.headers['x-forwarded-for'] || '').split(',').map((x) => x.trim()).filter(Boolean);
+  return xff[xff.length - 1] || req.socket.remoteAddress || 'unknown';
+}
+
 async function api(req, res, url) {
   if (req.method !== 'POST') return send(res, 405, '{"ok":false,"error":"method_not_allowed"}', { Allow: 'POST', 'Content-Type': 'application/json' });
+  if (!perIp(clientIp(req)) || !overall('all')) return send(res, 429, '{"ok":false,"error":"rate_limited"}', { 'Content-Type': 'application/json', 'Retry-After': '3600' });
   let body;
   try { body = await readBody(req); } catch { return send(res, 413, '{"ok":false,"error":"bad_request"}', { 'Content-Type': 'application/json' }); }
   const proto = req.headers['x-forwarded-proto'] || 'https';
@@ -138,6 +165,7 @@ async function api(req, res, url) {
 const server = createServer(async (req, res) => {
   try {
     const url = new URL(req.url || '/', 'http://localhost');
+    res.nwcPath = url.pathname;
     if (url.pathname === '/api/instagram' || url.pathname === '/api/instagram/') return await instagramApi(req, res, url);
     if (['/api/auth', '/api/auth/', '/api/callback', '/api/callback/'].includes(url.pathname)) return await oauthApi(req, res, url);
     if (url.pathname === '/api/contact' || url.pathname === '/api/contact/') return await api(req, res, url);
@@ -158,6 +186,7 @@ const server = createServer(async (req, res) => {
     if (file) {
       const immutable = file.includes(`${sep}_astro${sep}`);
       res.writeHead(200, {
+        ...securityHeaders(url.pathname),
         'Content-Type': TYPES[extname(file)] || 'application/octet-stream',
         'Content-Length': statSync(file).size,
         'Cache-Control': immutable ? 'public, max-age=31536000, immutable' : 'public, max-age=300',

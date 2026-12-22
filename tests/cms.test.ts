@@ -11,6 +11,11 @@ describe('blog CMS (Decap)', () => {
     expect(readFileSync('dist/admin/index.html', 'utf8')).toContain('rel="cms-config-url"');
     expect(readFileSync('server.mjs', 'utf8')).toContain("'/admin'");
   });
+  it('loads Decap from our own server, not a CDN', () => {
+    const html = readFileSync('dist/admin/index.html', 'utf8');
+    expect(html).toContain('/admin/decap-cms.js');
+    expect(html).not.toContain('unpkg.com');
+  });
   it('edits only the EN blog folder with the editorial workflow', () => {
     expect(cfg).toContain('folder: src/content/blog/en');
     expect(cfg).toContain('publish_mode: editorial_workflow');
@@ -38,6 +43,18 @@ describe('GitHub login handler', () => {
     expect(loc.host).toBe('github.com');
     expect(loc.searchParams.get('redirect_uri')).toBe('https://northwesternclinic.com/api/callback');
     expect(r.headers.get('set-cookie')).toContain(`oauth_state=${loc.searchParams.get('state')}`);
+  });
+  it('asks GitHub only for public_repo, never full repo access', () => {
+    const loc = new URL(handleAuth(env).headers.get('location')!);
+    expect(loc.searchParams.get('scope')).toBe('public_repo');
+  });
+  it('callback survives a GitHub outage with a clean error', async () => {
+    const orig = globalThis.fetch;
+    globalThis.fetch = (async () => { throw new Error('down'); }) as typeof fetch;
+    try {
+      const r = await handleCallback(new Request('https://x/api/callback?code=c&state=a', { headers: { cookie: 'oauth_state=a' } }), env);
+      expect(await r.text()).toContain('authorization:github:error');
+    } finally { globalThis.fetch = orig; }
   });
   it('callback rejects a missing or mismatched state', async () => {
     const r = await handleCallback(new Request('https://x/api/callback?code=c&state=a', { headers: { cookie: 'oauth_state=b' } }), env);

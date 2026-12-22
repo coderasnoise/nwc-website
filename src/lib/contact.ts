@@ -106,13 +106,30 @@ export function buildEmail(d: ContactData, env: ContactEnv, sentAt = new Date())
   };
 }
 
+/** Sliding-window limiter kept in memory (one Node process). Returns true when the request is allowed. */
+export function createRateLimiter(max: number, windowMs: number) {
+  const hits = new Map<string, number[]>();
+  return (key: string, now = Date.now()): boolean => {
+    const recent = (hits.get(key) ?? []).filter((t) => now - t < windowMs);
+    if (recent.length >= max) { hits.set(key, recent); return false; }
+    recent.push(now);
+    hits.set(key, recent);
+    if (hits.size > 5000) for (const [k, v] of hits) if (!v.some((t) => now - t < windowMs)) hits.delete(k);
+    return true;
+  };
+}
+
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
 
 export async function handleContact(request: Request, env: ContactEnv, now = Date.now()): Promise<Response> {
   // Same-origin only: browsers always send Origin on a cross-site POST.
   const origin = request.headers.get('origin');
-  if (origin && new URL(origin).host !== new URL(request.url).host) return json({ ok: false, error: 'forbidden' }, 403);
+  if (origin) {
+    let ok = false;
+    try { ok = new URL(origin).host === new URL(request.url).host; } catch { /* "null" or malformed */ }
+    if (!ok) return json({ ok: false, error: 'forbidden' }, 403);
+  }
 
   let raw: Record<string, unknown>;
   try {
