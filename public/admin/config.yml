@@ -2,7 +2,7 @@
 # Saving in the panel commits to GitHub; Hostinger pulls from GitHub and rebuilds the site.
 backend:
   name: github
-  repo: coderasnoise/nwc-website
+  repo: northwesternclinic/nwc-website
   branch: main
   # GitHub login is handled by server.mjs on Hostinger (/api/auth, /api/callback; src/lib/oauth.ts).
   base_url: https://northwesternclinic.com
