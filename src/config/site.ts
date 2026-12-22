@@ -24,15 +24,15 @@ export const site = {
     },
     title: { en: 'Plastic Surgeon' },
   },
-  // To be confirmed by the clinic.
+  // Confirmed by the clinic (2026-12-22).
   whatsappNumber: '905421548578',
   phoneDisplay: '+90 542 154 85 78',
   // Recipient of contact form messages (set again as CONTACT_TO on the host). Not shown on the site.
   email: 'clinic@northwesternclinic.com',
   address: 'Acıbadem, Akasya AVM A2 Kule, Kat:36 Daire: 246, 34660 Üsküdar/İstanbul',
   mapUrl: 'https://maps.app.goo.gl/8krXMKcgznFEqYLK6',
-  // unverified: confirm with the clinic before launch.
-  stats: { operations: '9000+', years: '16', unverified: true },
+  // Confirmed by the clinic (2026-12-22).
+  stats: { operations: '9000+', years: '16' },
   // Trustpilot TrustBox (Mini). If businessUnitId is empty a plain link badge is shown instead.
   trustpilotWidget: { businessUnitId: '6985c68452b30924cefa06ad', templateId: '53aa8807dec7e10d38f59f32', locale: { en: 'en-US' } },
   reviewLinks: {
