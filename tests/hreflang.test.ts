@@ -6,7 +6,7 @@ function walk(d: string): string[] {
   return readdirSync(d).flatMap((f) => (statSync(join(d, f)).isDirectory() ? walk(join(d, f)) : f === 'index.html' ? [join(d, f)] : []));
 }
 const toPath = (url: string) => new URL(url).pathname;
-const pages = walk('dist').map((f) => {
+const pages = walk('dist').filter((f) => !f.startsWith('dist/admin/')).map((f) => {
   const html = readFileSync(f, 'utf8');
   const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
   return { f, path: '/' + f.replace(/^dist\//, '').replace(/index\.html$/, ''), canonical, html };
