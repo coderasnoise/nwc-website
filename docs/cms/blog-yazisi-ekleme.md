@@ -12,4 +12,4 @@ Not: Yazılar sadece İngilizce. Düzenleme yaptıysan "Last updated" tarihini g
 ## Tek seferlik kurulum (Batuğ)
 - GitHub > Settings > Developer settings > OAuth Apps > New: Homepage `https://northwesternclinic.com`, Callback `https://northwesternclinic.com/api/callback`.
 - Hostinger hPanel > Node.js uygulaması > Environment variables: `GITHUB_OAUTH_ID`, `GITHUB_OAUTH_SECRET`, `ADMIN_ORIGIN=https://northwesternclinic.com`. Uygulamayı yeniden başlat.
-- Yazı ekleyecek kişileri `coderasnoise/nwc-website` reposuna Write yetkisiyle davet et.
+- Yazı ekleyecek kişileri `northwesternclinic/nwc-website` reposuna Write yetkisiyle davet et.
