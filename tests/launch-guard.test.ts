@@ -6,7 +6,7 @@ import { redirectRules } from '../src/lib/redirects';
 function walk(d: string): string[] {
   return readdirSync(d).flatMap((f) => (statSync(join(d, f)).isDirectory() ? walk(join(d, f)) : f === 'index.html' ? [join(d, f)] : []));
 }
-const pages = walk('dist').map((f) => [f, readFileSync(f, 'utf8')] as const);
+const pages = walk('dist').filter((f) => !f.startsWith('dist/admin/')).map((f) => [f, readFileSync(f, 'utf8')] as const);
 
 describe('redirect rules file', () => {
   const rules = redirectRules().split('\n').filter((l) => l && !l.startsWith('#')).map((l) => l.split(' '));
@@ -27,7 +27,7 @@ describe('launch guard', () => {
   });
   it('robots.txt allows crawling and points at the sitemap', () => {
     const robots = readFileSync('dist/robots.txt', 'utf8');
-    expect(robots).not.toMatch(/Disallow: \//);
+    expect(robots).not.toMatch(/Disallow: \/\s*$/m);
     expect(robots).toContain('Sitemap: https://northwesternclinic.com/sitemap.xml');
     expect(robots).toContain('Content-Signal: search=yes, ai-train=no');
   });

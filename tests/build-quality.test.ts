@@ -5,7 +5,7 @@ import { join } from 'node:path';
 function walk(d: string): string[] {
   return readdirSync(d).flatMap((f) => (statSync(join(d, f)).isDirectory() ? walk(join(d, f)) : f.endsWith('.html') ? [join(d, f)] : []));
 }
-const files = walk('dist');
+const files = walk('dist').filter((f) => !f.startsWith('dist/admin/'));
 const htmls = files.map((f) => [f, readFileSync(f, 'utf8')] as const);
 
 describe('build quality', () => {

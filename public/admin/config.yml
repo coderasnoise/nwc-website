@@ -1,0 +1,37 @@
+# Decap CMS: blog panel at /admin/. Posts are Markdown files in src/content/blog/en (English only).
+# Saving in the panel commits to GitHub; Hostinger pulls from GitHub and rebuilds the site.
+backend:
+  name: github
+  repo: coderasnoise/nwc-website
+  branch: main
+  # GitHub login runs on a small Vercel project (api/auth.ts, api/callback.ts), not on Hostinger.
+  base_url: https://nwc-website.vercel.app
+  auth_endpoint: api/auth
+
+# Draft -> In review -> Ready. "Ready" = publish (merges the pull request). Nothing goes live before that.
+publish_mode: editorial_workflow
+media_folder: public/uploads
+public_folder: /uploads
+locale: en
+
+collections:
+  - name: blog
+    label: Blog posts (EN)
+    label_singular: Blog post
+    folder: src/content/blog/en
+    create: true
+    extension: md
+    format: frontmatter
+    slug: "{{slug}}"
+    summary: "{{title}} ({{date}})"
+    sortable_fields: [date, title]
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: description, label: Short description (shown in Google results, max ~160 characters), widget: text, required: false }
+      - { name: date, label: Publish date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
+      - { name: updated, label: Last updated, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD", required: false }
+      - { name: author, label: Author, widget: string, default: "Dr. Tolga Aksan" }
+      - { name: image, label: Cover image, widget: image, required: false }
+      - { name: imageAlt, label: Cover image description (required if there is an image), widget: string, required: false }
+      - { name: draft, label: "Draft (hidden on the site)", widget: boolean, default: false }
+      - { name: body, label: Text, widget: markdown }
