@@ -109,10 +109,37 @@ describe('abuse protection', () => {
     const r = await handleContact(new Request('https://x.test/api/contact', { method: 'POST', headers: { origin: 'null' }, body: 'a=1' }), {});
     expect(r.status).toBe(403);
   });
+  it('invalid junk never counts towards the email limit; valid mail does', async () => {
+    const f = vi.fn().mockResolvedValue(new Response('{}', { status: 200 }));
+    vi.stubGlobal('fetch', f);
+    let allowed = 1;
+    const allowSend = () => allowed-- > 0;
+    const bad = await handleContact(req({ ...good, email: 'nope' }), env, NOW, { allowSend });
+    expect(bad.status).toBe(422);
+    expect(allowed).toBe(1);
+    expect((await handleContact(req(good), env, NOW, { allowSend })).status).toBe(200);
+    expect((await handleContact(req(good), env, NOW, { allowSend })).status).toBe(429);
+    expect(f).toHaveBeenCalledTimes(1);
+  });
+  it('with a Turnstile secret, a missing or failed token is refused and no mail is sent', async () => {
+    const f = vi.fn(async (url: string) => (String(url).includes('siteverify') ? new Response(JSON.stringify({ success: false })) : new Response('{}')));
+    vi.stubGlobal('fetch', f);
+    const e = { ...env, TURNSTILE_SECRET: 's' };
+    expect((await handleContact(req(good), e, NOW)).status).toBe(403);
+    expect((await handleContact(req({ ...good, 'cf-turnstile-response': 'x' }), e, NOW)).status).toBe(403);
+    expect(f.mock.calls.every(([u]) => String(u).includes('siteverify'))).toBe(true);
+  });
+  it('with a Turnstile secret, a valid token lets the mail through', async () => {
+    const f = vi.fn(async (url: string) => new Response(String(url).includes('siteverify') ? JSON.stringify({ success: true }) : '{}'));
+    vi.stubGlobal('fetch', f);
+    const r = await handleContact(req({ ...good, 'cf-turnstile-response': 'ok' }), { ...env, TURNSTILE_SECRET: 's' }, NOW);
+    expect(r.status).toBe(200);
+  });
   it('server.mjs sets security headers and rate limits the form', () => {
     const s = readFileSync('server.mjs', 'utf8');
     for (const h of ['Strict-Transport-Security', 'X-Content-Type-Options', 'frame-ancestors', 'Referrer-Policy']) expect(s).toContain(h);
     expect(s).toContain('createRateLimiter');
+    expect(s).toContain('allowSend');
     expect(s).toContain('rate_limited');
   });
 });
