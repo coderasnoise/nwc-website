@@ -30,9 +30,9 @@ describe('build quality', () => {
         expect(tag, f).toMatch(/\bheight=/);
       }
   });
-  it('loads no third-party scripts (except the Trustpilot widget) or forbidden content anywhere', () => {
+  it('loads no third-party scripts (except Trustpilot and Cloudflare Turnstile) or forbidden content anywhere', () => {
     for (const [f, h] of htmls) {
-      for (const [tag] of h.matchAll(/<script[^>]+src="([^"]+)"/g)) expect(tag, f).toContain('widget.trustpilot.com');
+      for (const [tag] of h.matchAll(/<script[^>]+src="([^"]+)"/g)) expect(tag, f).toMatch(/widget\.trustpilot\.com|challenges\.cloudflare\.com/); // Trustpilot widget and the Turnstile challenge
       expect(h, f).not.toMatch(/swedish|svenska|\/sv\//i);
       if (!/dist\/(index|contact\/index)\.html$/.test(f)) expect(h, f).not.toMatch(/<form|<input/i);
       expect(h, f).not.toMatch(/dental|hair transplant|saç ekimi|obesity|gastric/i);
