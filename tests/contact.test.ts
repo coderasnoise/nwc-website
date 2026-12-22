@@ -140,6 +140,8 @@ describe('abuse protection', () => {
     for (const h of ['Strict-Transport-Security', 'X-Content-Type-Options', 'frame-ancestors', 'Referrer-Policy']) expect(s).toContain(h);
     expect(s).toContain('createRateLimiter');
     expect(s).toContain('allowSend');
+    expect(s).toContain('text/yaml');
+    expect(s).toContain('server/redirects.txt');
     expect(s).toContain('rate_limited');
     expect(s).toContain('Content-Security-Policy-Report-Only');
     expect(s).toContain('/api/csp-report');

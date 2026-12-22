@@ -18,15 +18,16 @@ const PORT = Number(process.env.PORT) || 3000;
 const TYPES = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
   '.mjs': 'text/javascript; charset=utf-8', '.json': 'application/json', '.xml': 'application/xml',
-  '.txt': 'text/plain; charset=utf-8', '.md': 'text/markdown; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg',
+  '.txt': 'text/plain; charset=utf-8', '.yml': 'text/yaml; charset=utf-8', '.yaml': 'text/yaml; charset=utf-8', '.md': 'text/markdown; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg',
   '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.avif': 'image/avif', '.gif': 'image/gif', '.ico': 'image/x-icon',
   '.woff': 'font/woff', '.woff2': 'font/woff2', '.mp4': 'video/mp4', '.webm': 'video/webm', '.pdf': 'application/pdf',
 };
 
-// Redirects come from the generated dist/_redirects ("from to status"; "/x/*" is a prefix rule).
+// Redirects come from server/redirects.txt (moved out of the public dist/ by scripts/build-server.mjs; falls back to dist/_redirects) ("from to status"; "/x/*" is a prefix rule).
 const exact = new Map();
 const prefixes = [];
-const redirectsFile = join(ROOT, '_redirects');
+const privateRedirects = fileURLToPath(new URL('./server/redirects.txt', import.meta.url));
+const redirectsFile = existsSync(privateRedirects) ? privateRedirects : join(ROOT, '_redirects');
 if (existsSync(redirectsFile)) {
   for (const line of readFileSync(redirectsFile, 'utf8').split('\n')) {
     const [from, to, status] = line.trim().split(/\s+/);
@@ -211,10 +212,9 @@ const server = createServer(async (req, res) => {
 
     let file = resolveFile(url.pathname);
     const isPage = file && file.endsWith('.html');
-    let markdown = false;
     if (isPage && wantsMarkdown(req)) {
       const md = file.replace(/\.html$/, '.md');
-      if (existsSync(md)) { file = md; markdown = true; }
+      if (existsSync(md)) file = md;
     }
     if (file) {
       const immutable = file.includes(`${sep}_astro${sep}`);
