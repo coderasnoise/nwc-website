@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { readdirSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { redirectRules } from '../src/lib/redirects';
 
@@ -33,10 +33,12 @@ describe('launch guard', () => {
   });
 });
 
-describe('one-language blog post', () => {
-  it('EN-only post has a self canonical and no hreflang', () => {
-    const html = readFileSync('dist/blog/what-to-bring-sample/index.html', 'utf8');
-    expect(html).toContain('rel="canonical" href="https://northwesternclinic.com/blog/what-to-bring-sample/"');
-    expect(html).not.toContain('hreflang');
+describe('blog', () => {
+  it('index is built, linked in the nav, and placeholder drafts are not published', () => {
+    expect(existsSync('dist/blog/index.html')).toBe(true);
+    expect(readFileSync('dist/index.html', 'utf8')).toContain('href="/blog/"');
+    expect(existsSync('dist/blog/welcome-sample/index.html')).toBe(false);
+    expect(existsSync('dist/blog/what-to-bring-sample/index.html')).toBe(false);
+    expect(readFileSync('dist/sitemap-0.xml', 'utf8')).toContain('/blog/');
   });
 });

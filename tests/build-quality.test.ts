@@ -9,7 +9,7 @@ const files = walk('dist').filter((f) => !f.startsWith('dist/admin/'));
 const htmls = files.map((f) => [f, readFileSync(f, 'utf8')] as const);
 
 describe('build quality', () => {
-  it('builds the expected number of pages', () => expect(files.length).toBeGreaterThanOrEqual(12));
+  it('builds the expected number of pages', () => expect(files.length).toBeGreaterThanOrEqual(11));
   it('every page has lang, one h1, a title and a description', () => {
     for (const [f, h] of htmls) {
       expect(h, f).toMatch(/<html lang="en"/);
