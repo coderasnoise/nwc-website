@@ -3,9 +3,9 @@
 Nothing here is done by the build. Do not change the domain or deploy until the owner (Batuğ) says go.
 
 - [x] Remove noindex, the draft notices and the robots.txt block (done 2026-12-15; `tests/launch-guard.test.ts` guards against them returning).
-- [ ] Confirm the WhatsApp number and phone in `src/config/site.ts`; the clinic email is `clinic@northwesternclinic.com` (the old site's footer misspells it).
+- [x] Confirm the WhatsApp number and phone in `src/config/site.ts`; the clinic email is `clinic@northwesternclinic.com` (the old site's footer misspells it).
 - [ ] Contact form: on the host (Hostinger: Node.js app environment variables) set env vars `RESEND_API_KEY` (secret), `CONTACT_FROM` (a sender on a domain verified in Resend, e.g. `North Western Clinic <website@northwesternclinic.com>`) and optionally `CONTACT_TO`. Send one real test message. Have the clinic confirm the consent and privacy wording. Consider rate limiting on `/api/contact`.
-- [ ] Confirm statistics (9000+ operations, 16 years) and set `stats.unverified` to false.
+- [x] Confirm statistics (9000+ operations, 16 years) (confirmed 2026-12-22).
 - [ ] Professional review of privacy, terms, procedure copy, results and medical-advertising wording (Turkey and target countries). (The visible "pending review" notices were removed at Batuğ's request on 2026-12-15.)
 - [ ] Replace placeholders with real portrait, photos and video (see `content-needed.md`).
 - [ ] Add real Trustpilot and Google review links (and approved quotes). Set `reviewLinks.aggregate` only if the numbers are accurate and allowed.
