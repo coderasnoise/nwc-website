@@ -1,6 +1,7 @@
 // Production server for Node hosts (Hostinger): serves dist/ with the legacy 301 redirects
 // and handles POST /api/contact. Uses only Node built-ins plus server/contact.mjs (built by `npm run build`).
 // Env: RESEND_API_KEY, CONTACT_FROM, CONTACT_TO (optional), PORT (set by the host),
+// GITHUB_OAUTH_ID, GITHUB_OAUTH_SECRET, ADMIN_ORIGIN (blog panel login, see src/lib/oauth.ts),
 // INSTAGRAM_TOKEN (+ optional INSTAGRAM_APP_ID, INSTAGRAM_APP_SECRET for automatic refresh), see src/lib/instagram.ts.
 import { createServer } from 'node:http';
 import { readFileSync, writeFileSync, mkdirSync, existsSync, statSync, createReadStream } from 'node:fs';
@@ -8,6 +9,7 @@ import { extname, join, normalize, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { handleContact } from './server/contact.mjs';
 import { createInstagramFeed } from './server/instagram.mjs';
+import { handleAuth, handleCallback } from './server/oauth.mjs';
 
 const ROOT = resolve(fileURLToPath(new URL('./dist', import.meta.url)));
 const PORT = Number(process.env.PORT) || 3000;
@@ -100,6 +102,19 @@ async function instagramApi(req, res, url) {
   send(res, r.status, JSON.stringify(r.body), { 'Content-Type': 'application/json', 'Cache-Control': r.status === 200 ? 'public, max-age=300' : 'no-store' });
 }
 
+async function sendResponse(res, r) {
+  const headers = Object.fromEntries(r.headers);
+  const cookies = r.headers.getSetCookie?.() ?? [];
+  if (cookies.length) headers['set-cookie'] = cookies;
+  send(res, r.status, await r.text(), headers);
+}
+async function oauthApi(req, res, url) {
+  if (req.method !== 'GET') return send(res, 405, 'Method Not Allowed', { Allow: 'GET' });
+  if (url.pathname.startsWith('/api/auth')) return sendResponse(res, handleAuth(process.env));
+  const request = new Request(`https://${req.headers.host || 'localhost'}${req.url}`, { headers: req.headers });
+  return sendResponse(res, await handleCallback(request, process.env));
+}
+
 async function api(req, res, url) {
   if (req.method !== 'POST') return send(res, 405, '{"ok":false,"error":"method_not_allowed"}', { Allow: 'POST', 'Content-Type': 'application/json' });
   let body;
@@ -120,6 +135,7 @@ const server = createServer(async (req, res) => {
   try {
     const url = new URL(req.url || '/', 'http://localhost');
     if (url.pathname === '/api/instagram' || url.pathname === '/api/instagram/') return await instagramApi(req, res, url);
+    if (['/api/auth', '/api/auth/', '/api/callback', '/api/callback/'].includes(url.pathname)) return await oauthApi(req, res, url);
     if (url.pathname === '/api/contact' || url.pathname === '/api/contact/') return await api(req, res, url);
     if (req.method !== 'GET' && req.method !== 'HEAD') return send(res, 405, 'Method Not Allowed', { Allow: 'GET, HEAD' });
 

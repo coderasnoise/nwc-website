@@ -16,3 +16,4 @@ npm run build   # static output in dist/
 
 - Build script: `build`, start: `node server.mjs` (`npm start`), entry file: `server.mjs`, app type: `other`/`express` (not `astro`, whose entry is resolved inside `dist/`).
 - Environment variables (set in hPanel, never committed): `RESEND_API_KEY`, `CONTACT_FROM`, optional `CONTACT_TO` (defaults to clinic@northwesternclinic.com).
+- Blog panel login (`/admin/`, see `docs/cms/blog-yazisi-ekleme.md`): `GITHUB_OAUTH_ID`, `GITHUB_OAUTH_SECRET`, `ADMIN_ORIGIN`.

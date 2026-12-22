@@ -10,6 +10,6 @@
 Not: Yazılar sadece İngilizce. Düzenleme yaptıysan "Last updated" tarihini güncelle.
 
 ## Tek seferlik kurulum (Batuğ)
-- GitHub > Settings > Developer settings > OAuth Apps > New: Homepage `https://northwesternclinic.com`, Callback `https://nwc-website.vercel.app/api/callback`.
-- Vercel `nwc-website` projesine env: `GITHUB_OAUTH_ID`, `GITHUB_OAUTH_SECRET`, `ADMIN_ORIGIN=https://northwesternclinic.com`. Redeploy.
+- GitHub > Settings > Developer settings > OAuth Apps > New: Homepage `https://northwesternclinic.com`, Callback `https://northwesternclinic.com/api/callback`.
+- Hostinger hPanel > Node.js uygulaması > Environment variables: `GITHUB_OAUTH_ID`, `GITHUB_OAUTH_SECRET`, `ADMIN_ORIGIN=https://northwesternclinic.com`. Uygulamayı yeniden başlat.
 - Yazı ekleyecek kişileri `coderasnoise/nwc-website` reposuna Write yetkisiyle davet et.
