@@ -141,5 +141,7 @@ describe('abuse protection', () => {
     expect(s).toContain('createRateLimiter');
     expect(s).toContain('allowSend');
     expect(s).toContain('rate_limited');
+    expect(s).toContain('Content-Security-Policy-Report-Only');
+    expect(s).toContain('/api/csp-report');
   });
 });

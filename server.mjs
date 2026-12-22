@@ -81,13 +81,26 @@ const SECURITY_HEADERS = {
   'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
   'Content-Security-Policy': "frame-ancestors 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests",
 };
+// Stage 1 of a real CSP, report-only: nothing is blocked, the browser just reports what it would block (see /api/csp-report).
+// 'unsafe-inline' stays for now because pages use inline scripts; the allowed hosts are the third parties the site loads.
+const CSP_REPORT_ONLY = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline' https://widget.trustpilot.com https://*.clarity.ms",
+  "style-src 'self' 'unsafe-inline' https://widget.trustpilot.com",
+  "img-src 'self' data: https:",
+  "font-src 'self' data:",
+  "media-src 'self'",
+  "connect-src 'self' https://*.clarity.ms https://widget.trustpilot.com https://*.trustpilot.com",
+  "frame-src https://widget.trustpilot.com https://*.trustpilot.com",
+  "report-uri /api/csp-report",
+].join('; ');
 // The blog panel and login pages must never be framed, even by our own pages.
 function securityHeaders(pathname) {
   // Editor uploads are only ever embedded as images: an uploaded SVG/HTML opened directly gets no script rights.
   if (pathname.startsWith('/uploads/')) return { ...SECURITY_HEADERS, 'Content-Security-Policy': "sandbox; default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; media-src 'self'" };
   return pathname.startsWith('/admin') || pathname.startsWith('/api/')
     ? { ...SECURITY_HEADERS, 'Content-Security-Policy': "frame-ancestors 'none'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests", 'X-Frame-Options': 'DENY' }
-    : { ...SECURITY_HEADERS, 'X-Frame-Options': 'SAMEORIGIN' };
+    : { ...SECURITY_HEADERS, 'X-Frame-Options': 'SAMEORIGIN', 'Content-Security-Policy-Report-Only': CSP_REPORT_ONLY };
 }
 
 function send(res, status, body, headers = {}) {
@@ -149,6 +162,20 @@ function clientIp(req) {
   return xff[xff.length - 1] || req.socket.remoteAddress || 'unknown';
 }
 
+// Browsers POST violation reports here. Logged (short, one line) so they show in the host's app logs; never stored or emailed.
+const reportLimit = createRateLimiter(30, 60 * 60 * 1000);
+async function cspReport(req, res) {
+  if (req.method !== 'POST') return send(res, 405, '', { Allow: 'POST' });
+  if (reportLimit(clientIp(req))) {
+    try {
+      const raw = (await readBody(req, 10_000)).toString('utf8');
+      const r = JSON.parse(raw)['csp-report'] || {};
+      console.warn('csp-report', [r['violated-directive'], r['blocked-uri'], r['document-uri']].map((x) => String(x ?? '').replace(/[\r\n]/g, ' ').slice(0, 200)).join(' | '));
+    } catch { /* ignore malformed reports */ }
+  }
+  send(res, 204, '');
+}
+
 async function api(req, res, url) {
   if (req.method !== 'POST') return send(res, 405, '{"ok":false,"error":"method_not_allowed"}', { Allow: 'POST', 'Content-Type': 'application/json' });
   const ip = clientIp(req);
@@ -173,6 +200,7 @@ const server = createServer(async (req, res) => {
     res.nwcPath = url.pathname;
     if (url.pathname === '/api/instagram' || url.pathname === '/api/instagram/') return await instagramApi(req, res, url);
     if (['/api/auth', '/api/auth/', '/api/callback', '/api/callback/'].includes(url.pathname)) return await oauthApi(req, res, url);
+    if (url.pathname === '/api/csp-report') return await cspReport(req, res);
     if (url.pathname === '/api/contact' || url.pathname === '/api/contact/') return await api(req, res, url);
     if (req.method !== 'GET' && req.method !== 'HEAD') return send(res, 405, 'Method Not Allowed', { Allow: 'GET, HEAD' });
 
