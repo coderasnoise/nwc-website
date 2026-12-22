@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { combinePhone } from '../src/lib/countries';
-import { handleContact, validate, MIN_FILL_MS, DEFAULT_TO } from '../src/lib/contact';
+import { handleContact, validate, createRateLimiter, MIN_FILL_MS, DEFAULT_TO } from '../src/lib/contact';
 
 const NOW = 1_800_000_000_000;
 const good = { firstName: 'Ayşe', lastName: 'Yılmaz', phone: '+90 532 000 00 00', email: 'ayse@example.com', message: 'I would like to ask about a necklift.', consent: 'on', lang: 'tr', website: '', t: String(NOW - 10_000) };
@@ -93,5 +93,26 @@ describe('contact pages', () => {
     expect(h).toContain('action="/api/contact"');
     for (const n of ['firstName', 'lastName', 'phoneCode', 'phone', 'email', 'message', c, 'website']) expect(h).toContain(`name="${n}"`);
     expect(h).toMatch(/href="\/privacy\/"/);
+  });
+});
+
+describe('abuse protection', () => {
+  it('rate limiter allows max requests per window, then recovers', () => {
+    const allow = createRateLimiter(2, 1000);
+    expect(allow('a', 0)).toBe(true);
+    expect(allow('a', 10)).toBe(true);
+    expect(allow('a', 20)).toBe(false);
+    expect(allow('b', 20)).toBe(true);
+    expect(allow('a', 1500)).toBe(true);
+  });
+  it('an Origin of "null" is refused with 403, not a crash', async () => {
+    const r = await handleContact(new Request('https://x.test/api/contact', { method: 'POST', headers: { origin: 'null' }, body: 'a=1' }), {});
+    expect(r.status).toBe(403);
+  });
+  it('server.mjs sets security headers and rate limits the form', () => {
+    const s = readFileSync('server.mjs', 'utf8');
+    for (const h of ['Strict-Transport-Security', 'X-Content-Type-Options', 'frame-ancestors', 'Referrer-Policy']) expect(s).toContain(h);
+    expect(s).toContain('createRateLimiter');
+    expect(s).toContain('rate_limited');
   });
 });
