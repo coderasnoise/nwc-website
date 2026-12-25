@@ -21,11 +21,21 @@ jobs:
           persist-credentials: false
       - run: curl -fsSL https://github.com/hostinger/api-cli/releases/download/v11.1.1/install.sh | HOSTINGER_VERSION=11.1.1 sh
       # Hostinger builds the site; if the build fails, the previous version stays live.
-      # Settings: see "Hostinger (Node.js) hosting" in README.md. The --jq filter keeps account details out of this public log.
+      # Settings: see "Hostinger (Node.js) hosting" in README.md. jq keeps account details out of this public log.
       - run: >-
           ~/.local/bin/hostinger up . --domain northwesternclinic.com
           --source upload --type nodejs --app-type other --entry-file server.mjs --build-script build
+          --output-directory dist --node-version 22 --package-manager npm
           --message "$(git log -1 --format=%s | cut -c1-200)" --yes --format json
-          --jq '{url, state: .data.buildState, error}'
+          | jq '{url, state: .data.buildState, error}'
+        shell: bash # stops on a failed deploy, not only on a failed jq
         env:
           HOSTINGER_API_TOKEN: ${{ secrets.HOSTINGER_API_TOKEN }}
+      # 405 comes from server.mjs. Without it the pages still open, but the contact form and the blog panel login are down.
+      - run: |
+          for i in 1 2 3 4 5 6; do
+            code=$(curl -s -m 10 -o /dev/null -w '%{http_code}' https://northwesternclinic.com/api/contact || true)
+            [ "$code" = 405 ] && exit 0
+            sleep 10
+          done
+          echo "::error::server.mjs is not answering: /api/contact gave $code instead of 405"; exit 1
