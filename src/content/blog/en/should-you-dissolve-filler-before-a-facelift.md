@@ -17,7 +17,7 @@ Often much longer than people expect. Filler is commonly described as lasting 6 
 
 In [an MRI review of 33 people](https://doaj.org/article/b8720779750a4376b6e119b79e62903d), hyaluronic acid filler was still visible in the mid-face of every one of them at least two years after injection. In one person it was still there after 15 years.
 
-![AI-generated illustration in the style of an MRI scan, with leftover filler marked under both eyes](/uploads/under-eye-filler-front-view.jpg)
+<p><img src="/uploads/under-eye-filler-front-view.jpg" alt="AI-generated illustration in the style of an MRI scan, with leftover filler marked under both eyes" width="1254" height="940"></p>
 
 *AI-generated illustration, not a real scan or a real patient. The bright areas show how leftover filler under the eyes might look on an MRI.*
 
@@ -47,7 +47,7 @@ He cannot remove all of it, though. If you choose this route, you accept that:
 
 How much this matters depends on the type, amount and position of your filler. Dr. Tolga will discuss it with you before you decide.
 
-![AI-generated illustration in the style of a side-view MRI scan, with leftover filler marked below the eye](/uploads/under-eye-filler-side-view.jpg)
+<p><img src="/uploads/under-eye-filler-side-view.jpg" alt="AI-generated illustration in the style of a side-view MRI scan, with leftover filler marked below the eye" width="1254" height="940"></p>
 
 *AI-generated illustration, not a real scan or a real patient. The marked area shows how leftover filler below the eye might look from the side.*
 
