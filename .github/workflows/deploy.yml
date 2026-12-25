@@ -1,0 +1,31 @@
+name: Deploy to Hostinger
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+# One deploy at a time, in order: an older commit never lands over a newer one.
+concurrency:
+  group: deploy
+
+jobs:
+  deploy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: curl -fsSL https://github.com/hostinger/api-cli/releases/download/v11.1.1/install.sh | HOSTINGER_VERSION=11.1.1 sh
+      # Hostinger builds the site; if the build fails, the previous version stays live.
+      # Settings: see "Hostinger (Node.js) hosting" in README.md. The --jq filter keeps account details out of this public log.
+      - run: >-
+          ~/.local/bin/hostinger up . --domain northwesternclinic.com
+          --source upload --type nodejs --app-type other --entry-file server.mjs --build-script build
+          --message "$(git log -1 --format=%s | cut -c1-200)" --yes --format json
+          --jq '{url, state: .data.buildState, error}'
+        env:
+          HOSTINGER_API_TOKEN: ${{ secrets.HOSTINGER_API_TOKEN }}

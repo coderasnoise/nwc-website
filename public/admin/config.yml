@@ -1,5 +1,5 @@
 # Decap CMS: blog panel at /admin/. Posts are Markdown files in src/content/blog/en (English only).
-# Saving in the panel commits to GitHub; Hostinger pulls from GitHub and rebuilds the site.
+# Saving in the panel commits to GitHub; GitHub Actions then sends the site to Hostinger, which rebuilds it.
 backend:
   name: github
   repo: northwesternclinic/nwc-website
