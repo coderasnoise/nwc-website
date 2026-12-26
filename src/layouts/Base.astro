@@ -55,7 +55,7 @@ const webmcp = `${webmcpScript()}${JSON.stringify(webmcpData())});`;
   <body class="font-sans antialiased">
     <a href="#main" class="sr-only rounded-md bg-ink px-5 py-3 text-sm text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50">Skip to content</a>
     <Header lang={lang} />
-    <main id="main"><slot /></main>
+    <main id="main" class:list={{ 'page-in': path !== '/' }}><slot /></main>
     <Footer lang={lang} />
     <div class="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-ivory px-4 pt-3 sm:hidden" style="padding-bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px))">
       <div class="flex justify-center"><WhatsAppButton lang={lang} /></div>
