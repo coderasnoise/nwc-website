@@ -22,7 +22,7 @@ describe('blog CMS (Decap)', () => {
     expect(cfg).not.toContain('blog/tr');
   });
   it('every blog frontmatter field the schema reads is editable in the panel', () => {
-    for (const f of ['title', 'description', 'date', 'updated', 'author', 'image', 'imageAlt', 'draft', 'body']) {
+    for (const f of ['title', 'topic', 'description', 'date', 'updated', 'author', 'image', 'imageAlt', 'draft', 'body']) {
       expect(cfg, f).toMatch(new RegExp(`name: ${f}\\b`));
     }
   });

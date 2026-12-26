@@ -3,6 +3,7 @@ title: Should You Dissolve Filler Before a Facelift?
 description: Should you dissolve filler before a facelift? Why Dr. Tolga Aksan
   recommends it, when to do it, and the risks if you don't.
 date: 2026-12-25
+topic: facelift-and-neck
 author: North Western Clinic
 image: ""
 draft: false

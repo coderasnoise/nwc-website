@@ -41,4 +41,11 @@ describe('blog', () => {
     expect(existsSync('dist/blog/what-to-bring-sample/index.html')).toBe(false);
     expect(readFileSync('dist/sitemap-0.xml', 'utf8')).toContain('/blog/');
   });
+  it('topic pages exist only for topics with a published post, and are in the sitemap', () => {
+    expect(existsSync('dist/blog/topic/surgery-in-turkey/index.html')).toBe(true);
+    expect(existsSync('dist/blog/topic/facelift-and-neck/index.html')).toBe(true);
+    expect(existsSync('dist/blog/topic/preparation-and-recovery/index.html')).toBe(false);
+    expect(readFileSync('dist/sitemap-0.xml', 'utf8')).toContain('/blog/topic/surgery-in-turkey/');
+    expect(readFileSync('dist/blog/index.html', 'utf8')).toContain('href="/blog/topic/facelift-and-neck/"');
+  });
 });
