@@ -3,6 +3,7 @@ title: "How to Choose a Facelift Surgeon in Turkey: 10 Questions to Ask"
 description: Planning a facelift in Turkey? Ask these 10 questions about the
   surgeon, hospital, risks, flying home and aftercare first.
 date: 2026-12-25
+topic: surgery-in-turkey
 author: North Western Clinic
 draft: false
 ---

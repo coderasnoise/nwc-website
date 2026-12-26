@@ -1,0 +1,9 @@
+---
+import { getCollection } from 'astro:content';
+import BlogIndex from '../../../components/pages/BlogIndex.astro';
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', (e) => e.id.startsWith('en/') && !e.data.draft);
+  return [...new Set(posts.map((p) => p.data.topic))].map((topic) => ({ params: { topic } }));
+}
+---
+<BlogIndex lang="en" topic={Astro.params.topic} />

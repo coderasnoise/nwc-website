@@ -2,18 +2,35 @@
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import { type Lang } from '../../i18n';
-interface Props { lang: Lang }
-const { lang } = Astro.props;
+import { breadcrumbJsonLd } from '../../lib/jsonld';
+import { BLOG_TOPICS, topicBySlug, topicPath } from '../../lib/blog-topics';
+interface Props { lang: Lang; topic?: string }
+const { lang, topic } = Astro.props;
 const base = '/blog/';
-const posts = (await getCollection('blog', (e) => e.id.startsWith(`${lang}/`) && !e.data.draft)).sort((a, b) => +b.data.date - +a.data.date);
+const all = (await getCollection('blog', (e) => e.id.startsWith(`${lang}/`) && !e.data.draft)).sort((a, b) => +b.data.date - +a.data.date);
+// Only topics that have a published post get a tab and a page.
+const activeTopics = BLOG_TOPICS.filter((t) => all.some((p) => p.data.topic === t.slug));
+const current = topic ? topicBySlug(topic) : undefined;
+const posts = current ? all.filter((p) => p.data.topic === current.slug) : all;
+const title = current ? `${current.title} | North Western Clinic` : 'Blog | North Western Clinic';
+const description = current ? current.metaDescription : 'Articles by Dr. Tolga Aksan.';
+const path = current ? topicPath(current.slug) : base;
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'Blog', path: base }, ...(current ? [{ name: current.label, path }] : [])];
+const tab = 'rounded-full border px-4 py-1.5 text-sm';
 ---
-<Base lang={lang} title={'Blog | North Western Clinic'} description={'Articles by Dr. Tolga Aksan.'}
-  path={base}>
+<Base lang={lang} title={title} description={description} path={path} jsonLd={[breadcrumbJsonLd(crumbs)]}>
   <section class="wrap max-w-3xl py-16">
-    <h1 class="text-4xl md:text-5xl">Blog</h1>
+    <h1 class="text-4xl md:text-5xl">{current ? current.title : 'Blog'}</h1>
+    {current && <p class="mt-4 text-muted">{current.intro}</p>}
+    {activeTopics.length > 0 && (
+      <nav aria-label="Blog topics" class="mt-8 flex flex-wrap gap-2">
+        <a href={base} aria-current={current ? undefined : 'page'} class={`${tab} ${current ? 'border-navy/30 text-navy' : 'border-navy bg-navy text-white'}`}>All</a>
+        {activeTopics.map((t) => <a href={topicPath(t.slug)} aria-current={current?.slug === t.slug ? 'page' : undefined} class={`${tab} ${current?.slug === t.slug ? 'border-navy bg-navy text-white' : 'border-navy/30 text-navy'}`}>{t.label}</a>)}
+      </nav>
+    )}
     {posts.length === 0 && <p class="mt-8 text-muted">New articles are coming soon.</p>}
     <ul class="mt-8 space-y-6">
-      {posts.map((p) => <li><a href={`${base}${p.id.split('/')[1]}/`} class="block">{p.data.image && <img src={p.data.image} alt={p.data.imageAlt ?? ''} class="mb-3 aspect-[16/9] w-full rounded-lg object-cover" loading="lazy" />}<span class="font-display text-xl text-navy">{p.data.title}</span><span class="block text-sm text-muted">{p.data.date.toISOString().slice(0, 10)}</span></a></li>)}
+      {posts.map((p) => <li><a href={`${base}${p.id.split('/')[1]}/`} class="block">{p.data.image && <img src={p.data.image} alt={p.data.imageAlt ?? ''} class="mb-3 aspect-[16/9] w-full rounded-lg object-cover" loading="lazy" />}<span class="font-display text-xl text-navy">{p.data.title}</span><span class="block text-sm text-muted">{topicBySlug(p.data.topic)?.label} · {p.data.date.toISOString().slice(0, 10)}</span></a></li>)}
     </ul>
   </section>
 </Base>

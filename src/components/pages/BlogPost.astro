@@ -3,6 +3,8 @@ import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import WhatsAppButton from '../WhatsAppButton.astro';
 import { type Lang } from '../../i18n';
+import { breadcrumbJsonLd } from '../../lib/jsonld';
+import { topicBySlug, topicPath } from '../../lib/blog-topics';
 interface Props { lang: Lang; slug: string }
 const { lang, slug } = Astro.props;
 const entry = (await getCollection('blog')).find((e) => e.id === `${lang}/${slug}`)!;
@@ -11,11 +13,14 @@ const { Content } = await render(entry);
 const bodyHtml = entry.rendered?.html?.replace(/<(\/?)h([1-5])(?=[\s>])/g, (_m, slash, n) => `<${slash}h${Number(n) + 1}`);
 const base = '/blog/';
 const updated = entry.data.updated;
+const topic = topicBySlug(entry.data.topic)!;
 ---
 <Base lang={lang} title={`${entry.data.title} | North Western Clinic`} description={entry.data.description ?? entry.data.title}
-  path={`${base}${slug}/`}>
+  path={`${base}${slug}/`}
+  jsonLd={[breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Blog', path: base }, { name: topic.label, path: topicPath(topic.slug) }, { name: entry.data.title, path: `${base}${slug}/` }])]}>
   <article class="wrap max-w-3xl py-16">
     <a href={base} class="text-sm text-navy underline">← Blog</a>
+    <a href={topicPath(topic.slug)} class="ml-3 text-sm text-navy underline">{topic.label}</a>
     <h1 class="mt-4 text-4xl md:text-5xl">{entry.data.title}</h1>
     <p class="mt-2 text-sm text-muted">{entry.data.author} · {entry.data.date.toISOString().slice(0, 10)}{updated && ` · ${'Updated'} ${updated.toISOString().slice(0, 10)}`}</p>
     {entry.data.image && <img src={entry.data.image} alt={entry.data.imageAlt ?? ''} class="mt-6 w-full rounded-lg" loading="eager" />}

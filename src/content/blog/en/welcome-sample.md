@@ -1,6 +1,7 @@
 ---
 title: "Sample post: what to ask in your online consultation"
 date: 2026-11-26
+topic: preparation-and-recovery
 description: "Placeholder post showing the blog layout. Replace with real content."
 draft: true
 ---

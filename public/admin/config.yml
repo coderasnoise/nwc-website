@@ -24,9 +24,10 @@ collections:
     format: frontmatter
     slug: "{{slug}}"
     summary: "{{title}} ({{date}})"
-    sortable_fields: [date, title]
+    sortable_fields: [date, title, topic]
     fields:
       - { name: title, label: Title, widget: string }
+      - { name: topic, label: "Topic (pick one; decides which blog topic page the post appears on)", widget: select, options: [{ label: "Facelift and neck", value: facelift-and-neck }, { label: "Face aesthetics", value: face-aesthetics }, { label: "Breast surgery", value: breast-surgery }, { label: "Body contouring", value: body-contouring }, { label: "Preparation and recovery", value: preparation-and-recovery }, { label: "Surgery in Turkey", value: surgery-in-turkey }, { label: "Clinic and Dr. Aksan", value: clinic-and-dr-aksan }] }
       - { name: description, label: Short description (shown in Google results, max ~160 characters), widget: text, required: false }
       - { name: date, label: Publish date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
       - { name: updated, label: Last updated, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD", required: false }

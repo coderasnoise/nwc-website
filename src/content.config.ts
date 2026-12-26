@@ -1,5 +1,6 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
+import { TOPIC_SLUGS } from './lib/blog-topics';
 
 const procedures = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/procedures' }),
@@ -27,6 +28,7 @@ const blog = defineCollection({
     title: z.string(),
     date: z.coerce.date(),
     updated: z.coerce.date().optional(),
+    topic: z.enum(TOPIC_SLUGS),
     author: z.string().default('Dr. Tolga Aksan'),
     draft: z.boolean().default(true),
     description: z.string().optional(),
