@@ -16,21 +16,101 @@ const title = current ? `${current.title} | North Western Clinic` : 'Blog | Nort
 const description = current ? current.metaDescription : 'Articles by Dr. Tolga Aksan.';
 const path = current ? topicPath(current.slug) : base;
 const crumbs = [{ name: 'Home', path: '/' }, { name: 'Blog', path: base }, ...(current ? [{ name: current.label, path }] : [])];
-const tab = 'rounded-full border px-4 py-1.5 text-sm';
+const topicMeta = Object.fromEntries(activeTopics.map((t) => [t.slug, { title: t.title, intro: t.intro, desc: t.metaDescription, path: topicPath(t.slug) }]));
 ---
 <Base lang={lang} title={title} description={description} path={path} jsonLd={[breadcrumbJsonLd(crumbs)]}>
-  <section class="wrap max-w-3xl py-16">
-    <h1 class="text-4xl md:text-5xl">{current ? current.title : 'Blog'}</h1>
-    {current && <p class="mt-4 text-muted">{current.intro}</p>}
+  <section class="wrap max-w-3xl py-16" data-blog data-base={base} data-title={'Blog'} data-meta={JSON.stringify(topicMeta)}>
+    <h1 class="text-4xl md:text-5xl" data-blog-h1>{current ? current.title : 'Blog'}</h1>
+    <p class="mt-4 text-muted" data-blog-intro hidden={!current}>{current?.intro}</p>
     {activeTopics.length > 0 && (
       <nav aria-label="Blog topics" class="mt-8 flex flex-wrap gap-2">
-        <a href={base} aria-current={current ? undefined : 'page'} class={`${tab} ${current ? 'border-navy/30 text-navy' : 'border-navy bg-navy text-white'}`}>All</a>
-        {activeTopics.map((t) => <a href={topicPath(t.slug)} aria-current={current?.slug === t.slug ? 'page' : undefined} class={`${tab} ${current?.slug === t.slug ? 'border-navy bg-navy text-white' : 'border-navy/30 text-navy'}`}>{t.label}</a>)}
+        <a href={base} data-topic="" aria-current={current ? undefined : 'page'} class="topic-tab">All</a>
+        {activeTopics.map((t) => <a href={topicPath(t.slug)} data-topic={t.slug} aria-current={current?.slug === t.slug ? 'page' : undefined} class="topic-tab">{t.label}</a>)}
       </nav>
     )}
     {posts.length === 0 && <p class="mt-8 text-muted">New articles are coming soon.</p>}
-    <ul class="mt-8 space-y-6">
-      {posts.map((p) => <li><a href={`${base}${p.id.split('/')[1]}/`} class="block">{p.data.image && <img src={p.data.image} alt={p.data.imageAlt ?? ''} class="mb-3 aspect-[16/9] w-full rounded-lg object-cover" loading="lazy" />}<span class="font-display text-xl text-navy">{p.data.title}</span><span class="block text-sm text-muted">{topicBySlug(p.data.topic)?.label} · {p.data.date.toISOString().slice(0, 10)}</span></a></li>)}
+    {/* All posts are in the page so filtering can animate without a reload. On a topic URL the other posts start hidden. */}
+    <ul class="mt-8 space-y-6" data-blog-list>
+      {all.map((p) => <li data-topic={p.data.topic} hidden={!!current && p.data.topic !== current.slug}><a href={`${base}${p.id.split('/')[1]}/`} class="block">{p.data.image && <img src={p.data.image} alt={p.data.imageAlt ?? ''} class="mb-3 aspect-[16/9] w-full rounded-lg object-cover" loading="lazy" />}<span class="font-display text-xl text-navy">{p.data.title}</span><span class="block text-sm text-muted">{topicBySlug(p.data.topic)?.label} · {p.data.date.toISOString().slice(0, 10)}</span></a></li>)}
     </ul>
   </section>
 </Base>
+<style>
+  .topic-tab { border: 1px solid rgb(20 36 59 / 0.3); border-radius: 9999px; padding: 0.375rem 1rem; font-size: 0.875rem; color: #14243b; transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease, transform 120ms ease; }
+  .topic-tab:active { transform: scale(0.96); }
+  .topic-tab[aria-current='page'] { background: #14243b; border-color: #14243b; color: #fff; }
+</style>
+<script>
+  // Progressive enhancement: the tabs are real links (each topic has its own URL for search engines).
+  // With JS, clicking a tab filters in place: leaving cards fade out, the rest glide up, new cards rise in.
+  const root = document.querySelector<HTMLElement>('[data-blog]');
+  if (root) {
+    const base = root.dataset.base!;
+    const meta: Record<string, { title: string; intro: string; desc: string; path: string }> = JSON.parse(root.dataset.meta ?? '{}');
+    const h1 = root.querySelector<HTMLElement>('[data-blog-h1]')!;
+    const intro = root.querySelector<HTMLElement>('[data-blog-intro]')!;
+    const tabs = [...root.querySelectorAll<HTMLAnchorElement>('.topic-tab')];
+    const items = [...root.querySelectorAll<HTMLLIElement>('[data-blog-list] > li')];
+    const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let current = tabs.find((t) => t.getAttribute('aria-current') === 'page')?.dataset.topic ?? '';
+    let token = 0;
+
+    const topicFromPath = (p: string) => Object.keys(meta).find((k) => meta[k].path === p) ?? '';
+    const matches = (li: HTMLElement, topic: string) => !topic || li.dataset.topic === topic;
+
+    function setChrome(topic: string) {
+      const m = meta[topic];
+      h1.textContent = m ? m.title : root!.dataset.title!;
+      intro.textContent = m ? m.intro : '';
+      intro.hidden = !m;
+      tabs.forEach((t) => (t.dataset.topic === topic ? t.setAttribute('aria-current', 'page') : t.removeAttribute('aria-current')));
+      const url = m ? m.path : base;
+      document.title = m ? `${m.title} | North Western Clinic` : 'Blog | North Western Clinic';
+      document.querySelector('meta[name="description"]')?.setAttribute('content', m ? m.desc : 'Articles by Dr. Tolga Aksan.');
+      document.querySelector('link[rel="canonical"]')?.setAttribute('href', new URL(url, location.origin).href);
+      return url;
+    }
+
+    async function apply(topic: string) {
+      const my = ++token;
+      items.forEach((li) => li.getAnimations().forEach((a) => a.cancel()));
+      const visible = items.filter((li) => !li.hidden);
+      const leaving = visible.filter((li) => !matches(li, topic));
+      const entering = items.filter((li) => li.hidden && matches(li, topic));
+      const staying = visible.filter((li) => matches(li, topic));
+      if (reduced()) {
+        items.forEach((li) => (li.hidden = !matches(li, topic)));
+        return;
+      }
+      const first = new Map(staying.map((li) => [li, li.getBoundingClientRect().top]));
+      await Promise.all(leaving.map((li) => li.animate([{ opacity: 1, transform: 'scale(1)' }, { opacity: 0, transform: 'scale(0.96)' }], { duration: 160, easing: 'ease-in', fill: 'forwards' }).finished.catch(() => {})));
+      if (my !== token) return;
+      leaving.forEach((li) => { li.hidden = true; li.getAnimations().forEach((a) => a.cancel()); });
+      entering.forEach((li) => (li.hidden = false));
+      staying.forEach((li) => {
+        const dy = first.get(li)! - li.getBoundingClientRect().top;
+        if (dy) li.animate([{ transform: `translateY(${dy}px)` }, { transform: 'translateY(0)' }], { duration: 320, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
+      });
+      entering.forEach((li, i) => li.animate([{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'translateY(0)' }], { duration: 360, delay: 60 + i * 50, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'backwards' }));
+    }
+
+    tabs.forEach((tab) =>
+      tab.addEventListener('click', (e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+        e.preventDefault();
+        const topic = tab.dataset.topic ?? '';
+        if (topic === current) return;
+        current = topic;
+        history.pushState({ topic }, '', setChrome(topic));
+        apply(topic);
+      }),
+    );
+    addEventListener('popstate', () => {
+      const topic = topicFromPath(location.pathname);
+      if (topic === current) return;
+      current = topic;
+      setChrome(topic);
+      apply(topic);
+    });
+  }
+</script>
