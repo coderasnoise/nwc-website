@@ -21,7 +21,7 @@ const topicMeta = Object.fromEntries(activeTopics.map((t) => [t.slug, { title: t
 <Base lang={lang} title={title} description={description} path={path} jsonLd={[breadcrumbJsonLd(crumbs)]}>
   <section class="wrap max-w-3xl py-16" data-blog data-base={base} data-title={'Blog'} data-meta={JSON.stringify(topicMeta)}>
     <h1 class="text-4xl md:text-5xl" data-blog-h1>{current ? current.title : 'Blog'}</h1>
-    <p class="mt-4 text-muted" data-blog-intro hidden={!current}>{current?.intro}</p>
+    <div data-blog-intro class="pt-4" hidden={!current}><p class="text-muted">{current?.intro}</p></div>
     {activeTopics.length > 0 && (
       <nav aria-label="Blog topics" class="mt-8 flex flex-wrap gap-2">
         <a href={base} data-topic="" aria-current={current ? undefined : 'page'} class="topic-tab">All</a>
@@ -49,8 +49,10 @@ const topicMeta = Object.fromEntries(activeTopics.map((t) => [t.slug, { title: t
     const meta: Record<string, { title: string; intro: string; desc: string; path: string }> = JSON.parse(root.dataset.meta ?? '{}');
     const h1 = root.querySelector<HTMLElement>('[data-blog-h1]')!;
     const intro = root.querySelector<HTMLElement>('[data-blog-intro]')!;
+    const introText = intro.querySelector<HTMLElement>('p')!;
     const tabs = [...root.querySelectorAll<HTMLAnchorElement>('.topic-tab')];
-    const items = [...root.querySelectorAll<HTMLLIElement>('[data-blog-list] > li')];
+    const list = root.querySelector<HTMLElement>('[data-blog-list]')!;
+    const items = [...list.querySelectorAll<HTMLLIElement>(':scope > li')];
     const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
     let current = tabs.find((t) => t.getAttribute('aria-current') === 'page')?.dataset.topic ?? '';
     let token = 0;
@@ -60,9 +62,6 @@ const topicMeta = Object.fromEntries(activeTopics.map((t) => [t.slug, { title: t
 
     function setChrome(topic: string) {
       const m = meta[topic];
-      h1.textContent = m ? m.title : root!.dataset.title!;
-      intro.textContent = m ? m.intro : '';
-      intro.hidden = !m;
       tabs.forEach((t) => (t.dataset.topic === topic ? t.setAttribute('aria-current', 'page') : t.removeAttribute('aria-current')));
       const url = m ? m.path : base;
       document.title = m ? `${m.title} | North Western Clinic` : 'Blog | North Western Clinic';
@@ -71,22 +70,51 @@ const topicMeta = Object.fromEntries(activeTopics.map((t) => [t.slug, { title: t
       return url;
     }
 
+    // Heading and intro swap together with the list, so the page below them never jumps ahead of the animation.
+    function setContent(topic: string) {
+      const m = meta[topic];
+      h1.textContent = m ? m.title : root!.dataset.title!;
+      introText.textContent = m ? m.intro : '';
+      intro.hidden = !m;
+    }
+
     async function apply(topic: string) {
       const my = ++token;
       items.forEach((li) => li.getAnimations().forEach((a) => a.cancel()));
+      intro.getAnimations().forEach((a) => a.cancel());
       const visible = items.filter((li) => !li.hidden);
       const leaving = visible.filter((li) => !matches(li, topic));
       const entering = items.filter((li) => li.hidden && matches(li, topic));
       const staying = visible.filter((li) => matches(li, topic));
       if (reduced()) {
         items.forEach((li) => (li.hidden = !matches(li, topic)));
+        setContent(topic);
         return;
       }
+      const heightBefore = list.getBoundingClientRect().height;
+      const introBefore = intro.hidden ? 0 : intro.getBoundingClientRect().height;
       const first = new Map(staying.map((li) => [li, li.getBoundingClientRect().top]));
       await Promise.all(leaving.map((li) => li.animate([{ opacity: 1, transform: 'scale(1)' }, { opacity: 0, transform: 'scale(0.96)' }], { duration: 160, easing: 'ease-in', fill: 'forwards' }).finished.catch(() => {})));
       if (my !== token) return;
       leaving.forEach((li) => { li.hidden = true; li.getAnimations().forEach((a) => a.cancel()); });
       entering.forEach((li) => (li.hidden = false));
+      setContent(topic);
+      const introAfter = intro.hidden ? 0 : intro.getBoundingClientRect().height;
+      const ease = 'cubic-bezier(0.22, 1, 0.36, 1)';
+      if (introBefore !== introAfter) {
+        intro.hidden = false;
+        intro.style.overflow = 'hidden';
+        const doneIntro = () => { intro.style.overflow = ''; intro.hidden = !meta[current]; };
+        intro.animate([{ height: `${introBefore}px`, opacity: introBefore ? 1 : 0 }, { height: `${introAfter}px`, opacity: introAfter ? 1 : 0 }], { duration: 320, easing: ease }).finished.then(doneIntro, doneIntro);
+      }
+      // Animate the list's own height so everything below it (the footer) glides instead of jumping.
+      const heightAfter = list.getBoundingClientRect().height;
+      list.getAnimations().forEach((a) => a.cancel());
+      if (heightBefore !== heightAfter) {
+        list.style.overflow = 'hidden';
+        const done = () => { list.style.overflow = ''; };
+        list.animate([{ height: `${heightBefore}px` }, { height: `${heightAfter}px` }], { duration: 320, easing: ease }).finished.then(done, done);
+      }
       staying.forEach((li) => {
         const dy = first.get(li)! - li.getBoundingClientRect().top;
         if (dy) li.animate([{ transform: `translateY(${dy}px)` }, { transform: 'translateY(0)' }], { duration: 320, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
