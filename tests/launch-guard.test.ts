@@ -41,6 +41,11 @@ describe('blog', () => {
     expect(existsSync('dist/blog/what-to-bring-sample/index.html')).toBe(false);
     expect(readFileSync('dist/sitemap-0.xml', 'utf8')).toContain('/blog/');
   });
+  it('topic tabs stay real links and the page ships the in-place filter', () => {
+    const html = readFileSync('dist/blog/index.html', 'utf8');
+    expect(html).toContain('data-blog-list');
+    expect(html).toMatch(/<a href="\/blog\/topic\/facelift-and-neck\/"[^>]*data-topic="facelift-and-neck"/);
+  });
   it('topic pages exist only for topics with a published post, and are in the sitemap', () => {
     expect(existsSync('dist/blog/topic/surgery-in-turkey/index.html')).toBe(true);
     expect(existsSync('dist/blog/topic/facelift-and-neck/index.html')).toBe(true);
